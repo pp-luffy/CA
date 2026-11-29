@@ -364,6 +364,15 @@
             font-size: 1.02rem;
         }
 
+        .trap-strip {
+            margin-top: 10px;
+            padding: 8px 11px;
+            background: rgba(255, 107, 157, 0.08);
+            border: 1.5px dashed var(--accent-pink);
+            border-radius: 8px;
+            font-size: 0.96rem;
+        }
+
         .highlighted-text {
             background-color: var(--accent-yellow);
             color: #000 !important;
@@ -501,7 +510,7 @@
                 </div>
                 <div class="kpi-pill" style="border-color: var(--accent-blue);">
                     <span class="kpi-val hl-blue">7,516.6 km</span>
-                    <span class="kpi-lbl">Total Coast (6,100 Main)</span>
+                    <span class="kpi-lbl">Coast (CA Rev: ~11,098.8)</span>
                 </div>
                 <div class="kpi-pill" style="border-color: var(--accent-pink);">
                     <span class="kpi-val hl-pink">121.08 Cr</span>
@@ -522,7 +531,7 @@
                     <b>🧭 Extent & Time:</b> Lat <span class="hl-blue">8°4'N–37°6'N</span> (6°45'N total) | Long <span class="hl-blue">68°7'E–97°25'E</span> (~2 hr lag). N–S: <b>3,214 km</b> | E–W: <b>2,933 km</b>.
                 </div>
                 <div>
-                    <b>📍 TOC & IST:</b> TOC (23°30'N) = <span class="hl-green">8 States</span> (Mahi crosses twice). IST (82°30'E, +5:30) = <span class="hl-orange">5 States</span>. Both intersect in <span class="hl-pink">Chhattisgarh</span>.
+                    <b>📍 TOC & IST:</b> TOC (23°30'N) = <span class="hl-green">8 States</span> (Mahi crosses twice; Ranchi on it). IST (82°30'E, +5:30) = <span class="hl-orange">5 States</span>. Intersect in <span class="hl-pink">Chhattisgarh</span>.
                 </div>
                 <div>
                     <b>🗺️ States/UTs (28 + 8):</b> Area Max/Min: <span class="hl-green">RJ / Goa</span> (UT: Ladakh / Lakshadweep). Pop Max/Min: <span class="hl-pink">UP / Sikkim</span> (UT: Delhi / Lakshadweep).
@@ -553,29 +562,20 @@
                 <!-- Custom SVG Compass & Dimension Schematic -->
                 <div class="visual-box">
                     <svg viewBox="0 0 340 215" width="340">
-                        <!-- Vertical N-S Line -->
                         <line x1="170" y1="28" x2="170" y2="185" stroke="#4fc3f7" stroke-width="2.5" stroke-dasharray="5 4"/>
-                        <!-- Horizontal E-W Line -->
                         <line x1="42" y1="106" x2="298" y2="106" stroke="#ffab40" stroke-width="2.5" stroke-dasharray="5 4"/>
-                        <!-- Diamond outline of India extent -->
                         <polygon points="170,32 292,106 170,180 48,106" fill="rgba(79,195,247,0.08)" stroke="#69f0ae" stroke-width="1.5"/>
-                        <!-- Center Badge -->
                         <rect x="122" y="92" width="96" height="28" rx="8" fill="#1f2228" stroke="#ffd54f" stroke-width="1.5"/>
                         <text x="170" y="110" fill="#ffd54f" font-family="Kalam" font-size="12" font-weight="bold" text-anchor="middle">32.87 L km²</text>
-                        <!-- Dimension Labels -->
                         <text x="176" y="68" fill="#4fc3f7" font-family="Patrick Hand" font-size="12">3,214 km (N-S)</text>
                         <text x="235" y="100" fill="#ffab40" font-family="Patrick Hand" font-size="12" text-anchor="middle">2,933 km</text>
-                        <!-- Points -->
                         <circle cx="170" cy="28" r="5" fill="#4fc3f7"/>
                         <text x="170" y="16" fill="#f1f5f9" font-family="Patrick Hand" font-size="12" text-anchor="middle">N: Indira Col (37°6'N)</text>
-
                         <circle cx="170" cy="185" r="5" fill="#ff6b9d"/>
                         <text x="170" y="203" fill="#ff6b9d" font-family="Patrick Hand" font-size="12" text-anchor="middle">S: Kanyakumari (8°4'N) | Indira Pt (6°45'N)</text>
-
                         <circle cx="42" cy="106" r="5" fill="#ffab40"/>
                         <text x="42" y="94" fill="#ffab40" font-family="Patrick Hand" font-size="11" text-anchor="middle">Guhar Moti</text>
                         <text x="42" y="122" fill="#a0aec0" font-family="Patrick Hand" font-size="11" text-anchor="middle">68°7'E (GJ)</text>
-
                         <circle cx="298" cy="106" r="5" fill="#69f0ae"/>
                         <text x="298" y="94" fill="#69f0ae" font-family="Patrick Hand" font-size="11" text-anchor="middle">Kibithu</text>
                         <text x="298" y="122" fill="#a0aec0" font-family="Patrick Hand" font-size="11" text-anchor="middle">97°25'E (AR)</text>
@@ -585,11 +585,11 @@
 
                 <ul class="sketch-list">
                     <li><b>Total Area:</b> <span class="hl-yellow">32,87,263 sq. km</span> = <span class="hl-green">2.4%</span> of world's land.</li>
-                    <li><b>World Area Rank:</b> <span class="hl-pink">7th Largest</span> (Russia → Canada → USA → China → Brazil → Australia → <b>India</b>).</li>
+                    <li><b>World Area Rank (NCERT/GC):</b> <span class="hl-pink">7th Largest</span> (Russia → Canada → <b>China</b> → <b>USA</b> → Brazil → Australia → <b>India</b>).</li>
                     <li><b>Extreme Points:</b>
                         <ul class="sub-list">
                             <li><b>North:</b> Indira Col (Siachen, Ladakh)</li>
-                            <li><b>South (Union):</b> Indira Point / Pygmalion Pt (Great Nicobar)</li>
+                            <li><b>South (Union):</b> Indira Point / Pygmalion Pt (Great Nicobar — <span class="hl-pink">partly submerged in 2004 Tsunami</span>)</li>
                             <li><b>South (Mainland):</b> Kanyakumari / Cape Comorin (TN)</li>
                             <li><b>East:</b> Kibithu (Arunachal) | <b>West:</b> Guhar Moti (Kutch, GJ)</li>
                         </ul>
@@ -609,14 +609,11 @@
                 <!-- Visual TOC x IST Intersection SVG -->
                 <div class="visual-box">
                     <svg viewBox="0 0 320 130" width="320">
-                        <!-- TOC Horizontal -->
                         <line x1="15" y1="68" x2="305" y2="68" stroke="#69f0ae" stroke-width="3" stroke-dasharray="7 4"/>
                         <text x="20" y="58" fill="#69f0ae" font-family="Kalam" font-size="12" font-weight="bold">TOC (23°30'N) — 8 States</text>
-                        <!-- IST Vertical -->
                         <line x1="205" y1="12" x2="205" y2="118" stroke="#ffab40" stroke-width="3"/>
                         <text x="213" y="24" fill="#ffab40" font-family="Kalam" font-size="12" font-weight="bold">IST (82°30'E)</text>
                         <text x="213" y="39" fill="#a0aec0" font-family="Patrick Hand" font-size="11">GMT +5:30 | 5 States</text>
-                        <!-- Intersection Star -->
                         <circle cx="205" cy="68" r="9" fill="#ff6b9d" stroke="#fff" stroke-width="2"/>
                         <text x="205" y="100" fill="#ff6b9d" font-family="Kalam" font-size="12" font-weight="bold" text-anchor="middle">★ Chhattisgarh (Koriya/Surajpur)</text>
                         <text x="105" y="88" fill="#4fc3f7" font-family="Patrick Hand" font-size="11" text-anchor="middle">Mahi River crosses TOC twice!</text>
@@ -646,8 +643,11 @@
                         </div>
                     </li>
                 </ul>
+                <div class="trap-strip">
+                    <b>📌 PCS Trap — Cities Closest to TOC:</b> <span class="hl-yellow">Ranchi</span> (practically on it), <b>Bhopal, Gandhinagar, Agartala, Aizawl, Ujjain</b>.
+                </div>
                 <div class="tip-box">
-                    <b>🔥 Exam Trap:</b> States common to <b>BOTH</b> TOC & IST = <b>Madhya Pradesh & Chhattisgarh</b>.
+                    <b>🔥 Common States:</b> Both TOC & IST pass through <b>MP & Chhattisgarh</b>.
                 </div>
             </div>
 
@@ -708,7 +708,7 @@
                     4. Coastline, Channels & Border Lines
                 </h2>
                 <ul class="sketch-list">
-                    <li><b>Total Coastline:</b> <span class="hl-yellow">7,516.6 km</span> (Mainland: <span class="hl-blue">6,100 km</span> | Islands: 1,416.6 km).</li>
+                    <li><b>Static Coastline:</b> <span class="hl-yellow">7,516.6 km</span> (Mainland: <span class="hl-blue">6,100 km</span> | Islands: 1,416.6 km). <br><span class="hl-pink">CA Note:</span> Recent MHA/Survey of India revision = <b>~11,098.8 km</b>.</li>
                     <li><b>9 Coastal States + 4 UTs:</b>
                         <ul class="sub-list">
                             <li><i>West (5):</i> GJ, MH, GA, KA, KL | <i>East (4):</i> TN, AP, OD, WB.</li>
@@ -723,11 +723,16 @@
                     <tr><td><b>Radcliffe (1947)</b></td><td>India–Pakistan & India–Bangladesh</td></tr>
                     <tr><td><b>McMahon (1914)</b></td><td>India (Arunachal)–China</td></tr>
                     <tr><td><b>Durand (1893)</b></td><td>India (PoK)–Afghanistan / Pak–Afg</td></tr>
+                    <tr><td><b>LAC / LoC / 24th Par.</b></td><td>LAC: Ind–China | LoC: Ind–Pak | 24th/Sir Creek: Kutch</td></tr>
                     <tr><td><b>8° / 9° Channel</b></td><td>8°: Minicoy–Maldives | 9°: Minicoy–Lakshadweep</td></tr>
-                    <tr><td><b>10° Channel</b></td><td>Little Andaman – Car Nicobar</td></tr>
-                    <tr><td><b>Duncan Passage</b></td><td>South Andaman – Little Andaman</td></tr>
-                    <tr><td><b>Palk Strait / Mannar</b></td><td>India (Tamil Nadu) – Sri Lanka</td></tr>
+                    <tr><td><b>10° / Duncan Pass</b></td><td>10°: Little And.–Car Nicobar | Duncan: S.–Little And.</td></tr>
+                    <tr><td><b>Coco / Great Ch.</b></td><td>Coco: N. Andaman–Myanmar | Great: G. Nicobar–Sumatra</td></tr>
+                    <tr><td><b>Palk Strait / Mannar</b></td><td>India (TN) – Sri Lanka</td></tr>
                 </table>
+
+                <div class="trap-strip">
+                    <b>📌 Pamban / Rameswaram:</b> <b>Adam's Bridge (Rama Setu)</b> lies between <b>Dhanushkodi (Pamban Island, TN)</b> & <b>Mannar Island (Sri Lanka)</b>.
+                </div>
             </div>
 
             <!-- Card 5: Largest & Smallest States, UTs & Districts -->
@@ -828,7 +833,6 @@
                     <li><b>Total Pop:</b> <span class="hl-yellow">121.08 Cr</span> (17.5% world) — Male <b>51.47%</b> | Female <b>48.53%</b>.</li>
                 </ul>
 
-                <!-- Visual Rural vs Urban Bar -->
                 <div class="visual-box" style="padding:10px 12px;">
                     <div class="bar-label">
                         <span class="hl-green">🌾 Rural: 68.84%</span>
@@ -978,7 +982,6 @@
                     <li><b>ST (8.6%):</b> Max % State = <span class="hl-green">Mizoram (94.4%)</span> | UT = <span class="hl-green">Lakshadweep (94.8%)</span> | Max Abs = <span class="hl-blue">MP</span> | Zero ST: PB, HR, CHD, DL, PY.</li>
                 </ul>
 
-                <!-- Visual Religion Breakdown Bar -->
                 <div class="visual-box" style="padding:10px 12px; margin-bottom:0;">
                     <div style="font-size:0.9rem; margin-bottom:5px; color:var(--accent-yellow); font-family:var(--font-head);">Religious Composition (Census 2011)</div>
                     <div class="bar-track" style="height:12px; display:flex;">
@@ -999,7 +1002,7 @@
     <script>
         let isHighlightMode = false;
         const boardContainer = document.getElementById('board-container');
-        const STORAGE_KEY = 'india_geo_census_visual_v3';
+        const STORAGE_KEY = 'india_geo_census_visual_v4';
 
         const btnNote = document.getElementById('add-note-btn');
         const btnHighlight = document.getElementById('highlight-btn');
