@@ -49,6 +49,7 @@
             right: 18px;
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
             z-index: 9999;
             background: rgba(20, 22, 25, 0.92);
             padding: 9px 14px;
@@ -78,6 +79,13 @@
 
         .action-btn.active {
             background: var(--accent-yellow);
+            color: #111;
+            border-color: #111;
+            font-weight: bold;
+        }
+
+        .action-btn.copied {
+            background: var(--accent-green);
             color: #111;
             border-color: #111;
             font-weight: bold;
@@ -479,6 +487,7 @@
     <div id="action-bar">
         <button id="add-note-btn" class="action-btn">📝 ADD NOTES</button>
         <button id="highlight-btn" class="action-btn">🖍️ HIGHLIGHT</button>
+        <button id="copy-btn" class="action-btn">📋 COPY</button>
         <button id="save-btn" class="action-btn">☁️ SAVE DOM</button>
     </div>
 
@@ -488,7 +497,6 @@
         <!-- Hero Ultra-Short Quick Revision Sheet -->
         <div class="revision-header">
             <div class="hero-top">
-                <!-- Compass SVG Icon -->
                 <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
                     <circle cx="32" cy="32" r="28" stroke="#ffd54f" stroke-width="3" stroke-dasharray="6 4"/>
                     <polygon points="32,8 38,32 32,28 26,32" fill="#ff6b9d"/>
@@ -559,7 +567,6 @@
                     1. Size, Extent & Extreme Points
                 </h2>
 
-                <!-- Custom SVG Compass & Dimension Schematic -->
                 <div class="visual-box">
                     <svg viewBox="0 0 340 215" width="340">
                         <line x1="170" y1="28" x2="170" y2="185" stroke="#4fc3f7" stroke-width="2.5" stroke-dasharray="5 4"/>
@@ -606,7 +613,6 @@
                     2. Tropic of Cancer (TOC) & IST
                 </h2>
 
-                <!-- Visual TOC x IST Intersection SVG -->
                 <div class="visual-box">
                     <svg viewBox="0 0 320 130" width="320">
                         <line x1="15" y1="68" x2="305" y2="68" stroke="#69f0ae" stroke-width="3" stroke-dasharray="7 4"/>
@@ -661,7 +667,6 @@
                 </h2>
                 <p style="margin:0 0 10px;">Total: <span class="hl-yellow">15,200 km</span> (MHA: 15,106.7 km) across <b>16 States + 2 UTs</b>.</p>
 
-                <!-- Visual Proportional Bar Chart -->
                 <div class="bar-row">
                     <div class="bar-label"><span><b>1. Bangladesh</b> (WB, AS, ML, TR, MZ)</span><span class="hl-green">4,096.7 km</span></div>
                     <div class="bar-track"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,#69f0ae,#00c853);"></div></div>
@@ -1002,10 +1007,11 @@
     <script>
         let isHighlightMode = false;
         const boardContainer = document.getElementById('board-container');
-        const STORAGE_KEY = 'india_geo_census_visual_v4';
+        const STORAGE_KEY = 'india_geo_census_visual_v5';
 
         const btnNote = document.getElementById('add-note-btn');
         const btnHighlight = document.getElementById('highlight-btn');
+        const btnCopy = document.getElementById('copy-btn');
         const btnSave = document.getElementById('save-btn');
 
         function loadState() {
@@ -1060,6 +1066,120 @@
                 parent.removeChild(e.target);
                 saveState();
             }
+        });
+
+        // Copy All Shortnotes as AI-Ready Markdown
+        function cleanText(el) {
+            return el.innerText.replace(/\s+/g, ' ').trim();
+        }
+
+        function tableToMarkdown(table) {
+            const rows = Array.from(table.querySelectorAll('tr'));
+            if (!rows.length) return '';
+            const mdRows = rows.map(row => {
+                const cells = Array.from(row.querySelectorAll('th, td')).map(c => cleanText(c).replace(/\|/g, '/'));
+                return '| ' + cells.join(' | ') + ' |';
+            });
+            const colCount = rows[0].querySelectorAll('th, td').length;
+            const sep = '| ' + Array(colCount).fill('---').join(' | ') + ' |';
+            mdRows.splice(1, 0, sep);
+            return mdRows.join('\n');
+        }
+
+        function extractNotesMarkdown() {
+            const lines = [];
+            const title = boardContainer.querySelector('.revision-header h1');
+            if (title) lines.push(`# ${cleanText(title)}\n`);
+
+            // Ultra-short revision KPIs & quick facts
+            const kpis = Array.from(boardContainer.querySelectorAll('.kpi-pill')).map(p => {
+                const val = p.querySelector('.kpi-val');
+                const lbl = p.querySelector('.kpi-lbl');
+                return `- **${val ? cleanText(val) : ''}**: ${lbl ? cleanText(lbl) : ''}`;
+            });
+            const quickFacts = Array.from(boardContainer.querySelectorAll('.quick-facts > div')).map(d => `- ${cleanText(d)}`);
+            if (kpis.length || quickFacts.length) {
+                lines.push('## Ultra-Short Revision Sheet');
+                lines.push(...kpis, ...quickFacts, '');
+            }
+
+            // Walk through section banners and cards in DOM order
+            const nodes = boardContainer.querySelectorAll('.section-banner, .card');
+            nodes.forEach(node => {
+                if (node.classList.contains('section-banner')) {
+                    lines.push(`\n## ${cleanText(node)}\n`);
+                } else if (node.classList.contains('card')) {
+                    const h2 = node.querySelector('h2');
+                    if (h2) lines.push(`### ${cleanText(h2)}`);
+
+                    Array.from(node.children).forEach(child => {
+                        if (child.tagName === 'H2') return;
+                        if (child.tagName === 'P') {
+                            lines.push(cleanText(child));
+                        } else if (child.classList.contains('bar-row')) {
+                            const lbl = child.querySelector('.bar-label');
+                            if (lbl) lines.push(`- ${cleanText(lbl)}`);
+                        } else if (child.classList.contains('visual-box')) {
+                            const cap = child.querySelector('.visual-caption');
+                            const lbl = child.querySelector('.bar-label');
+                            if (lbl) lines.push(`- ${cleanText(lbl)}`);
+                            if (cap) lines.push(`- ${cleanText(cap)}`);
+                        } else if (child.classList.contains('sketch-list')) {
+                            Array.from(child.children).forEach(li => {
+                                const sub = li.querySelector('.sub-list');
+                                const clone = li.cloneNode(true);
+                                const cloneSub = clone.querySelector('.sub-list');
+                                if (cloneSub) cloneSub.remove();
+                                lines.push(`- ${cleanText(clone)}`);
+                                if (sub) {
+                                    Array.from(sub.children).forEach(sli => {
+                                        lines.push(`  - ${cleanText(sli)}`);
+                                    });
+                                }
+                            });
+                        } else if (child.tagName === 'TABLE') {
+                            lines.push('\n' + tableToMarkdown(child) + '\n');
+                        } else if (child.classList.contains('tip-box') || child.classList.contains('trap-strip')) {
+                            lines.push(`> ${cleanText(child)}`);
+                        }
+                    });
+                    lines.push('');
+                }
+            });
+
+            // User-added sticky notes
+            const stickies = Array.from(boardContainer.querySelectorAll('.sticky-note .note-content'))
+                .map(n => cleanText(n))
+                .filter(Boolean);
+            if (stickies.length) {
+                lines.push('## Personal Sticky Notes');
+                stickies.forEach(s => lines.push(`- ${s}`));
+            }
+
+            return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
+        btnCopy.addEventListener('click', async () => {
+            const md = extractNotesMarkdown();
+            try {
+                await navigator.clipboard.writeText(md);
+            } catch (err) {
+                const ta = document.createElement('textarea');
+                ta.value = md;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            const origText = btnCopy.textContent;
+            btnCopy.textContent = '✅ COPIED!';
+            btnCopy.classList.add('copied');
+            setTimeout(() => {
+                btnCopy.textContent = origText;
+                btnCopy.classList.remove('copied');
+            }, 2000);
         });
 
         // Sticky Notes
