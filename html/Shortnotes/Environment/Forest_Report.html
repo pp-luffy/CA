@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India &amp; Odisha Forest Report Data (ISFR 2023 + 2025–26 Updates) — Sketchnote Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --bg-dot: #2b2b2b;
+      --card-bg: #232323;
+      --card-border: #3a3a3a;
+      --text: #f0f0f0;
+      --muted: #b8b8b8;
+      --yellow: #ffd166;
+      --cyan: #4cc9f0;
+      --green: #52d17a;
+      --pink: #ff6b9d;
+      --orange: #ff9f43;
+      --purple: #b388ff;
+      --red: #ff5c5c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      padding: 86px 18px 90px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--text);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .badge {
+      font-family: 'Kalam', cursive, sans-serif;
+    }
+
+    /* Interactive Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(26, 26, 26, 0.94);
+      border: 2px dashed var(--green);
+      border-radius: 50px;
+      padding: 8px 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .action-btn {
+      font-family: 'Kalam', cursive;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--card-border);
+      background: #2b2b2b;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--yellow);
+    }
+
+    .action-btn.active {
+      background: var(--yellow);
+      color: #111111;
+      border-color: var(--yellow);
+    }
+
+    .hl-palette {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding-left: 6px;
+      border-left: 1px dashed #555;
+    }
+
+    .hl-palette.show {
+      display: flex;
+    }
+
+    .hl-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .hl-swatch.selected {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px var(--cyan);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+      background: #222;
+      color: var(--green);
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: 'Kalam', cursive;
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .board-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .board-header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      color: var(--green);
+      text-shadow: 2px 3px 0 #000;
+      letter-spacing: 0.4px;
+    }
+
+    .board-header .subtitle {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 16px;
+      border: 2px dashed var(--yellow);
+      border-radius: 16px;
+      color: var(--yellow);
+      font-size: 1.02rem;
+      background: rgba(255, 209, 102, 0.08);
+    }
+
+    /* Ultra-Short Quick Revision Sheet */
+    .quick-sheet {
+      background: #202328;
+      border: 2.5px dashed var(--yellow);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 38px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .quick-sheet::before {
+      content: "⚡ 60-SECOND ULTRA-SHORT REVISION SHEET";
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      background: var(--yellow);
+      color: #111;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 2px 14px;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .quick-box {
+      background: #181a1e;
+      border: 1.5px solid #353a42;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .quick-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--cyan);
+      border-bottom: 1px dashed #3d434d;
+      padding-bottom: 3px;
+    }
+
+    .quick-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.96rem;
+    }
+
+    .quick-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      text-align: center;
+      font-size: 1.85rem;
+      margin: 34px 0 22px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* Masonry / Polaroid Grid */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 22px;
+    }
+
+    .masonry-grid.two-col {
+      column-count: 2;
+    }
+
+    .polaroid {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-bottom-width: 12px;
+      border-radius: 14px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-0.5deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(0.5deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 76px;
+      height: 20px;
+      background: rgba(82, 209, 122, 0.26);
+      border: 1px dashed rgba(82, 209, 122, 0.6);
+      border-radius: 3px;
+    }
+
+    .polaroid.odisha-card .tape {
+      background: rgba(255, 159, 67, 0.28);
+      border-color: rgba(255, 159, 67, 0.65);
+    }
+
+    .polaroid.update-card .tape {
+      background: rgba(179, 136, 255, 0.28);
+      border-color: rgba(179, 136, 255, 0.65);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px dashed #3e3e3e;
+      padding-bottom: 6px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--cyan);
+      line-height: 1.25;
+    }
+
+    .polaroid.odisha-card .card-header h3 {
+      color: var(--orange);
+    }
+
+    .polaroid.update-card .card-header h3 {
+      color: var(--purple);
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      white-space: nowrap;
+    }
+
+    .polaroid ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .polaroid li {
+      margin-bottom: 6px;
+    }
+
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+
+    .stat-pill {
+      background: #1a1d22;
+      border: 1.5px solid #3b414c;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 0.95rem;
+    }
+
+    .hl-yellow { color: var(--yellow); font-weight: 700; }
+    .hl-cyan { color: var(--cyan); font-weight: 700; }
+    .hl-green { color: var(--green); font-weight: 700; }
+    .hl-pink { color: var(--pink); font-weight: 700; }
+    .hl-orange { color: var(--orange); font-weight: 700; }
+    .hl-purple { color: var(--purple); font-weight: 700; }
+    .hl-red { color: var(--red); font-weight: 700; }
+
+    /* User Highlight Spans */
+    .user-highlight {
+      border-radius: 4px;
+      padding: 0 3px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .user-highlight:hover {
+      opacity: 0.78;
+      text-decoration: line-through;
+    }
+
+    body.highlight-mode {
+      cursor: text;
+    }
+
+    /* Sticky Notes */
+    .sticky-note {
+      position: absolute;
+      min-width: 200px;
+      min-height: 150px;
+      width: 230px;
+      height: 180px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      resize: both;
+      overflow: hidden;
+      border: 2px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .sticky-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      background: rgba(0, 0, 0, 0.18);
+      cursor: move;
+      user-select: none;
+    }
+
+    .sticky-colors {
+      display: flex;
+      gap: 5px;
+    }
+
+    .sticky-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .sticky-delete {
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      color: inherit;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .sticky-content {
+      flex: 1;
+      padding: 10px;
+      outline: none;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 17px;
+      line-height: 1.35;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 980px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masonry-grid,
+      .masonry-grid.two-col {
+        column-count: 1;
+      }
+      .polaroid:nth-child(odd),
+      .polaroid:nth-child(even) {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Workspace Action Bar -->
+  <div class="action-bar" id="workspace-toolbar" data-ui="transient">
+    <button class="action-btn" id="btn-add-note" title="Create a draggable sticky note">📝 ADD NOTES</button>
+    <button class="action-btn" id="btn-highlight" title="Toggle highlight mode (select text to highlight, click highlight to undo)">🖍️ HIGHLIGHT</button>
+    <div class="hl-palette" id="hl-palette">
+      <span class="hl-swatch selected" data-color="#ffd166" style="background:#ffd166;" title="Yellow"></span>
+      <span class="hl-swatch" data-color="#4cc9f0" style="background:#4cc9f0;" title="Cyan"></span>
+      <span class="hl-swatch" data-color="#52d17a" style="background:#52d17a;" title="Green"></span>
+      <span class="hl-swatch" data-color="#ff6b9d" style="background:#ff6b9d;" title="Pink"></span>
+      <span class="hl-swatch" data-color="#7c3aed" style="background:#7c3aed;" title="Deep Purple"></span>
+    </div>
+    <button class="action-btn" id="btn-save" title="Clone-Save clean HTML snapshot">☁️ SAVE</button>
+  </div>
+
+  <div class="toast" id="toast" data-ui="transient"></div>
+
+  <div class="container" id="sketchnote-canvas">
+
+    <!-- Header -->
+    <header class="board-header">
+      <h1>🌳 India &amp; Odisha — Latest Forest Report Board</h1>
+      <div class="subtitle">ISFR 2023 (18th Report, Dec 2024 — Latest Official FSI Report as of Nov 2026) + FAO GFRA 2025 + 2025–26 Updates</div>
+    </header>
+
+    <!-- Ultra-Short Revision Sheet -->
+    <section class="quick-sheet">
+      <div class="quick-grid">
+        <div class="quick-box">
+          <h3>🇮🇳 India Snapshot (ISFR 2023)</h3>
+          <ul>
+            <li><b>Forest + Tree:</b> <span class="hl-yellow">25.17%</span> (8,27,357 sq km; +1,445)</li>
+            <li><b>Forest:</b> <span class="hl-green">21.76%</span> (+156) | <b>Tree:</b> <span class="hl-cyan">3.41%</span> (+1,289)</li>
+            <li><b>RFA:</b> 23.59% (MP &gt; MH &gt; <b>Odisha</b>)</li>
+            <li><b>Top Area:</b> MP | <b>Top %:</b> Lakshadweep / Mizoram | <b>Lowest:</b> Haryana (3.65%)</li>
+            <li><b>Global (GFRA 2025):</b> <span class="hl-purple">9th</span> Area, <span class="hl-purple">3rd</span> Gain, <span class="hl-purple">5th</span> Carbon Sink</li>
+          </ul>
+        </div>
+
+        <div class="quick-box">
+          <h3>🗺️ Odisha Snapshot (ISFR 2023)</h3>
+          <ul>
+            <li><b>Forest + Tree:</b> <span class="hl-orange">37.63%</span> (58,597.01 sq km; +558.57 — <b>Joint 2nd gain</b>)</li>
+            <li><b>Forest Cover:</b> <span class="hl-yellow">33.67%</span> (52,433.56 sq km; <b>4th area, 3rd gain</b>)</li>
+            <li><b>RFA:</b> 61,204 sq km (39.31% — <b>3rd in India</b>)</li>
+            <li><b>Mangroves:</b> 259.06 sq km (<b>Kendrapara: 212.69</b>)</li>
+            <li><b>Fires:</b> 20,973 (<b>2nd in India</b>) | <b>Top Tree:</b> Sal</li>
+          </ul>
+        </div>
+
+        <div class="quick-box">
+          <h3>🚀 2025–2026 Exam Updates</h3>
+          <ul>
+            <li><b>No ISFR 2025 yet</b> (as of Nov 2026).</li>
+            <li><b>MoSPI 2025:</b> Provisioning = <b>₹37.93k Cr</b>; Odisha <b>+1.97%</b> RFA share (2nd).</li>
+            <li><b>Ek Ped Maa Ke Naam (Jan '26):</b> Odisha <b>8.10 Cr</b> (5th).</li>
+            <li><b>2025 Odisha Censuses:</b> 1,881 crocs, 710 dolphins, 10.87L Chilika birds.</li>
+            <li><b>FRA 2026:</b> Habitat Guidelines (Jan) &amp; Digital Platform (Nov).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INDIA -->
+    <h2 class="section-title" style="color: var(--cyan);">🇮🇳 1. India — Latest Forest Data (ISFR 2023 &amp; GFRA 2025)</h2>
+
+    <div class="masonry-grid">
+
+      <article class="polaroid">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>📊 Headline Cover &amp; RFA</h3>
+          <span class="badge">ISFR 2023</span>
+        </div>
+        <ul>
+          <li><b>Total Forest + Tree Cover:</b> <span class="hl-yellow">8,27,357 sq km (25.17% of GA)</span> — increase of <span class="hl-green">+1,445 sq km</span> vs 2021.</li>
+          <li><b>Forest Cover:</b> <span class="hl-cyan">7,15,343 sq km (21.76% of GA)</span> — increase of <span class="hl-green">+156 sq km</span>.</li>
+          <li><b>Tree Cover:</b> <span class="hl-cyan">1,12,014 sq km (3.41% of GA)</span> — increase of <span class="hl-green">+1,289 sq km</span>.</li>
+          <li><b>Recorded Forest Area (RFA):</b> <span class="hl-yellow">23.59% of GA</span> (Top 3: <b>MP &gt; Maharashtra &gt; Odisha</b>).</li>
+        </ul>
+      </article>
+
+      <article class="polaroid">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>🏆 Top &amp; Bottom States/UTs</h3>
+          <span class="badge">RANKINGS</span>
+        </div>
+        <ul>
+          <li><b>Largest Forest Cover (Area):</b> <span class="hl-yellow">Madhya Pradesh</span> (77,073 sq km) &gt; Arunachal Pradesh (65,882) &gt; Chhattisgarh (55,812) &gt; <span class="hl-orange">Odisha (4th)</span>.</li>
+          <li><b>Largest Forest + Tree Cover (Area):</b> <span class="hl-yellow">Madhya Pradesh</span> (85,724 sq km) &gt; Arunachal Pradesh (67,083) &gt; Maharashtra (65,383).</li>
+          <li><b>Highest Forest Cover (% of GA):</b> <span class="hl-green">Lakshadweep (91.33%)</span> &gt; <span class="hl-green">Mizoram (85.34%, top state)</span> &gt; Andaman &amp; Nicobar (81.62%).</li>
+          <li><b>Lowest Forest Cover (% &amp; Area):</b> <span class="hl-red">Haryana (3.65%)</span>.</li>
+        </ul>
+      </article>
+
+      <article class="polaroid">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>📈 Top Gainers &amp; &gt;33% Club</h3>
+          <span class="badge">2021–2023</span>
+        </div>
+        <ul>
+          <li><b>Max Gain in Forest Cover (2021–23):</b> <span class="hl-green">Mizoram</span> (+242 sq km) &gt; Gujarat (+180 sq km) &gt; <span class="hl-orange">Odisha (+152 sq km, 3rd)</span>.</li>
+          <li><b>Max Gain in Forest + Tree Cover:</b> <span class="hl-green">Chhattisgarh</span> (+684 sq km) &gt; <span class="hl-yellow">Uttar Pradesh (+559)</span> &amp; <span class="hl-orange">Odisha (+559, joint 2nd)</span> &gt; Rajasthan (+394).</li>
+          <li><b>States/UTs with &gt; 33% Cover:</b> <span class="hl-cyan">19 States/UTs</span> (<b>8 have &gt; 75%:</b> Lakshadweep, Mizoram, A&amp;N, Arunachal, Nagaland, Meghalaya, Tripura, Manipur).</li>
+        </ul>
+      </article>
+
+      <article class="polaroid">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>🌊 Mangroves, Carbon &amp; Fires</h3>
+          <span class="badge">ECOLOGY</span>
+        </div>
+        <ul>
+          <li><b>Mangrove Cover:</b> <span class="hl-cyan">4,991.7 sq km</span> (decrease of <span class="hl-red">-7.43 sq km</span>); Top: <b>West Bengal &gt; Gujarat &gt; A&amp;N Islands</b>.</li>
+          <li><b>Carbon Stock:</b> <span class="hl-green">7,285.5 Mt</span> (+81.5 Mt); <span class="hl-yellow">30.43 billion tonnes CO₂ eq</span> (<b>2.29 Bn tonnes</b> additional sink achieved vs 2005 base).</li>
+          <li><b>Forest Fires (2023–24):</b> <span class="hl-pink">2,03,544 incidents</span> (down from 2.23 lakh in 2021–22); Top: <b>Uttarakhand &gt; <span class="hl-orange">Odisha (2nd)</span> &gt; Chhattisgarh</b>.</li>
+        </ul>
+      </article>
+
+      <article class="polaroid">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>🌍 Global Rank (FAO GFRA 2025)</h3>
+          <span class="badge">OCT 2025</span>
+        </div>
+        <ul>
+          <li><b>Total Forest Area:</b> <span class="hl-yellow">9th globally</span> (<b>72.7M ha</b>, up from 10th).</li>
+          <li><b>Net Annual Forest Gain:</b> <span class="hl-green">3rd globally</span>.</li>
+          <li><b>Global Carbon Sink:</b> <span class="hl-cyan">5th globally</span> (removing <b>150 Mt CO₂/yr</b>).</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- SECTION 2: ODISHA -->
+    <h2 class="section-title" style="color: var(--orange);">🗺️ 2. Odisha — Latest Forest Data (ISFR 2023 • GA: 1,55,707 sq km)</h2>
+
+    <div class="masonry-grid">
+
+      <article class="polaroid odisha-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>🌲 Odisha Cover &amp; Density</h3>
+          <span class="badge">ISFR 2023</span>
+        </div>
+        <ul>
+          <li><b>Total Forest + Tree Cover:</b> <span class="hl-yellow">58,597.01 sq km (37.63% of GA)</span> — <span class="hl-green">+558.57 sq km</span> vs 2021 (<b>joint 2nd highest gain in India</b>).</li>
+          <li><b>Forest Cover:</b> <span class="hl-cyan">52,433.56 sq km (33.67% of GA)</span> — <span class="hl-green">+151.89 sq km</span> vs 2021 (<b>4th largest in India; 3rd highest gain</b>).</li>
+          <li><b>Tree Cover (Outside Forest):</b> <span class="hl-yellow">6,163.45 sq km (~3.96% of GA)</span>.</li>
+          <li><b>Canopy Density Breakdown:</b>
+            <div class="stat-strip">
+              <span class="stat-pill"><b>VDF:</b> 7,224.42 sq km</span>
+              <span class="stat-pill"><b>MDF:</b> 21,065.55 sq km</span>
+              <span class="stat-pill"><b>Open:</b> 24,143.59 sq km</span>
+              <span class="stat-pill"><b>Scrub:</b> 4,632.68 sq km</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="polaroid odisha-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>📜 RFA, Mangroves &amp; Fires</h3>
+          <span class="badge">ODISHA</span>
+        </div>
+        <ul>
+          <li><b>Recorded Forest Area (RFA):</b> <span class="hl-yellow">61,204 sq km (39.31% of GA)</span> — <b>3rd largest in India</b> (<b>Reserved:</b> 58.9%, <b>Protected:</b> 40.8%, <b>Unclassed:</b> 0.4%).</li>
+          <li><b>Mangrove Cover:</b> <span class="hl-cyan">259.06 sq km</span> (<span class="hl-green">+1.55 sq km</span> vs 2021; <b>+17%</b> since 2011).</li>
+          <li><b>District-wise Mangroves:</b> <span class="hl-yellow">Kendrapara (212.69 sq km — Bhitarkanika)</span> &gt; Bhadrak (32.4) &gt; Jagatsinghpur (8.4) &gt; Balasore (4.8) &gt; Puri (0.7).</li>
+          <li><b>Dominant Tree Species:</b> <span class="hl-green">Sal</span> (<i>Shorea robusta</i>).</li>
+          <li><b>Forest Fires (2023–24):</b> <span class="hl-red">20,973 incidents</span> (<b>2nd highest in India</b>, after Uttarakhand).</li>
+        </ul>
+      </article>
+
+      <article class="polaroid odisha-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>📍 Odisha District Standings</h3>
+          <span class="badge">DISTRICTS</span>
+        </div>
+        <ul>
+          <li><b>Most Forested Districts:</b> <span class="hl-green">Kandhamal</span> (5,402.03 sq km; <b>67.35%</b>) &amp; <span class="hl-green">Mayurbhanj</span> (4,098.74 sq km; <b>39.34%</b>).</li>
+          <li><b>Top Gaining Districts (2021–23):</b> <span class="hl-cyan">Ganjam</span> (+169 sq km) &gt; <span class="hl-cyan">Nuapada</span> (+78.52 sq km) &gt; <span class="hl-cyan">Koraput</span> (+25.86 sq km).</li>
+          <li><b>Top Losing Districts (2021–23):</b> <span class="hl-red">Kalahandi</span> (-61.94 sq km) &gt; <span class="hl-red">Sambalpur</span> (-31.27 sq km) &gt; <span class="hl-red">Keonjhar</span> (-30.92 sq km) &gt; <span class="hl-red">Nabarangpur</span> (-29.46 sq km).</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- SECTION 3: 2025-2026 UPDATES -->
+    <h2 class="section-title" style="color: var(--purple);">🚀 3. Four Major 2025–2026 Updates (No ISFR 2025 Yet as of Nov 2026)</h2>
+
+    <div class="masonry-grid two-col">
+
+      <article class="polaroid update-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>1. FAO GFRA 2025</h3>
+          <span class="badge">OCT 2025</span>
+        </div>
+        <ul>
+          <li>India rose from 10th to <span class="hl-yellow">9th globally</span> in total forest area (<b>72.7 million ha</b>).</li>
+          <li>Retained <span class="hl-green">3rd</span> in net annual forest gain.</li>
+          <li>Ranked <span class="hl-cyan">5th</span> among global carbon sinks (removing <b>150 Mt CO₂/year</b>).</li>
+        </ul>
+      </article>
+
+      <article class="polaroid update-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>2. MoSPI Environmental Accounting on Forest 2025</h3>
+          <span class="badge">SEP 2025</span>
+        </div>
+        <ul>
+          <li>India's forest provisioning services (timber + NTFP) reached <span class="hl-yellow">₹37.93 thousand crore</span> (<b>~0.16% of GDP</b>), with <b>Maharashtra, Gujarat, and Kerala</b> at the top.</li>
+          <li>Highlighted <span class="hl-orange">Odisha (+1.97%)</span> as having the <b>2nd highest rise in Recorded Forest Area (RFA) share</b> between 2013–2023 (after <b>Uttarakhand at 6.3%</b>).</li>
+        </ul>
+      </article>
+
+      <article class="polaroid update-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>3. Odisha Forestry &amp; Wildlife Updates</h3>
+          <span class="badge">2025–2026</span>
+        </div>
+        <ul>
+          <li><b>Ek Ped Maa Ke Naam (Jan 2026):</b> Odisha planted <span class="hl-green">8.10 crore seedlings</span> (beating its 7.5 crore target), ranking <span class="hl-yellow">5th nationwide</span> on the <b>MeriLiFE portal</b>.</li>
+          <li><b>Palmyra Palm (<i>Tala</i>) Plan:</b> Planted <b>19 lakh</b> palm seeds (2024–25) and <b>18 lakh</b> (2025–26) along forest boundaries to <span class="hl-cyan">reduce lightning deaths</span>.</li>
+          <li><b>2025 Wildlife Censuses:</b> <span class="hl-yellow">1,881</span> saltwater crocodiles (Rajnagar/Bhadrak); <span class="hl-cyan">710</span> coastal dolphins (<b>188 Irrawaddy</b>, with <b>159 in Chilika</b>); and <span class="hl-green">10.87 lakh</span> winter waterbirds in Chilika.</li>
+        </ul>
+      </article>
+
+      <article class="polaroid update-card">
+        <div class="tape"></div>
+        <div class="card-header">
+          <h3>4. Forest Rights Act (FRA) 2026</h3>
+          <span class="badge">2026</span>
+        </div>
+        <ul>
+          <li>The Centre issued <span class="hl-yellow">Habitat-Rights Guidelines</span> in <b>Jan 2026</b>.</li>
+          <li>Launched the <span class="hl-cyan">National FRA Digital Platform</span> in <b>Nov 2026</b>.</li>
+        </ul>
+      </article>
+
+    </div>
+
+  </div>
+
+  <!-- Container for persisted sticky notes -->
+  <div id="notes-layer"></div>
+
+  <script>
+    (function () {
+      const STORAGE_NOTES_KEY = 'forest_report_sketchnote_notes_v1';
+      const STORAGE_CANVAS_KEY = 'forest_report_sketchnote_canvas_v1';
+
+      const btnAddNote = document.getElementById('btn-add-note');
+      const btnHighlight = document.getElementById('btn-highlight');
+      const hlPalette = document.getElementById('hl-palette');
+      const btnSave = document.getElementById('btn-save');
+      const notesLayer = document.getElementById('notes-layer');
+      const canvasEl = document.getElementById('sketchnote-canvas');
+      const toastEl = document.getElementById('toast');
+
+      let highlightMode = false;
+      let currentHighlightColor = '#ffd166';
+      const NOTE_COLORS = ['#fff59d', '#ffccbc', '#b2dfdb', '#d1c4e9', '#bbdefb'];
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._timer);
+        toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // Auto-contrast text color based on hex luminance
+      function getContrastColor(hex) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return luminance > 0.55 ? '#111111' : '#ffffff';
+      }
+
+      function persistNotes() {
+        const notes = [];
+        notesLayer.querySelectorAll('.sticky-note').forEach(note => {
+          notes.push({
+            id: note.dataset.id,
+            left: note.style.left,
+            top: note.style.top,
+            width: note.style.width,
+            height: note.style.height,
+            bg: note.dataset.bg || '#fff59d',
+            text: note.querySelector('.sticky-content').innerText
+          });
+        });
+        try {
+          localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+        } catch (e) {}
+      }
+
+      function persistCanvas() {
+        try {
+          localStorage.setItem(STORAGE_CANVAS_KEY, canvasEl.innerHTML);
+        } catch (e) {}
+      }
+
+      function bindStickyNote(note) {
+        const header = note.querySelector('.sticky-header');
+        const content = note.querySelector('.sticky-content');
+        const delBtn = note.querySelector('.sticky-delete');
+        const colorDots = note.querySelectorAll('.sticky-color-dot');
+
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        header.addEventListener('mousedown', (e) => {
+          if (e.target.classList.contains('sticky-color-dot') || e.target.classList.contains('sticky-delete')) return;
+          isDragging = true;
+          offsetX = e.pageX - note.offsetLeft;
+          offsetY = e.pageY - note.offsetTop;
+          note.style.zIndex = 6000;
+          e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          note.style.left = Math.max(0, e.pageX - offsetX) + 'px';
+          note.style.top = Math.max(70, e.pageY - offsetY) + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isDragging) {
+            isDragging = false;
+            note.style.zIndex = 5000;
+            persistNotes();
+          }
+        });
+
+        colorDots.forEach(dot => {
+          dot.addEventListener('click', () => {
+            const c = dot.dataset.color;
+            note.style.backgroundColor = c;
+            note.style.color = getContrastColor(c);
+            note.dataset.bg = c;
+            persistNotes();
+          });
+        });
+
+        delBtn.addEventListener('click', () => {
+          note.remove();
+          persistNotes();
+        });
+
+        content.addEventListener('input', persistNotes);
+        note.addEventListener('mouseup', persistNotes);
+      }
+
+      function createStickyNote(data = {}) {
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        const bg = data.bg || NOTE_COLORS[0];
+        note.dataset.id = data.id || ('note_' + Date.now() + '_' + Math.floor(Math.random() * 1000));
+        note.dataset.bg = bg;
+        note.style.backgroundColor = bg;
+        note.style.color = getContrastColor(bg);
+        note.style.left = data.left || (window.scrollX + Math.min(window.innerWidth - 260, 80 + Math.random() * 140)) + 'px';
+        note.style.top = data.top || (window.scrollY + 110 + Math.random() * 80) + 'px';
+        if (data.width) note.style.width = data.width;
+        if (data.height) note.style.height = data.height;
+
+        const dotsHtml = NOTE_COLORS.map(c =>
+          `<span class="sticky-color-dot" data-color="${c}" style="background:${c};" title="Change color"></span>`
+        ).join('');
+
+        note.innerHTML = `
+          <div class="sticky-header">
+            <div class="sticky-colors">${dotsHtml}</div>
+            <button class="sticky-delete" title="Delete note">✕</button>
+          </div>
+          <div class="sticky-content" contenteditable="true" spellcheck="false"></div>
+        `;
+        note.querySelector('.sticky-content').innerText = data.text || 'Write your revision note here...';
+        notesLayer.appendChild(note);
+        bindStickyNote(note);
+        persistNotes();
+        return note;
+      }
+
+      // Smart Hydration: Load from localStorage if present, else hydrate static DOM notes
+      function smartHydrate() {
+        let savedCanvas = null;
+        let savedNotes = null;
+        try {
+          savedCanvas = localStorage.getItem(STORAGE_CANVAS_KEY);
+          savedNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+        } catch (e) {}
+
+        if (savedCanvas) {
+          canvasEl.innerHTML = savedCanvas;
+        }
+
+        if (savedNotes) {
+          try {
+            const parsed = JSON.parse(savedNotes);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              notesLayer.innerHTML = '';
+              parsed.forEach(n => createStickyNote(n));
+              return;
+            }
+          } catch (e) {}
+        }
+
+        notesLayer.querySelectorAll('.sticky-note').forEach(existingNote => {
+          bindStickyNote(existingNote);
+        });
+      }
+
+      // Highlight tool
+      btnHighlight.addEventListener('click', () => {
+        highlightMode = !highlightMode;
+        btnHighlight.classList.toggle('active', highlightMode);
+        hlPalette.classList.toggle('show', highlightMode);
+        document.body.classList.toggle('highlight-mode', highlightMode);
+        showToast(highlightMode ? '🖍️ Highlight ON: select text to mark (click highlight to undo)' : '🖍️ Highlight OFF');
+      });
+
+      hlPalette.querySelectorAll('.hl-swatch').forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          hlPalette.querySelectorAll('.hl-swatch').forEach(s => s.classList.remove('selected'));
+          swatch.classList.add('selected');
+          currentHighlightColor = swatch.dataset.color;
+        });
+      });
+
+      canvasEl.addEventListener('mouseup', () => {
+        if (!highlightMode) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+        const range = sel.getRangeAt(0);
+        if (!canvasEl.contains(range.commonAncestorContainer)) return;
+
+        const span = document.createElement('span');
+        span.className = 'user-highlight';
+        span.style.backgroundColor = currentHighlightColor;
+        span.style.color = getContrastColor(currentHighlightColor);
+        span.title = 'Click to remove highlight';
+
+        try {
+          range.surroundContents(span);
+          sel.removeAllRanges();
+          persistCanvas();
+        } catch (err) {
+          const fragment = range.extractContents();
+          span.appendChild(fragment);
+          range.insertNode(span);
+          sel.removeAllRanges();
+          persistCanvas();
+        }
+      });
+
+      // Undo highlight on click
+      canvasEl.addEventListener('click', (e) => {
+        const hl = e.target.closest('.user-highlight');
+        if (!hl) return;
+        const parent = hl.parentNode;
+        while (hl.firstChild) {
+          parent.insertBefore(hl.firstChild, hl);
+        }
+        parent.removeChild(hl);
+        parent.normalize();
+        persistCanvas();
+        showToast('↩️ Highlight removed');
+      });
+
+      btnAddNote.addEventListener('click', () => {
+        const note = createStickyNote();
+        note.querySelector('.sticky-content').focus();
+        showToast('📝 Sticky note added');
+      });
+
+      // Clone-Save Mechanism: safely clones documentElement, strips transient UI/buttons, exports clean HTML without breaking live event listeners
+      btnSave.addEventListener('click', () => {
+        persistNotes();
+        persistCanvas();
+
+        const clonedDoc = document.documentElement.cloneNode(true);
+        clonedDoc.querySelectorAll('[data-ui="transient"]').forEach(el => el.remove());
+        const clonedBody = clonedDoc.querySelector('body');
+        if (clonedBody) clonedBody.classList.remove('highlight-mode');
+
+        const cleanHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+        const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'india_odisha_forest_report_sketchnote.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('☁️ Clean HTML snapshot saved (Clone-Save)');
+      });
+
+      smartHydrate();
+    })();
+  </script>
+</body>
+</html>
