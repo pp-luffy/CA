@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian National Parks, Wildlife Sanctuaries, Biosphere &amp; Tiger Reserves — Spatial Map Sketchnote Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #1a1a1a;
+      --bg-card: #242424;
+      --bg-card-alt: #2b2b2b;
+      --bg-table-head: #313131;
+      --bg-table-row: #222222;
+      --bg-table-alt: #282828;
+      --text-main: #f0f0f0;
+      --text-muted: #bdbdbd;
+      --border-sketch: #444444;
+      --accent-yellow: #ffd166;
+      --accent-green: #06d6a0;
+      --accent-blue: #4cc9f0;
+      --accent-coral: #ff6b6b;
+      --accent-purple: #c77dff;
+      --accent-orange: #f4a261;
+      --hl-color: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      padding: 76px 20px 60px;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+    }
+
+    /* Floating Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26, 26, 26, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid #555;
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .action-btn {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 14px;
+      color: #f0f0f0;
+      background: #2e2e2e;
+      border: 1.5px solid #666;
+      border-radius: 9px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      background: #3a3a3a;
+      border-color: var(--accent-yellow);
+    }
+
+    .action-btn.active {
+      background: var(--accent-yellow);
+      color: #111111;
+      border-color: #ffffff;
+    }
+
+    .hl-palette {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding-left: 6px;
+      border-left: 1px dashed #666;
+    }
+
+    .hl-palette.visible {
+      display: flex;
+    }
+
+    .hl-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hl-swatch.selected {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px #111, 0 0 0 4px #ffd166;
+    }
+
+    body.highlight-mode {
+      cursor: text;
+    }
+
+    mark.sketchnote-hl {
+      border-radius: 4px;
+      padding: 0 3px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    mark.sketchnote-hl:hover {
+      opacity: 0.78;
+      text-decoration: line-through;
+    }
+
+    /* Container */
+    .board-wrapper {
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Title Banner */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 20px 24px;
+      background: linear-gradient(145deg, #242424, #1f1f1f);
+      border: 2.5px dashed var(--accent-yellow);
+      border-radius: 18px;
+      position: relative;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-header h1 {
+      font-family: 'Kalam', cursive;
+      font-size: clamp(1.7rem, 3vw, 2.55rem);
+      margin: 0 0 6px;
+      color: var(--accent-yellow);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: #2f2f2f;
+      border: 1.5px solid #555;
+    }
+
+    /* Ultra-Short Quick Revision Sheet */
+    .quick-revision {
+      background: linear-gradient(135deg, #25221a 0%, #1e2726 100%);
+      border: 2.5px solid var(--accent-green);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .quick-revision-badge {
+      display: inline-block;
+      background: var(--accent-green);
+      color: #111;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 2px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .quick-revision h2 {
+      font-family: 'Kalam', cursive;
+      color: var(--accent-green);
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      border-bottom: 1.5px dashed rgba(6, 214, 160, 0.4);
+      padding-bottom: 6px;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .qr-box {
+      background: rgba(20, 20, 20, 0.72);
+      border: 1.5px solid #3c4f4b;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .qr-box h3 {
+      font-family: 'Kalam', cursive;
+      font-size: 1.05rem;
+      color: var(--accent-yellow);
+      margin: 0 0 6px;
+    }
+
+    .qr-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .qr-box li {
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    /* Dynamic Board Layout */
+    .sketchnote-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 1024px) {
+      .span-6 { grid-column: span 12; }
+    }
+
+    /* Polaroid-style Sketchnote Cards */
+    .polaroid-card {
+      background: var(--bg-card);
+      border: 2px solid #484848;
+      border-bottom-width: 6px;
+      border-radius: 14px;
+      padding: 22px 22px 26px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+    }
+
+    .polaroid-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 110px;
+      height: 20px;
+      background: rgba(255, 209, 102, 0.26);
+      border: 1px dashed rgba(255, 209, 102, 0.55);
+      border-radius: 4px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px dashed #4a4a4a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 {
+      font-family: 'Kalam', cursive;
+      font-size: 1.45rem;
+      margin: 0;
+      color: var(--accent-yellow);
+    }
+
+    .card-tag {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: #333;
+      color: var(--accent-blue);
+      border: 1px solid #555;
+    }
+
+    h3.sub-head {
+      font-family: 'Kalam', cursive;
+      font-size: 1.18rem;
+      color: var(--accent-blue);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    ul.sketch-list {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    ul.sketch-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Highlighted text tokens */
+    .hl-y { color: var(--accent-yellow); font-weight: 700; }
+    .hl-g { color: var(--accent-green); font-weight: 700; }
+    .hl-b { color: var(--accent-blue); font-weight: 700; }
+    .hl-c { color: var(--accent-coral); font-weight: 700; }
+    .hl-p { color: var(--accent-purple); font-weight: 700; }
+    .hl-o { color: var(--accent-orange); font-weight: 700; }
+
+    /* Zone Banner Row inside Geographic Tables */
+    tr.zone-row td {
+      background: #2f2a22 !important;
+      color: var(--accent-yellow);
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.4px;
+      border-top: 2px solid #555;
+      border-bottom: 1.5px dashed #666;
+    }
+
+    /* Callout / Trap / Mnemonic Boxes */
+    .callout-box {
+      background: #1f2428;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.98rem;
+    }
+
+    .trap-box {
+      background: #2b2022;
+      border-left: 4px solid var(--accent-coral);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.98rem;
+    }
+
+    .mnemonic-box {
+      background: #26212e;
+      border: 1.5px dashed var(--accent-purple);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 12px 0;
+    }
+
+    .mnemonic-title {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      color: var(--accent-purple);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Map Diagrams Container */
+    .map-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin: 12px 0;
+    }
+
+    .map-frame {
+      background: #1b1e20;
+      border: 2px dashed #555;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-caption {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--accent-yellow);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .map-frame svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th {
+      background: var(--bg-table-head);
+      color: var(--accent-yellow);
+      font-family: 'Kalam', cursive;
+      font-size: 1.02rem;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 2px solid #555;
+    }
+
+    td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #383838;
+      vertical-align: top;
+    }
+
+    tr:nth-child(odd) td { background: var(--bg-table-row); }
+    tr:nth-child(even) td { background: var(--bg-table-alt); }
+
+    /* Two-column internal split */
+    .inner-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .inner-panel {
+      background: #1f1f1f;
+      border: 1.5px solid #3f3f3f;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    /* Draggable Resizable Sticky Notes */
+    .sticky-note {
+      position: absolute;
+      width: 240px;
+      min-width: 170px;
+      min-height: 140px;
+      background: #ffd166;
+      color: #161616;
+      border-radius: 6px 6px 14px 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      resize: both;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .sticky-header {
+      background: rgba(0, 0, 0, 0.14);
+      padding: 5px 8px;
+      cursor: move;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .sticky-colors {
+      display: flex;
+      gap: 4px;
+    }
+
+    .sticky-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #222;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sticky-close {
+      background: rgba(0, 0, 0, 0.2);
+      border: none;
+      color: #111;
+      font-weight: 700;
+      border-radius: 4px;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .sticky-body {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #141414;
+      font-family: 'Kalam', cursive;
+      font-size: 16px;
+      padding: 10px;
+      resize: none;
+      outline: none;
+    }
+
+    /* Footer */
+    .board-footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Workspace Toolbar -->
+  <div class="action-bar" id="actionBar" data-ui-chrome="true">
+    <button class="action-btn" id="btnAddNote" type="button">📝 ADD NOTES</button>
+    <button class="action-btn" id="btnHighlight" type="button">🖍️ HIGHLIGHT</button>
+    <div class="hl-palette" id="hlPalette">
+      <button class="hl-swatch selected" data-color="#ffd166" style="background:#ffd166" title="Yellow"></button>
+      <button class="hl-swatch" data-color="#06d6a0" style="background:#06d6a0" title="Mint"></button>
+      <button class="hl-swatch" data-color="#4cc9f0" style="background:#4cc9f0" title="Cyan"></button>
+      <button class="hl-swatch" data-color="#ff6b6b" style="background:#ff6b6b" title="Coral"></button>
+      <button class="hl-swatch" data-color="#c77dff" style="background:#c77dff" title="Purple"></button>
+    </div>
+    <button class="action-btn" id="btnCopy" type="button">📋 COPY</button>
+    <button class="action-btn" id="btnSave" type="button">☁️ SAVE</button>
+  </div>
+
+  <div class="board-wrapper" id="boardRoot">
+    <!-- Hero Title Banner -->
+    <header class="hero-header">
+      <h1>🧭 SPATIAL MAP GUIDE: NATIONAL PARKS, WILDLIFE SANCTUARIES, BIOSPHERE &amp; TIGER RESERVES</h1>
+      <p class="hero-subtitle">Strict Geographic Map Order: Zone 1 North → Zone 2 Plains → Zone 3 West → Zone 4 Central → Zone 5 East → Zone 6 Northeast → Zone 7 South &amp; Islands</p>
+      <div class="hero-pills">
+        <span class="pill" style="color:#ffd166;">106 NPs (107 w/ Sikhna Jwhwlao)</span>
+        <span class="pill" style="color:#06d6a0;">574 Wildlife Sanctuaries</span>
+        <span class="pill" style="color:#ff6b6b;">58 Tiger Reserves (18 States)</span>
+        <span class="pill" style="color:#c77dff;">18 Biosphere Reserves (12 UNESCO)</span>
+        <span class="pill" style="color:#4cc9f0;">103 Ramsar Sites</span>
+        <span class="pill" style="color:#f4a261;">Odisha: 2 NPs + 19 WLS + 2 TRs</span>
+      </div>
+    </header>
+
+    <!-- ULTRA-SHORT QUICK REVISION SHEET -->
+    <section class="quick-revision" id="quick-revision">
+      <span class="quick-revision-badge">⚡ 60-SECOND ULTRA-SHORT REVISION SHEET</span>
+      <h2>Core Numbers, Legal Sections, Rankings &amp; Superlatives at a Glance</h2>
+      <div class="qr-grid">
+        <div class="qr-box">
+          <h3>1. Master Counts &amp; Area (2026)</h3>
+          <ul>
+            <li><span class="hl-y">National Parks:</span> <strong>106</strong> (WII/PIB; 44,402.95 sq. km / 1.35%); <strong>107</strong> counting Assam's <em>Sikhna Jwhwlao</em> (Mar 2025 prelim. nod).</li>
+            <li><span class="hl-g">Wildlife Sanctuaries:</span> <strong>574</strong> (MoEFCC 2026; 1,27,241.24 sq. km / ~3.8%); WII table lists 573.</li>
+            <li><span class="hl-c">Tiger Reserves:</span> <strong>58</strong> across <strong>18 states</strong> (84,487.83 sq. km / 2.56%).</li>
+            <li><span class="hl-p">Biosphere &amp; Ramsar:</span> <strong>18 BRs</strong> (<strong>12 UNESCO MAB</strong>; latest: Panna 2020) | <strong>103 Ramsar Sites</strong> (TN: 20, UP: 14, <strong>Odisha: 6</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="qr-box">
+          <h3>2. Law, Constitution &amp; Chairs</h3>
+          <ul>
+            <li><span class="hl-y">WPA 1972 Sections:</span> WLS = <strong>Sec 18</strong> | NP = <strong>Sec 35</strong> | TR = <strong>Sec 38V</strong>.</li>
+            <li><span class="hl-g">4 PA Categories (WPA):</span> NP, WLS, <strong>Conservation Reserves</strong> (govt land) &amp; <strong>Community Reserves</strong> (private/community land — added in <strong>2002</strong>).</li>
+            <li><span class="hl-c">ESZ Legal Trap:</span> Eco-Sensitive Zones notified under <strong>Environment (Protection) Act, 1986</strong> (not WPA 1972).</li>
+            <li><span class="hl-b">Chairs &amp; Articles:</span> <strong>NBWL Chair:</strong> PM | <strong>NTCA Chair:</strong> Union Env. Minister | <strong>Art. 48A</strong> (DPSP) &amp; <strong>Art. 51A(g)</strong> (FD).</li>
+          </ul>
+        </div>
+
+        <div class="qr-box">
+          <h3>3. Top State Rankings &amp; Zero-Traps</h3>
+          <ul>
+            <li><span class="hl-y">NPs:</span> <strong>MP (11)</strong> &gt; <strong>Assam (7; 8 w/ Sikhna)</strong> &gt; A&amp;N, KL, MH, UK, WB (6 each). <strong>0 NPs:</strong> <strong>Punjab</strong>.</li>
+            <li><span class="hl-g">WLS:</span> Overall/UT: <strong>A&amp;N (96)</strong> | States: <strong>MH (52) &gt; KA (38) &gt; TN (34)</strong> (<em>M-K-T</em>).</li>
+            <li><span class="hl-c">TRs:</span> <strong>MP (9) &gt; MH (6) &gt; KA, RJ, TN (5 each)</strong> (<em>9-6-5-5-5</em>).</li>
+            <li><span class="hl-b">AITE 2022 Tigers (3,682):</span> <strong>MP (785) &gt; KA (563) &gt; UK (560) &gt; MH (444) &gt; TN (306)</strong> | <strong>Odisha: 20</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="qr-box">
+          <h3>4. Must-Know Superlatives &amp; Odisha Snapshot</h3>
+          <ul>
+            <li><span class="hl-y">NPs:</span> 1st: <strong>Jim Corbett/Hailey (1936, UK)</strong> | Largest: <strong>Hemis (3,350 sq. km)</strong> | Smallest (WII): <strong>Fossil/Ghughua (0.27 sq. km, MP)</strong> (<em>old books: South Button, 0.03</em>) | Floating: <strong>Keibul Lamjao</strong> | 1st Marine: <strong>Gulf of Kutch (1982)</strong>.</li>
+            <li><span class="hl-g">WLS &amp; TRs:</span> Oldest WLS: <strong>Mudumalai (1940, TN)</strong> | Largest WLS: <strong>Kutch Desert (7,506.22 sq. km)</strong> | Smallest WLS: <strong>Pitti Bird (0.01 sq. km, Lakshadweep)</strong> (<em>Mainland: Kutch Bustard, 2 sq. km</em>) | Largest TR: <strong>Nagarjunsagar–Srisailam (3,296.31 sq. km)</strong>.</li>
+            <li><span class="hl-p">Odisha (21 PAs, ~5.4% area):</span> <strong>2 NPs</strong> (Similipal final nod <strong>24 Apr 2025</strong>; Bhitarkanika 1998) + <strong>19 WLS</strong> + <strong>2 TRs</strong> (Similipal, Satkosia; proposed: Debrigarh, Sunabeda) + <strong>3 ERs</strong> + <strong>6 Ramsar</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SKETCHNOTE POLAROID GRID -->
+    <main class="sketchnote-grid">
+
+      <!-- CARD 1: VISUAL MAP DIAGRAMS (INDIA 7-ZONE MAP & ODISHA SPATIAL MAP) -->
+      <article class="polaroid-card span-12" style="border-color: var(--accent-blue);">
+        <div class="card-header">
+          <h2>🗺️ 1. Visual Map Diagrams: India's 7-Zone Protected Area Blueprint &amp; Odisha Spatial Map</h2>
+          <span class="card-tag">Exact Sweep: Top → Bottom &amp; Left → Right</span>
+        </div>
+
+        <div class="map-showcase">
+          <!-- DIAGRAM A: INDIA 7-ZONE SCHEMATIC MAP -->
+          <div class="map-frame">
+            <div class="map-caption">🇮🇳 INDIA MAP: 7-ZONE ORDER (NORTH → SOUTH &amp; WEST → EAST)</div>
+            <svg viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India 7-Zone Protected Area Map">
+              <!-- Compass -->
+              <g transform="translate(415,36)">
+                <circle cx="0" cy="0" r="18" fill="none" stroke="#666" stroke-dasharray="3,2" />
+                <line x1="0" y1="-14" x2="0" y2="14" stroke="#ffd166" stroke-width="1.5" />
+                <line x1="-14" y1="0" x2="14" y2="0" stroke="#888" stroke-width="1" />
+                <text x="0" y="-21" fill="#ffd166" font-family="Kalam, cursive" font-size="11" text-anchor="middle" font-weight="bold">N</text>
+              </g>
+
+              <!-- Stylized India Outline -->
+              <path d="M148,18 L185,22 L202,48 L188,75 L208,96 L245,112 L292,124 L318,108 L334,116 L332,126 L355,118 L398,92 L434,104 L424,134 L405,148 L404,186 L388,202 L378,176 L364,174 L350,152 L322,150 L312,188 L286,214 L252,248 L215,288 L194,344 L172,406 L154,404 L134,348 L115,282 L106,222 L64,216 L54,192 L82,174 L68,144 L98,106 L128,82 L134,48 Z"
+                    fill="#25292c" stroke="#6c757d" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Zone 1: North & Himalayas -->
+              <path d="M134,48 L148,18 L185,22 L202,48 L188,75 L208,96 L172,108 L138,88 Z"
+                    fill="rgba(76, 201, 240, 0.22)" stroke="#4cc9f0" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="168" y="42" fill="#4cc9f0" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">1. NORTH</text>
+              <circle cx="164" cy="28" r="3.5" fill="#4cc9f0" />
+              <text x="122" y="26" fill="#e0f7fa" font-family="Patrick Hand, sans-serif" font-size="10.5" text-anchor="end">Hemis (Snow Leopard)</text>
+              <circle cx="144" cy="54" r="3.5" fill="#4cc9f0" />
+              <text x="126" y="56" fill="#e0f7fa" font-family="Patrick Hand, sans-serif" font-size="10.5" text-anchor="end">Dachigam (Hangul)</text>
+              <circle cx="188" cy="88" r="3.5" fill="#4cc9f0" />
+              <text x="214" y="88" fill="#e0f7fa" font-family="Patrick Hand, sans-serif" font-size="10.5">Corbett / Rajaji / Nanda</text>
+
+              <!-- Zone 2: Indo-Gangetic Plains -->
+              <path d="M138,88 L172,108 L208,96 L245,112 L292,124 L288,150 L215,144 L145,122 Z"
+                    fill="rgba(6, 214, 160, 0.16)" stroke="#06d6a0" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="234" y="128" fill="#06d6a0" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">2. PLAINS (Dudhwa, Valmiki)</text>
+
+              <!-- Zone 3: West & Arid -->
+              <path d="M68,144 L98,106 L138,88 L145,122 L148,175 L106,222 L64,216 L54,192 L82,174 Z"
+                    fill="rgba(255, 209, 102, 0.2)" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="98" y="146" fill="#ffd166" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">3. WEST</text>
+              <circle cx="76" cy="136" r="3.5" fill="#ffd166" />
+              <text x="64" y="130" fill="#fff3cd" font-family="Patrick Hand, sans-serif" font-size="10" text-anchor="end">Desert NP</text>
+              <circle cx="128" cy="136" r="3.5" fill="#ffd166" />
+              <text x="128" y="124" fill="#fff3cd" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Keoladeo / Sariska</text>
+              <circle cx="68" cy="204" r="3.5" fill="#ffd166" />
+              <text x="52" y="212" fill="#fff3cd" font-family="Patrick Hand, sans-serif" font-size="10" text-anchor="end">Gir (Lion) / Kutch</text>
+
+              <!-- Zone 4: Central Highlands & Deccan North -->
+              <path d="M148,150 L236,150 L248,215 L186,256 L115,268 L106,222 L148,175 Z"
+                    fill="rgba(255, 107, 107, 0.2)" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="176" y="192" fill="#ff6b6b" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">4. CENTRAL (MP 11 NP, 9 TR)</text>
+              <text x="176" y="207" fill="#ffd6d6" font-family="Patrick Hand, sans-serif" font-size="10" text-anchor="middle">Kanha, Bandhavgarh, Kuno, Sanjay</text>
+              <text x="166" y="222" fill="#ffd6d6" font-family="Patrick Hand, sans-serif" font-size="10" text-anchor="middle">Tadoba, Gugamal, Indravati</text>
+
+              <!-- Zone 5: East (JH, WB, Odisha) -->
+              <path d="M236,150 L312,150 L312,188 L286,214 L252,248 L228,225 L248,215 Z"
+                    fill="rgba(244, 162, 97, 0.24)" stroke="#f4a261" stroke-width="1.8" />
+              <text x="276" y="176" fill="#f4a261" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">5. EAST</text>
+              <text x="318" y="178" fill="#ffe5d0" font-family="Patrick Hand, sans-serif" font-size="10">Mahuadanr, Sundarbans</text>
+              <text x="304" y="205" fill="#ffd166" font-family="Patrick Hand, sans-serif" font-size="10.5" font-weight="bold">Odisha: Similipal &amp; Bhitarkanika</text>
+
+              <!-- Zone 6: Northeast -->
+              <path d="M322,112 L336,112 L355,118 L398,92 L434,104 L424,134 L405,148 L404,186 L388,202 L378,176 L364,174 L350,152 L322,150 Z"
+                    fill="rgba(199, 125, 255, 0.22)" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="382" y="84" fill="#c77dff" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">6. NORTHEAST</text>
+              <text x="394" y="124" fill="#f3d9fa" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Dihang-Dibang, Namdapha</text>
+              <text x="386" y="138" fill="#f3d9fa" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Kaziranga, Garampani</text>
+              <text x="392" y="152" fill="#f3d9fa" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Nokrek, Keibul (Sangai)</text>
+
+              <!-- Zone 7: South Peninsula -->
+              <path d="M115,268 L186,256 L252,248 L215,288 L194,344 L172,406 L154,404 L134,348 Z"
+                    fill="rgba(6, 214, 160, 0.2)" stroke="#06d6a0" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="166" y="298" fill="#06d6a0" font-family="Kalam, cursive" font-size="11" font-weight="bold" text-anchor="middle">7. SOUTH</text>
+              <text x="166" y="313" fill="#d8f3dc" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Pakhal, Nagarjunsagar</text>
+              <text x="166" y="328" fill="#d8f3dc" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Bandipur, Anshi, Silent Valley</text>
+              <text x="166" y="343" fill="#d8f3dc" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Periyar, Agasthyamalai</text>
+
+              <!-- Islands -->
+              <g transform="translate(82,365)">
+                <circle cx="0" cy="0" r="2.5" fill="#4cc9f0" />
+                <circle cx="6" cy="8" r="2.5" fill="#4cc9f0" />
+                <text x="-6" y="22" fill="#4cc9f0" font-family="Patrick Hand, sans-serif" font-size="9.5" text-anchor="middle">Lakshadweep (Pitti WLS)</text>
+              </g>
+              <g transform="translate(335,345)">
+                <ellipse cx="0" cy="0" rx="5" ry="18" fill="rgba(76,201,240,0.3)" stroke="#4cc9f0" />
+                <ellipse cx="4" cy="30" rx="4" ry="12" fill="rgba(76,201,240,0.3)" stroke="#4cc9f0" />
+                <text x="12" y="10" fill="#4cc9f0" font-family="Patrick Hand, sans-serif" font-size="9.8">A&amp;N (96 WLS,</text>
+                <text x="12" y="22" fill="#4cc9f0" font-family="Patrick Hand, sans-serif" font-size="9.8">Mount Manipur)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- DIAGRAM B: ODISHA SPATIAL PROTECTED AREA MAP -->
+          <div class="map-frame">
+            <div class="map-caption">🏛️ ODISHA MAP: 2 NPs + 19 WLS + 2 TRs + 3 ELEPHANT RESERVES</div>
+            <svg viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Odisha Spatial Protected Area Map">
+              <!-- Stylized Odisha Outline -->
+              <path d="M275,38 L345,44 L388,68 L412,115 L392,168 L368,204 L322,238 L268,274 L218,308 L184,352 L144,376 L112,358 L128,312 L102,276 L64,254 L52,216 L76,174 L58,136 L98,112 L148,118 L186,84 L234,64 Z"
+                    fill="#252824" stroke="#ffd166" stroke-width="2.2" stroke-linejoin="round" />
+
+              <!-- Mahanadi River Flow Line -->
+              <path d="M98,124 Q175,152 248,176 T382,188" fill="none" stroke="#4cc9f0" stroke-width="2" stroke-dasharray="5,3" opacity="0.8" />
+              <text x="218" y="164" fill="#4cc9f0" font-family="Patrick Hand, sans-serif" font-size="10.5" transform="rotate(14,218,164)">Mahanadi River</text>
+
+              <!-- 1. NORTH CLUSTER (Mayurbhanj ER) -->
+              <rect x="278" y="54" width="108" height="58" rx="8" fill="rgba(255, 209, 102, 0.16)" stroke="#ffd166" stroke-dasharray="3,2" />
+              <text x="332" y="69" fill="#ffd166" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">NORTH (Mayurbhanj ER)</text>
+              <text x="332" y="83" fill="#fff" font-family="Patrick Hand, sans-serif" font-size="10" text-anchor="middle">★ Similipal NP &amp; TR</text>
+              <text x="332" y="96" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Hadgarh + Kuldiha WLS</text>
+
+              <!-- 2. WEST CLUSTER (Sambalpur ER & Proposed TRs) -->
+              <rect x="64" y="122" width="136" height="72" rx="8" fill="rgba(255, 107, 107, 0.16)" stroke="#ff6b6b" stroke-dasharray="3,2" />
+              <text x="132" y="137" fill="#ff6b6b" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">WEST (Hirakud &amp; Border)</text>
+              <text x="132" y="151" fill="#fff" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Debrigarh (Prop. TR)</text>
+              <text x="132" y="164" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Badrama + Khalasuni (ER)</text>
+              <text x="132" y="177" fill="#ffd166" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Sunabeda (Prop. TR)</text>
+
+              <!-- 3. CENTRAL CLUSTER (Mahanadi ER) -->
+              <rect x="210" y="178" width="128" height="56" rx="8" fill="rgba(199, 125, 255, 0.16)" stroke="#c77dff" stroke-dasharray="3,2" />
+              <text x="274" y="193" fill="#c77dff" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">CENTRAL (Mahanadi ER)</text>
+              <text x="274" y="207" fill="#fff" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Satkosia TR + Baisipalli</text>
+              <text x="274" y="220" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Chandaka + Kapilash</text>
+
+              <!-- 4. COASTAL CLUSTER (N to S) -->
+              <rect x="284" y="242" width="154" height="82" rx="8" fill="rgba(6, 214, 160, 0.18)" stroke="#06d6a0" stroke-dasharray="3,2" />
+              <text x="361" y="257" fill="#06d6a0" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">COAST (North → South)</text>
+              <text x="361" y="271" fill="#fff" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">★ Bhitarkanika NP &amp; WLS</text>
+              <text x="361" y="284" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Gahirmatha (Marine)</text>
+              <text x="361" y="297" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Nandankanan + Balukhand</text>
+              <text x="361" y="310" fill="#ffd166" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Chilika (Nalabana Bird)</text>
+
+              <!-- 5. SOUTH CLUSTER (Eastern Ghats) -->
+              <rect x="114" y="268" width="136" height="58" rx="8" fill="rgba(244, 162, 97, 0.18)" stroke="#f4a261" stroke-dasharray="3,2" />
+              <text x="182" y="283" fill="#f4a261" font-family="Kalam, cursive" font-size="10.5" font-weight="bold" text-anchor="middle">SOUTH (Eastern Ghats)</text>
+              <text x="182" y="297" fill="#fff" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Karlapat (Kalahandi)</text>
+              <text x="182" y="310" fill="#ddd" font-family="Patrick Hand, sans-serif" font-size="9.8" text-anchor="middle">Kotagarh + Lakhari Valley</text>
+
+              <!-- Legend Footer -->
+              <text x="230" y="416" fill="#bdbdbd" font-family="Patrick Hand, sans-serif" font-size="10.5" text-anchor="middle">★ = Odisha's 2 National Parks (Similipal &amp; Bhitarkanika) | Total = 21 PAs</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: MASTER COMPARISON & LEGAL TRAPS -->
+      <article class="polaroid-card span-12">
+        <div class="card-header">
+          <h2>⚖️ 2. Master Comparison: National Parks vs. Wildlife Sanctuaries vs. Tiger Reserves</h2>
+          <span class="card-tag">WPA 1972 + 2026 Stats</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>National Parks (NP)</th>
+                <th>Wildlife Sanctuaries (WLS)</th>
+                <th>Tiger Reserves (TR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Total Count (2026)</strong></td>
+                <td><span class="hl-y">106</span> (WII/PIB; <em>107</em> w/ Sikhna Jwhwlao)</td>
+                <td><span class="hl-g">574</span> (MoEFCC 2026; WII: 573)</td>
+                <td><span class="hl-c">58</span> across <strong>18 states</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Area (% of India)</strong></td>
+                <td>44,402.95 sq. km (<strong>1.35%</strong>)</td>
+                <td>1,27,241.24 sq. km (<strong>~3.8%</strong>; WII: 1,23,762.56)</td>
+                <td>84,487.83 sq. km (<strong>2.56%</strong>)</td>
+              </tr>
+              <tr>
+                <td><strong>Legal Provision (WPA 1972)</strong></td>
+                <td><strong>Section 35</strong> (IUCN Category II)</td>
+                <td><strong>Section 18</strong> (IUCN Category IV)</td>
+                <td><strong>Section 38V</strong> (on NTCA recommendation)</td>
+              </tr>
+              <tr>
+                <td><strong>Human Rights &amp; Boundaries</strong></td>
+                <td>Strictly prohibited (no grazing/private rights); boundary change needs <strong>State Legislature resolution + NBWL nod</strong></td>
+                <td>Limited grazing/firewood allowed by <strong>Chief Wildlife Warden (CWLW)</strong>; boundary change needs NBWL nod</td>
+                <td><strong>Core</strong> = inviolate (Critical Tiger Habitat — NP/WLS); <strong>Buffer</strong> = regulated co-existence</td>
+              </tr>
+              <tr>
+                <td><strong>Highest State / UT</strong></td>
+                <td><strong>MP (11)</strong> &gt; Assam (7; 8 w/ Sikhna) &gt; A&amp;N, KL, MH, UK, WB (6 each)</td>
+                <td><strong>UT/Overall:</strong> A&amp;N (96) | <strong>State:</strong> MH (52) &gt; KA (38) &gt; TN (34)</td>
+                <td><strong>MP (9)</strong> &gt; MH (6) &gt; KA, RJ, TN (5 each)</td>
+              </tr>
+              <tr>
+                <td><strong>First / Oldest</strong></td>
+                <td><strong>Jim Corbett / Hailey</strong> (UK, <strong>1936</strong>)</td>
+                <td><strong>Mudumalai WLS</strong> (TN, <strong>1940</strong>)</td>
+                <td><strong>9 Original TRs (1973)</strong> (launched from Corbett)</td>
+              </tr>
+              <tr>
+                <td><strong>Largest</strong></td>
+                <td><strong>Hemis</strong> (Ladakh, <strong>3,350 sq. km</strong>) | 2nd: Desert NP (3,162)</td>
+                <td><strong>Kutch Desert</strong> (GJ, <strong>7,506.22 sq. km</strong>) | 2nd: Karakoram (5,000)</td>
+                <td><strong>Nagarjunsagar–Srisailam</strong> (AP, <strong>3,296.31 sq. km</strong>)</td>
+              </tr>
+              <tr>
+                <td><strong>Smallest</strong></td>
+                <td><strong>Fossil/Ghughua</strong> (MP, <strong>0.27 sq. km</strong>; <em>old books: South Button, A&amp;N, 0.03</em>)</td>
+                <td><strong>Pitti Bird</strong> (Lakshadweep, <strong>0.01 sq. km</strong>); <em>Mainland: Kutch Bustard (2 sq. km)</em></td>
+                <td><strong>Orang</strong> (Assam — smallest core) / <strong>Nameri</strong> (Assam — smallest total)</td>
+              </tr>
+              <tr>
+                <td><strong>Odisha Count</strong></td>
+                <td><strong>2</strong> (Similipal, Bhitarkanika)</td>
+                <td><strong>19</strong></td>
+                <td><strong>2 notified</strong> (Similipal, Satkosia) + <strong>2 proposed</strong> (Debrigarh, Sunabeda)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inner-split">
+          <div class="trap-box">
+            <span class="hl-c">🚨 HIGH-FREQUENCY EXAM TRAPS:</span>
+            <ul class="sketch-list">
+              <li><strong>Only State with Zero NPs:</strong> <strong>Punjab</strong> (UTs with 0 NPs: Chandigarh, Delhi, Lakshadweep, Puducherry, DNH &amp; DD).</li>
+              <li><strong>States with Zero Tiger Reserves:</strong> Gujarat, Punjab, Haryana, Himachal Pradesh, Goa, Meghalaya, Nagaland, Manipur, Tripura, Sikkim.</li>
+              <li><strong>ESZ vs. WPA:</strong> Eco-Sensitive Zones (up to 10 km shock absorbers) are notified under the <strong>Environment (Protection) Act, 1986</strong>, NOT WPA 1972.</li>
+            </ul>
+          </div>
+          <div class="mnemonic-box">
+            <span class="mnemonic-title">🧠 STORY MNEMONIC: 7 States / UTs with Only 1 National Park</span>
+            <p style="margin:0 0 6px;"><em>"A <strong>Big</strong> (<strong>Bi</strong>har) <strong>Goa</strong> <strong>Jha</strong>du (<strong>Jh</strong>arkhand) swept <strong>Ladakh</strong>, <strong>Nagaland</strong>, <strong>Sikkim</strong>, and <strong>UP</strong>."</em></p>
+            <ul class="sketch-list" style="margin-bottom:0;">
+              <li><strong>North/Plains:</strong> Ladakh (Hemis), UP (Dudhwa), Bihar (Valmiki) | <strong>West/Central:</strong> Goa (Mollem), Jharkhand (Betla) | <strong>NE:</strong> Sikkim (Khangchendzonga), Nagaland (Intanki).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: UNESCO WORLD HERITAGE NPs & 18 BIOSPHERE RESERVES -->
+      <article class="polaroid-card span-6">
+        <div class="card-header">
+          <h2>🌍 3. All 7 UNESCO WHS NPs &amp; 18 Biosphere Reserves (North → South)</h2>
+          <span class="card-tag">7 WHS + 18 BRs (12 MAB)</span>
+        </div>
+
+        <ul class="sketch-list">
+          <li><span class="hl-b">1. Great Himalayan NP (Himachal Pradesh, 2014 — Natural):</span> Kullu district; Western Himalayan biodiversity; <strong>Western Tragopan</strong>, Snow Leopard, Himalayan Tahr.</li>
+          <li><span class="hl-b">2. Nanda Devi &amp; Valley of Flowers (Uttarakhand, 1988 / 2005 — Natural):</span> High-altitude alpine meadows; <strong>Snow Leopard</strong>, Himalayan Musk Deer, Asiatic Black Bear.</li>
+          <li><span class="hl-y">3. Keoladeo Ghana NP / Bharatpur Bird Sanctuary (Rajasthan, 1985 — Natural):</span> Man-made wetland; migratory waterbirds (historically Siberian Crane); <strong>Ramsar &amp; Montreux Record</strong> site.</li>
+          <li><span class="hl-o">4. Sundarbans NP (West Bengal, 1987 — Natural):</span> World's largest mangrove forest; mangrove-adapted <strong>Royal Bengal Tiger</strong> &amp; Estuarine Crocodile.</li>
+          <li><span class="hl-p">5. Khangchendzonga NP (Sikkim, 2016 — India's ONLY Mixed WHS):</span> Covers &gt;25% of Sikkim; <strong>Red Panda</strong>, Snow Leopard, Himalayan Tahr.</li>
+          <li><span class="hl-g">6. Manas NP (Assam, 1985 — Natural):</span> <strong>Pygmy Hog, Golden Langur</strong>, Hispid Hare, Assam Roofed Turtle; WHS + TR + ER + BR.</li>
+          <li><span class="hl-g">7. Kaziranga NP (Assam, 1985 — Natural):</span> Hosts <strong>2/3rd of world's Greater One-Horned Rhinoceroses</strong>; Brahmaputra floodplains; "Big Five".</li>
+        </ul>
+
+        <div class="callout-box">
+          <span class="hl-b">🌿 18 BIOSPHERE RESERVES OF INDIA (12 UNESCO MAB vs. 6 DOMESTIC):</span>
+          <ul class="sketch-list" style="margin-bottom:0;">
+            <li><strong>12 UNESCO MAB (North → South):</strong> Nanda Devi (UK), Khangchendzonga (SK), Nokrek (ML), Manas (AS — domestic only; <em>UNESCO 12 are:</em> <strong>Nanda Devi, Khangchendzonga, Nokrek, Sundarbans, Similipal, Panchmarhi, Achanakmar–Amarkantak, Panna [latest 2020], Nilgiri [1st, 1986/2000], Agasthyamalai [KL–TN], Gulf of Mannar, Great Nicobar</strong>).</li>
+            <li><strong>6 Non-UNESCO Domestic BRs:</strong> <em>"<strong>Cold Manas Dibru Dihang Kutch Seshachalam</strong>"</em> → Cold Desert (HP), Manas (AS), Dibru–Saikhowa (AS), <strong>Dihang–Dibang (AR)</strong>, Kachchh (GJ — <strong>largest BR</strong>), Seshachalam Hills (AP).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 4: SOUND-ALIKE ANIMAL HOOKS -->
+      <article class="polaroid-card span-6">
+        <div class="card-header">
+          <h2>🐾 4. Sound-Alike Animal Hooks &amp; Single-Home Specials</h2>
+          <span class="card-tag">Instant Match-the-Following</span>
+        </div>
+
+        <div class="mnemonic-box">
+          <span class="mnemonic-title">🧠 SOUND-ALIKE HOOKS (NORTH → SOUTH MAP ORDER)</span>
+          <ul class="sketch-list" style="margin-bottom:0;">
+            <li><strong>Dachigam (J&amp;K) → Hangul:</strong> <em>"Chewing-gum (<strong>Dachigam</strong>) <strong>Hang</strong>s (<strong>Hangul</strong>) on a stag's antlers."</em></li>
+            <li><strong>Barda WLS (GJ) → Asiatic Lion:</strong> <em>"<strong>Barda</strong> = <strong>Backup</strong> (2nd home) for Gir's Asiatic Lions."</em></li>
+            <li><strong>Vikramshila (BR) → Gangetic Dolphin:</strong> <em>"<strong>Vikram</strong> rode India's National Aquatic Animal in Bihar."</em></li>
+            <li><strong>Mahuadanr (JH) → Indian Grey Wolf:</strong> <em>"<strong>Ma-hua</strong> (howling <strong>Wolf</strong>) in Jharkhand's Latehar."</em></li>
+            <li><strong>Pobitora WLS (AS) → Rhino Density:</strong> <em>"Rhinos <strong>Pop</strong> (<strong>Pobitora</strong>) up everywhere (highest density globally)."</em></li>
+            <li><strong>Namdapha (AR) → All 4 Big Cats:</strong> <em>"All 4 big cats are <strong>Named</strong> (<strong>Namdapha</strong>) here."</em></li>
+            <li><strong>Keibul Lamjao (MN) → Sangai:</strong> <em>"A <strong>Cable</strong> (<strong>Keibul</strong>) car <strong>Sang</strong> (<strong>Sangai</strong>) while floating on Loktak's phumdis."</em></li>
+            <li><strong>Silent Valley (KL) → Lion-tailed Macaque:</strong> <em>"A <strong>Lion</strong> staying <strong>Silent</strong> in a Western Ghats valley."</em></li>
+            <li><strong>Gulf of Mannar (TN) → Dugong:</strong> <em>"A <strong>Man</strong> (<strong>Mannar</strong>) met a <strong>Dugong</strong> (sea cow)."</em></li>
+          </ul>
+        </div>
+
+        <ul class="sketch-list" style="margin-bottom:0;">
+          <li><span class="hl-y">Gir (GJ):</span> Only wild Asiatic Lion | <span class="hl-b">Hemis (Ladakh):</span> Highest Snow Leopard density | <span class="hl-g">Dibru–Saikhowa (AS):</span> Only Feral Horses in India | <span class="hl-c">Kanha (MP):</span> Hard-ground Barasingha (mascot <em>Bhoorsingh</em>) | <span class="hl-p">Kuno (MP):</span> Project Cheetah.</li>
+        </ul>
+      </article>
+
+      <!-- CARD 5: ALL IMPORTANT NATIONAL PARKS (GEOGRAPHIC MAP ORDER) -->
+      <article class="polaroid-card span-12">
+        <div class="card-header">
+          <h2>🏞️ 5. Complete Roster of Important National Parks (Ordered by Map: Zones 1 to 7)</h2>
+          <span class="card-tag">North → Plains → West → Central → East → NE → South</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>National Park</th>
+                <th>State / UT</th>
+                <th>Flagship Animal(s)</th>
+                <th>Must-Know Exam Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- ZONE 1: NORTH -->
+              <tr class="zone-row"><td colspan="4">🧭 ZONE 1: NORTHERN &amp; TRANS-HIMALAYAN BELT (Ladakh → J&amp;K → Himachal → Uttarakhand)</td></tr>
+              <tr>
+                <td><strong>Hemis NP</strong></td>
+                <td>Ladakh</td>
+                <td><strong>Snow Leopard</strong> (highest density globally)</td>
+                <td><strong>Largest &amp; highest NP in India (3,350 sq. km)</strong>; sole NP in Ladakh</td>
+              </tr>
+              <tr>
+                <td><strong>Dachigam, Kishtwar &amp; Salim Ali NPs</strong></td>
+                <td>Jammu &amp; Kashmir</td>
+                <td><strong>Hangul (Kashmir Stag)</strong>, Snow Leopard</td>
+                <td>Dachigam = only viable wild habitat of Hangul; Kishtwar = high-altitude Snow Leopard habitat</td>
+              </tr>
+              <tr>
+                <td><strong>Great Himalayan &amp; Pin Valley NPs</strong></td>
+                <td>Himachal Pradesh</td>
+                <td><strong>Western Tragopan</strong> / <strong>Snow Leopard, Siberian Ibex</strong></td>
+                <td>Great Himalayan = <strong>UNESCO WHS (2014)</strong>; Pin Valley = Cold Desert Biosphere Reserve (Lahaul–Spiti)</td>
+              </tr>
+              <tr>
+                <td><strong>Jim Corbett NP</strong></td>
+                <td>Uttarakhand</td>
+                <td><strong>Royal Bengal Tiger</strong>, Asian Elephant</td>
+                <td>India's <strong>1st NP (1936, Hailey NP)</strong>; Project Tiger launch (1973); Ramganga River; highest tiger count (260)</td>
+              </tr>
+              <tr>
+                <td><strong>Rajaji NP</strong></td>
+                <td>Uttarakhand</td>
+                <td><strong>Asian Elephant, Royal Bengal Tiger</strong></td>
+                <td>Shivalik foothills; <strong>Ganga River</strong> flows through it; named after C. Rajagopalachari; Tiger Reserve</td>
+              </tr>
+              <tr>
+                <td><strong>Nanda Devi, Valley of Flowers, Gangotri &amp; Govind</strong></td>
+                <td>Uttarakhand</td>
+                <td><strong>Snow Leopard</strong>, Himalayan Musk Deer, Bharal</td>
+                <td>Nanda Devi &amp; Valley of Flowers = <strong>UNESCO WHS</strong>; Gangotri = Gaumukh glacier; Govind = Snow Leopard Project</td>
+              </tr>
+
+              <!-- ZONE 2: PLAINS -->
+              <tr class="zone-row"><td colspan="4">🌾 ZONE 2: INDO-GANGETIC PLAINS (Punjab [0 NPs] → Haryana → Uttar Pradesh → Bihar)</td></tr>
+              <tr>
+                <td><strong>Sultanpur NP</strong></td>
+                <td>Haryana</td>
+                <td><strong>Migratory Waterbirds</strong></td>
+                <td>Ramsar wetland site near Gurugram (adjacent <strong>Punjab has 0 NPs</strong>)</td>
+              </tr>
+              <tr>
+                <td><strong>Dudhwa NP</strong></td>
+                <td>Uttar Pradesh</td>
+                <td><strong>Swamp Deer (Barasingha)</strong>, Tiger, Reintroduced Rhino</td>
+                <td>Terai ecosystem; <strong>only National Park in UP</strong>; part of Dudhwa TR</td>
+              </tr>
+              <tr>
+                <td><strong>Valmiki NP</strong></td>
+                <td>Bihar</td>
+                <td><strong>Royal Bengal Tiger</strong></td>
+                <td>West Champaran (Gandak River); <strong>only National Park in Bihar</strong></td>
+              </tr>
+
+              <!-- ZONE 3: WEST -->
+              <tr class="zone-row"><td colspan="4">🏜️ ZONE 3: WESTERN &amp; ARID BELT (Rajasthan → Gujarat)</td></tr>
+              <tr>
+                <td><strong>Desert NP</strong></td>
+                <td>Rajasthan</td>
+                <td><strong>Great Indian Bustard (GIB)</strong>, Chinkara</td>
+                <td><strong>2nd largest NP</strong> (3,162 sq. km; Jaisalmer &amp; Barmer); Thar Desert ecosystem</td>
+              </tr>
+              <tr>
+                <td><strong>Keoladeo Ghana NP (Bharatpur Bird Sanctuary)</strong></td>
+                <td>Rajasthan</td>
+                <td><strong>Migratory Waterbirds</strong> (historically Siberian Crane)</td>
+                <td><strong>UNESCO WHS (1985)</strong>; man-made wetland (Gambhir &amp; Banganga rivers); <strong>Ramsar &amp; Montreux Record</strong> site</td>
+              </tr>
+              <tr>
+                <td><strong>Ranthambore, Sariska &amp; Mukundra Hills</strong></td>
+                <td>Rajasthan</td>
+                <td><strong>Royal Bengal Tiger</strong></td>
+                <td>Ranthambore: Aravalli–Vindhya junction (Banas–Chambal); <strong>Sariska: 1st successful tiger relocation</strong>; Mukundra = TR</td>
+              </tr>
+              <tr>
+                <td><strong>Gir Forest NP</strong></td>
+                <td>Gujarat</td>
+                <td><strong>Asiatic Lion</strong></td>
+                <td><strong>Only wild habitat</strong> of Asiatic Lion in the world; dry deciduous forest (Junagadh/Gir Somnath)</td>
+              </tr>
+              <tr>
+                <td><strong>Velavadar, Marine (Gulf of Kutch) &amp; Vansda</strong></td>
+                <td>Gujarat</td>
+                <td><strong>Blackbuck</strong> / <strong>Dugong, Corals</strong> / Leopard</td>
+                <td>Velavadar = Bhal grassland Blackbuck NP; Gulf of Kutch (1982) = <strong>India's 1st Marine NP</strong></td>
+              </tr>
+
+              <!-- ZONE 4: CENTRAL -->
+              <tr class="zone-row"><td colspan="4">🏔️ ZONE 4: CENTRAL HIGHLANDS &amp; DECCAN NORTH (Madhya Pradesh [11] → Chhattisgarh → Maharashtra → Goa)</td></tr>
+              <tr>
+                <td><strong>Kuno NP</strong></td>
+                <td>Madhya Pradesh</td>
+                <td><strong>African Cheetah</strong></td>
+                <td>Sheopur district; site of <strong>Project Cheetah</strong> (reintroduced from Namibia &amp; South Africa)</td>
+              </tr>
+              <tr>
+                <td><strong>Bandhavgarh NP</strong></td>
+                <td>Madhya Pradesh</td>
+                <td><strong>Royal Bengal Tiger</strong></td>
+                <td>Highest tiger density in India; Vindhya hills (Umaria)</td>
+              </tr>
+              <tr>
+                <td><strong>Kanha NP</strong></td>
+                <td>Madhya Pradesh</td>
+                <td><strong>Hard-ground Barasingha (Swamp Deer)</strong></td>
+                <td>Saved from extinction here; 1st TR with official mascot (<em>Bhoorsingh</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Sanjay NP</strong></td>
+                <td>Madhya Pradesh</td>
+                <td><strong>Royal Bengal Tiger</strong>, Leopard, Chital</td>
+                <td>Core of <strong>Sanjay–Dubri Tiger Reserve</strong> (Sidhi/Singrauli; contiguous with Chhattisgarh's Guru Ghasidas NP)</td>
+              </tr>
+              <tr>
+                <td><strong>Panna, Pench, Satpura, Madhav &amp; Fossil (Ghughua)</strong></td>
+                <td>Madhya Pradesh</td>
+                <td><strong>Gharial</strong> (Panna), <strong>Tiger</strong></td>
+                <td>Panna = Ken River; Pench = <em>Jungle Book</em>; Madhav = <strong>58th TR (2025)</strong>; Fossil/Ghughua = <strong>smallest NP (0.27 sq. km)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Guru Ghasidas, Indravati &amp; Kanger Valley</strong></td>
+                <td>Chhattisgarh</td>
+                <td><strong>Tiger</strong> / <strong>Wild Water Buffalo</strong> / <strong>Bastar Hill Myna</strong></td>
+                <td>Guru Ghasidas = 56th TR &amp; last Asiatic Cheetah site; Indravati = Wild Buffalo; Kanger Valley = Kutumsar caves</td>
+              </tr>
+              <tr>
+                <td><strong>Gugamal NP</strong></td>
+                <td>Maharashtra</td>
+                <td><strong>Royal Bengal Tiger, Sloth Bear, Indian Gaur</strong></td>
+                <td>Amravati district (Satpura range); core of <strong>Melghat Tiger Reserve</strong> (one of original 9 TRs of 1973)</td>
+              </tr>
+              <tr>
+                <td><strong>Tadoba–Andhari, Sanjay Gandhi, Navegaon &amp; Chandoli</strong></td>
+                <td>Maharashtra</td>
+                <td><strong>Royal Bengal Tiger</strong>, Leopard</td>
+                <td>Tadoba = oldest NP in MH (1955; sent tigresses to Similipal); Sanjay Gandhi (Mumbai) = urban NP &amp; Kanheri caves</td>
+              </tr>
+              <tr>
+                <td><strong>Mollem NP</strong></td>
+                <td>Goa</td>
+                <td><strong>Indian Gaur, Leopard, Black Panther</strong></td>
+                <td>Inside Bhagwan Mahavir WLS (Western Ghats); <strong>only National Park in Goa</strong>; Dudhsagar Falls</td>
+              </tr>
+
+              <!-- ZONE 5: EAST -->
+              <tr class="zone-row"><td colspan="4">🌊 ZONE 5: EASTERN BELT &amp; ODISHA (Jharkhand → West Bengal → Odisha)</td></tr>
+              <tr>
+                <td><strong>Betla NP</strong></td>
+                <td>Jharkhand</td>
+                <td><strong>Royal Bengal Tiger, Indian Bison (Gaur), Elephant</strong></td>
+                <td>Latehar district; <strong>only NP in Jharkhand</strong>; part of <strong>Palamau Tiger Reserve</strong> (1973 original TR)</td>
+              </tr>
+              <tr>
+                <td><strong>Sundarbans, Jaldapara, Buxa, Gorumara, Neora Valley &amp; Singalila</strong></td>
+                <td>West Bengal</td>
+                <td><strong>Mangrove Bengal Tiger</strong> / <strong>One-Horned Rhino</strong> / <strong>Red Panda</strong></td>
+                <td>Sundarbans = UNESCO WHS; Jaldapara &amp; Gorumara = Rhinos; Neora Valley &amp; Singalila (Sandakphu) = Red Panda</td>
+              </tr>
+              <tr>
+                <td><strong>Similipal &amp; Bhitarkanika NPs</strong></td>
+                <td>Odisha</td>
+                <td><strong>Melanistic (Black) Tiger</strong> / <strong>Saltwater Crocodile</strong></td>
+                <td>Similipal: final NP nod <strong>24 Apr 2025</strong> (UNESCO BR); Bhitarkanika: Ramsar (2002), 2nd largest mangroves (see Card 7)</td>
+              </tr>
+
+              <!-- ZONE 6: NORTHEAST -->
+              <tr class="zone-row"><td colspan="4">🌿 ZONE 6: NORTH-EASTERN BELT (Sikkim → Assam → Arunachal → Meghalaya → Nagaland → Manipur → Mizoram → Tripura)</td></tr>
+              <tr>
+                <td><strong>Khangchendzonga NP</strong></td>
+                <td>Sikkim</td>
+                <td><strong>Red Panda, Snow Leopard, Himalayan Tahr</strong></td>
+                <td>India's <strong>only Mixed UNESCO WHS (2016)</strong>; sole NP in Sikkim (&gt;25% of state area)</td>
+              </tr>
+              <tr>
+                <td><strong>Kaziranga &amp; Manas NPs</strong></td>
+                <td>Assam</td>
+                <td><strong>One-Horned Rhino</strong> / <strong>Pygmy Hog, Golden Langur</strong></td>
+                <td>Both <strong>UNESCO WHS (1985)</strong>; Kaziranga = 2/3rd of world's rhinos; Manas = TR + ER + BR</td>
+              </tr>
+              <tr>
+                <td><strong>Nameri, Orang, Dibru–Saikhowa, Raimona &amp; Dihing Patkai</strong></td>
+                <td>Assam</td>
+                <td><strong>White-winged Wood Duck</strong> / <strong>Rhino</strong> / <strong>Feral Horses</strong> / <strong>Golden Langur</strong></td>
+                <td>Orang = <em>"Mini Kaziranga"</em>; Dibru = only Feral Horses; Raimona &amp; Dihing Patkai (<em>"Amazon of East"</em>) notified 2021 (+ Sikhna Jwhwlao prelim. 2025)</td>
+              </tr>
+              <tr>
+                <td><strong>Namdapha &amp; Mouling NPs</strong></td>
+                <td>Arunachal Pradesh</td>
+                <td><strong>All 4 Big Cats</strong> + <strong>Hoolock Gibbon</strong></td>
+                <td>Namdapha = only NP globally with Tiger, Leopard, Snow Leopard &amp; Clouded Leopard; Noa-Dihing River</td>
+              </tr>
+              <tr>
+                <td><strong>Nokrek &amp; Balpakram NPs</strong></td>
+                <td>Meghalaya</td>
+                <td><strong>Red Panda, Hoolock Gibbon</strong></td>
+                <td>Nokrek = UNESCO BR &amp; genetic sanctuary for wild citrus (<em>Citrus indica</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Intanki (Ntangki) NP</strong></td>
+                <td>Nagaland</td>
+                <td><strong>Hoolock Gibbon, Golden Langur, Tiger</strong></td>
+                <td>Peren district; <strong>only National Park in Nagaland</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Keibul Lamjao &amp; Shiroi NPs</strong></td>
+                <td>Manipur</td>
+                <td><strong>Sangai (Brow-antlered / Dancing Deer)</strong></td>
+                <td>Keibul Lamjao = world's <strong>only floating NP</strong> (on Loktak Lake's <em>phumdis</em>); Shiroi = Shirui Lily</td>
+              </tr>
+              <tr>
+                <td><strong>Murlen &amp; Clouded Leopard NPs</strong></td>
+                <td>Mizoram / Tripura</td>
+                <td><strong>Hoolock Gibbon</strong> / <strong>Clouded Leopard</strong></td>
+                <td>Murlen = Champhai (Mizoram); Clouded Leopard NP = dedicated Tripura park (Sepahijala)</td>
+              </tr>
+
+              <!-- ZONE 7: SOUTH & ISLANDS -->
+              <tr class="zone-row"><td colspan="4">🌴 ZONE 7: SOUTHERN PENINSULA &amp; ISLANDS (Telangana [3 NPs] → Andhra Pradesh → Karnataka → Kerala → Tamil Nadu → A&amp;N)</td></tr>
+              <tr>
+                <td><strong>Kasu Brahmananda Reddy, Mahavir Harina &amp; Mrugavani</strong></td>
+                <td>Telangana</td>
+                <td><strong>Peacock, Blackbuck, Spotted Deer</strong></td>
+                <td>Three urban/peri-urban National Parks around Hyderabad</td>
+              </tr>
+              <tr>
+                <td><strong>Papikonda &amp; Sri Venkateswara NPs</strong></td>
+                <td>Andhra Pradesh</td>
+                <td><strong>Tiger, Gaur, Black-bellied Tern</strong> / <strong>Slender Loris</strong></td>
+                <td>Papikonda = <strong>Godavari River</strong> gorge (Eastern Ghats); Sri Venkateswara = Seshachalam hills (Red Sanders)</td>
+              </tr>
+              <tr>
+                <td><strong>Bandipur &amp; Anshi NPs</strong></td>
+                <td>Karnataka</td>
+                <td><strong>Tiger, Elephant, Gaur</strong> / <strong>Black Panther, Hornbill</strong></td>
+                <td>Bandipur = Nilgiri BR (India's 1st BR, 1986); Anshi = Uttara Kannada, forms <strong>Kali (Dandeli–Anshi) TR</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Nagarhole, Kudremukh &amp; Bannerghatta</strong></td>
+                <td>Karnataka</td>
+                <td><strong>Tiger, Elephant</strong> / <strong>Lion-tailed Macaque</strong></td>
+                <td>Nagarhole (Rajiv Gandhi NP) = Nilgiri BR; Kudremukh = Shola grasslands; Bannerghatta = near Bengaluru</td>
+              </tr>
+              <tr>
+                <td><strong>Silent Valley, Eravikulam &amp; Periyar NPs</strong></td>
+                <td>Kerala</td>
+                <td><strong>Lion-tailed Macaque</strong> / <strong>Nilgiri Tahr</strong> / <strong>Elephant</strong></td>
+                <td>Silent Valley = Kunthipuzha River; Eravikulam = Anamudi peak, <em>Neelakurinji</em>; Periyar = Periyar Lake</td>
+              </tr>
+              <tr>
+                <td><strong>Guindy, Gulf of Mannar, Mudumalai, Mukurthi &amp; Anamalai</strong></td>
+                <td>Tamil Nadu</td>
+                <td><strong>Blackbuck</strong> (Guindy) / <strong>Dugong</strong> (Mannar) / <strong>Nilgiri Tahr</strong> (Mukurthi)</td>
+                <td>Guindy = urban NP inside Chennai; Gulf of Mannar = 21 coral islands (BR); Mudumalai &amp; Mukurthi = Nilgiri BR</td>
+              </tr>
+              <tr>
+                <td><strong>Mount Manipur &amp; Saddle Peak NPs</strong></td>
+                <td>Andaman &amp; Nicobar Islands</td>
+                <td><strong>Andaman Wild Pig</strong>, Saltwater Crocodile</td>
+                <td>Mount Harriet renamed <strong>Mount Manipur</strong> to honour Manipuri freedom fighters; Saddle Peak = highest A&amp;N point</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CARD 6: COMPLETE IMPORTANT WILDLIFE SANCTUARIES (STRICT GEOGRAPHIC MAP ORDER) -->
+      <article class="polaroid-card span-12">
+        <div class="card-header">
+          <h2>🦌 6. Complete Roster of Important Wildlife Sanctuaries (Map Order: Zones 1 to 7)</h2>
+          <span class="card-tag">Section 18 WPA 1972 • North → South &amp; West → East</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>State / UT (Map Order)</th>
+                <th>Important Wildlife Sanctuaries</th>
+                <th>Flagship Animal / Ecosystem</th>
+                <th>Must-Know Exam Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- ZONE 1: NORTH -->
+              <tr class="zone-row"><td colspan="4">🧭 ZONE 1: NORTHERN &amp; TRANS-HIMALAYAN BELT (Ladakh → J&amp;K → Himachal → Uttarakhand)</td></tr>
+              <tr>
+                <td><strong>Ladakh</strong></td>
+                <td><strong>Karakoram &amp; Changthang WLS</strong></td>
+                <td><strong>Chiru (Tibetan Antelope)</strong> / <strong>Black-necked Crane, Kiang</strong></td>
+                <td>Karakoram (Nubra–Shyok) = <strong>2nd largest WLS in India</strong> (5,000 sq. km)</td>
+              </tr>
+              <tr>
+                <td><strong>Jammu &amp; Kashmir</strong></td>
+                <td><strong>Overa–Aru &amp; Gulmarg WLS</strong></td>
+                <td><strong>Hangul (Kashmir Stag)</strong>, Himalayan Musk Deer, Brown Bear</td>
+                <td>Overa–Aru (Pahalgam/Lidder valley) = vital summer corridor for Dachigam's Hangul</td>
+              </tr>
+              <tr>
+                <td><strong>Himachal Pradesh</strong></td>
+                <td><strong>Pong Dam Lake, Kibber &amp; Nargu WLS</strong></td>
+                <td><strong>Bar-headed Goose</strong> / <strong>Snow Leopard, Siberian Ibex</strong></td>
+                <td>Pong Dam (Maharana Pratap Sagar) = Ramsar wetland; Kibber (Spiti) = high-altitude Snow Leopard habitat</td>
+              </tr>
+              <tr>
+                <td><strong>Uttarakhand</strong></td>
+                <td><strong>Askot &amp; Kedarnath WLS</strong></td>
+                <td><strong>Himalayan Musk Deer</strong>, Snow Leopard, Monal</td>
+                <td>Askot: Pithoragarh (<em>"Green Paradise"</em>); Kedarnath: largest PA in Western Himalayas</td>
+              </tr>
+
+              <!-- ZONE 2: PLAINS -->
+              <tr class="zone-row"><td colspan="4">🌾 ZONE 2: INDO-GANGETIC PLAINS (Punjab → Haryana → UP–MP–RJ Chambal → Bihar)</td></tr>
+              <tr>
+                <td><strong>Punjab</strong></td>
+                <td><strong>Harike &amp; Abohar WLS</strong></td>
+                <td><strong>Indus River Dolphin</strong> / <strong>Blackbuck</strong></td>
+                <td>Harike = Beas–Sutlej confluence (Ramsar site); Abohar = open-land Blackbuck sanctuary (Bishnoi community)</td>
+              </tr>
+              <tr>
+                <td><strong>Haryana</strong></td>
+                <td><strong>Bhindawas &amp; Kalesar WLS</strong></td>
+                <td><strong>Migratory Waterbirds</strong> / <strong>Leopard, Barking Deer</strong></td>
+                <td>Bhindawas (Jhajjar) = largest wetland in Haryana (Ramsar site); Kalesar = Yamuna bank Sal forest</td>
+              </tr>
+              <tr>
+                <td><strong>MP, UP &amp; Rajasthan</strong></td>
+                <td><strong>National Chambal WLS</strong></td>
+                <td><strong>Gharial</strong>, Gangetic Dolphin, Red-crowned Roofed Turtle</td>
+                <td>Tri-junction riverine sanctuary along the Chambal River</td>
+              </tr>
+              <tr>
+                <td><strong>Uttar Pradesh</strong></td>
+                <td><strong>Katarniaghat, Hastinapur &amp; Chandra Prabha WLS</strong></td>
+                <td><strong>Gharial, Gangetic Dolphin</strong> / <strong>Swamp Deer</strong></td>
+                <td>Katarniaghat (Bahraich) = part of Dudhwa TR; Hastinapur = Ganga floodplain; Chandra Prabha = Chandauli</td>
+              </tr>
+              <tr>
+                <td><strong>Bihar</strong></td>
+                <td><strong>Vikramshila Gangetic Dolphin, Kaimur &amp; Kanwar Lake WLS</strong></td>
+                <td><strong>Gangetic River Dolphin</strong> (<em>National Aquatic Animal</em>)</td>
+                <td>Vikramshila (Bhagalpur) = India's <strong>only dedicated dolphin WLS</strong>; Kaimur = largest WLS in Bihar; Kanwar = 1st Ramsar</td>
+              </tr>
+
+              <!-- ZONE 3: WEST -->
+              <tr class="zone-row"><td colspan="4">🏜️ ZONE 3: WESTERN &amp; ARID BELT (Rajasthan → Gujarat)</td></tr>
+              <tr>
+                <td><strong>Rajasthan</strong></td>
+                <td><strong>Tal Chhapar, Mount Abu &amp; Sita Mata WLS</strong></td>
+                <td><strong>Blackbuck, Demoiselle Crane</strong> / <strong>Green Munia</strong> / <strong>Flying Squirrel</strong></td>
+                <td>Tal Chhapar: Churu Thar grassland; Mount Abu: only hill station WLS in RJ; Sita Mata: Four-horned Antelope</td>
+              </tr>
+              <tr>
+                <td><strong>Gujarat</strong></td>
+                <td><strong>Kutch Desert &amp; Indian Wild Ass WLS</strong></td>
+                <td><strong>Greater Flamingo</strong> / <strong>Indian Wild Ass (<em>Khur</em>)</strong></td>
+                <td><strong>Largest WLS (7,506.22 sq. km)</strong> &amp; <strong>3rd largest WLS (4,953.71 sq. km, Little Rann)</strong> in India</td>
+              </tr>
+              <tr>
+                <td><strong>Gujarat</strong></td>
+                <td><strong>Barda, Narayan Sarovar &amp; Nalsarovar Bird WLS</strong></td>
+                <td><strong>Asiatic Lion</strong> / <strong>Chinkara</strong> / <strong>Migratory Waterbirds</strong></td>
+                <td>Barda = developed as <strong>2nd home for Asiatic Lions</strong> after Gir; Nalsarovar = Ramsar wetland</td>
+              </tr>
+
+              <!-- ZONE 4: CENTRAL -->
+              <tr class="zone-row"><td colspan="4">🏔️ ZONE 4: CENTRAL HIGHLANDS &amp; DECCAN NORTH (Madhya Pradesh → Chhattisgarh → Maharashtra → Goa)</td></tr>
+              <tr>
+                <td><strong>Madhya Pradesh</strong></td>
+                <td><strong>Gandhi Sagar, Nauradehi &amp; Omkareshwar WLS</strong></td>
+                <td><strong>African Cheetah</strong> / <strong>Tiger, Wolf</strong></td>
+                <td>Gandhi Sagar = <strong>2nd Cheetah home</strong> in MP; Nauradehi = largest WLS in MP; Omkareshwar = newly approved (614 sq. km)</td>
+              </tr>
+              <tr>
+                <td><strong>Chhattisgarh</strong></td>
+                <td><strong>Bhoramdeo, Badalkhol &amp; Sitanadi WLS</strong></td>
+                <td><strong>Tiger, Leopard, Wild Water Buffalo</strong></td>
+                <td>Sitanadi (Dhamtari) = part of Udanti–Sitanadi TR; Bhoramdeo = Maikal hills (Kanha corridor)</td>
+              </tr>
+              <tr>
+                <td><strong>Maharashtra</strong></td>
+                <td><strong>Bhimashankar, Koyna &amp; GIB (Nannaj) WLS</strong></td>
+                <td><strong>Indian Giant Squirrel (<em>Shekru</em>)</strong> / <strong>Great Indian Bustard</strong></td>
+                <td><em>Shekru</em> = state animal of MH; GIB WLS at Solapur/Nannaj; Koyna = part of Sahyadri TR</td>
+              </tr>
+              <tr>
+                <td><strong>Goa</strong></td>
+                <td><strong>Mhadei, Bhagwan Mahavir &amp; Bondla WLS</strong></td>
+                <td><strong>Royal Bengal Tiger</strong> / <strong>Leopard, Gaur</strong></td>
+                <td>Mhadei: SC directive for TR; Bhagwan Mahavir: largest WLS in Goa (Dudhsagar Falls); Bondla: smallest</td>
+              </tr>
+
+              <!-- ZONE 5: EAST -->
+              <tr class="zone-row"><td colspan="4">🌊 ZONE 5: EASTERN BELT &amp; ODISHA (Jharkhand → West Bengal → Odisha [All 19 WLS in Card 7])</td></tr>
+              <tr>
+                <td><strong>Jharkhand</strong></td>
+                <td><strong>Mahuadanr Wolf, Dalma &amp; Hazaribagh WLS</strong></td>
+                <td><strong>Indian Grey Wolf</strong> / <strong>Asian Elephant</strong></td>
+                <td><strong>Mahuadanr (Latehar) = India's ONLY dedicated Wolf Sanctuary</strong> (inside Palamau TR); Dalma = Singhbhum ER</td>
+              </tr>
+              <tr>
+                <td><strong>West Bengal</strong></td>
+                <td><strong>Lothian Island, Sajnekhali &amp; Mahananda WLS</strong></td>
+                <td><strong>Estuarine Crocodile, Olive Ridley</strong> / <strong>Bengal Tiger, Elephant</strong></td>
+                <td>Lothian Island &amp; Sajnekhali = Sundarbans delta; Mahananda = Darjeeling foothills (Terai–Dooars corridor)</td>
+              </tr>
+              <tr>
+                <td><strong>Odisha</strong></td>
+                <td><strong>All 19 WLS (Similipal, Bhitarkanika, Gahirmatha, Chilika, Satkosia, Debrigarh, etc.)</strong></td>
+                <td><strong>Melanistic Tiger, Saltwater Crocodile, Olive Ridley, Gharial, Gaur</strong></td>
+                <td>See <strong>Card 7</strong> for complete 5-cluster Odisha map breakdown</td>
+              </tr>
+
+              <!-- ZONE 6: NORTHEAST -->
+              <tr class="zone-row"><td colspan="4">🌿 ZONE 6: NORTH-EASTERN BELT (Sikkim → Assam → Arunachal → Meghalaya → Nagaland → Manipur → Mizoram → Tripura)</td></tr>
+              <tr>
+                <td><strong>Sikkim</strong></td>
+                <td><strong>Pangolakha &amp; Kyongnosla Alpine WLS</strong></td>
+                <td><strong>Red Panda, Snow Leopard, Himalayan Monal</strong></td>
+                <td>Pangolakha = largest WLS in Sikkim (tri-junction with Bhutan &amp; West Bengal)</td>
+              </tr>
+              <tr>
+                <td><strong>Assam</strong></td>
+                <td><strong>Pobitora, Garampani, Hollongapar Gibbon &amp; Chakrashila</strong></td>
+                <td><strong>One-Horned Rhino</strong> / <strong>Hoolock Gibbon</strong> / <strong>Golden Langur</strong></td>
+                <td>Pobitora: highest rhino density globally; <strong>Garampani (Karbi Anglong): famous hot water springs</strong>; Hollongapar: only gibbon-named WLS</td>
+              </tr>
+              <tr>
+                <td><strong>Arunachal Pradesh</strong></td>
+                <td><strong>Dibang (Dihang–Dibang), Pakke &amp; Eagle Nest WLS</strong></td>
+                <td><strong>Mishmi Takin, Snow Leopard</strong> / <strong>Hornbill</strong> / <strong>Bugun Liocichla</strong></td>
+                <td><strong>Dibang WLS</strong> lies inside <strong>Dihang–Dibang Biosphere Reserve</strong>; Pakke = Hornbill Nest Adoption; Eagle Nest = West Kameng</td>
+              </tr>
+              <tr>
+                <td><strong>Meghalaya</strong></td>
+                <td><strong>Nongkhyllem, Siju &amp; Baghmara Pitcher Plant WLS</strong></td>
+                <td><strong>Clouded Leopard</strong> / <strong>Bats</strong> / <strong>Pitcher Plant</strong> (<em>Nepenthes khasiana</em>)</td>
+                <td>Baghmara (South Garo Hills) = dedicated insectivorous endemic plant sanctuary; Siju = famous limestone bat caves</td>
+              </tr>
+              <tr>
+                <td><strong>Nagaland</strong></td>
+                <td><strong>Fakim &amp; Puliebadze WLS</strong></td>
+                <td><strong>Blyth's Tragopan</strong> (state bird), Hoolock Gibbon, Tiger</td>
+                <td>Fakim = Pungro (Kiphire, near Myanmar border); Puliebadze = Kohima</td>
+              </tr>
+              <tr>
+                <td><strong>Manipur</strong></td>
+                <td><strong>Yangoupokpi–Lokchao WLS</strong></td>
+                <td><strong>Hoolock Gibbon, Clouded Leopard, Malayan Sun Bear</strong></td>
+                <td>Chandel district along the Indo-Myanmar border (Moreh)</td>
+              </tr>
+              <tr>
+                <td><strong>Mizoram</strong></td>
+                <td><strong>Dampa &amp; Lengteng WLS</strong></td>
+                <td><strong>Royal Bengal Tiger, Clouded Leopard, Hoolock Gibbon</strong></td>
+                <td>Dampa (Mamit) = largest WLS in Mizoram &amp; Mizoram's sole Tiger Reserve</td>
+              </tr>
+              <tr>
+                <td><strong>Tripura</strong></td>
+                <td><strong>Gumti &amp; Sepahijala WLS</strong></td>
+                <td><strong>Asian Elephant, Sambar</strong> / <strong>Spectacled Monkey (Phayre's Langur)</strong></td>
+                <td>Gumti = largest WLS in Tripura; Sepahijala = houses Clouded Leopard NP</td>
+              </tr>
+
+              <!-- ZONE 7: SOUTH & ISLANDS -->
+              <tr class="zone-row"><td colspan="4">🌴 ZONE 7: SOUTHERN PENINSULA &amp; ISLANDS (Telangana → Andhra Pradesh → Karnataka → Kerala → Tamil Nadu → Islands)</td></tr>
+              <tr>
+                <td><strong>Telangana</strong></td>
+                <td><strong>Pakhal, Eturnagaram &amp; Kawal WLS</strong></td>
+                <td><strong>Royal Bengal Tiger, Leopard, Sloth Bear, Nilgai</strong></td>
+                <td><strong>Pakhal (Warangal)</strong> = centered on historic Pakhal Lake; Eturnagaram = oldest WLS in TG (Godavari bank); Kawal = TR</td>
+              </tr>
+              <tr>
+                <td><strong>Andhra Pradesh</strong></td>
+                <td><strong>Coringa, Rollapadu &amp; Pulicat Lake Bird WLS</strong></td>
+                <td><strong>Fishing Cat</strong> / <strong>Great Indian Bustard</strong> / <strong>Greater Flamingo</strong></td>
+                <td>Coringa = 2nd largest east-coast mangroves (Godavari estuary); Pulicat (AP–TN) = 2nd largest brackish lagoon in India</td>
+              </tr>
+              <tr>
+                <td><strong>Karnataka</strong></td>
+                <td><strong>Ranganathittu Bird, Dandeli &amp; Cauvery WLS</strong></td>
+                <td><strong>Painted Stork, Mugger</strong> / <strong>Black Panther, Hornbill</strong> / <strong>Mahseer</strong></td>
+                <td>Ranganathittu = <em>"Pakshi Kashi of Karnataka"</em> (Kaveri river, Ramsar); Dandeli = Kali TR</td>
+              </tr>
+              <tr>
+                <td><strong>Kerala (KL–TN)</strong></td>
+                <td><strong>Agasthyamalai Cluster (Neyyar, Peppara, Shendurney), Wayanad &amp; Kumarakom</strong></td>
+                <td><strong>Lion-tailed Macaque, Nilgiri Tahr, Asian Elephant</strong></td>
+                <td><strong>Agasthyamalai UNESCO BR</strong> spans Kerala &amp; Tamil Nadu (Neyyar, Peppara, Shendurney + KMTR); Wayanad = Nilgiri BR</td>
+              </tr>
+              <tr>
+                <td><strong>Tamil Nadu</strong></td>
+                <td><strong>Mudumalai, Point Calimere, Vedanthangal &amp; Thanthai Periyar</strong></td>
+                <td><strong>Tiger, Elephant</strong> / <strong>Blackbuck</strong> / <strong>Migratory Waterbirds</strong></td>
+                <td>Mudumalai (<strong>1940</strong>): <strong>oldest notified WLS in India</strong>; Point Calimere &amp; Vedanthangal: Ramsar sites; Thanthai Periyar: 18th WLS of TN</td>
+              </tr>
+              <tr>
+                <td><strong>Lakshadweep &amp; A&amp;N</strong></td>
+                <td><strong>Pitti Bird &amp; Barren Island / Narcondam WLS</strong></td>
+                <td><strong>Seabirds (Sooty &amp; Noddy Terns)</strong> / <strong>Narcondam Hornbill</strong></td>
+                <td>Pitti (Lakshadweep): <strong>smallest WLS in India (0.01 sq. km)</strong>; Barren Island: <strong>India's only active volcano</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CARD 7: ODISHA COMPLETE SPATIAL GUIDE (2 NPs + 19 WLS + 3 ERs + 6 RAMSAR) -->
+      <article class="polaroid-card span-12" style="border-color: var(--accent-yellow);">
+        <div class="card-header">
+          <h2>🏛️ 7. Odisha Protected Areas — Spatial Map Order (2 NPs + 19 WLS + 3 ERs + 6 Ramsar)</h2>
+          <span class="card-tag" style="color:#ffd166;">21 Total PAs (~8,380 sq. km / 5.4% Area)</span>
+        </div>
+
+        <div class="inner-split">
+          <div class="inner-panel">
+            <h3 class="sub-head" style="color:var(--accent-yellow); margin-top:0;">NP 1 (North): Similipal National Park (Mayurbhanj)</h3>
+            <ul class="sketch-list">
+              <li><span class="hl-y">Flagship Fauna:</span> <strong>Only wild habitat of pseudo-melanistic (black) Royal Bengal Tigers</strong>; Asian Elephant, Indian Gaur, Chausingha (four-horned antelope), Mugger Crocodile, Hill Myna, Giant Squirrel.</li>
+              <li><span class="hl-g">Legal &amp; Global Status:</span> <strong>Final NP notification on 24 April 2025</strong> under Sec 35(4) WPA 1972 (preliminary notifications in 1980 &amp; 1986; billed by state as "107th", already in WII's 106). Area: <strong>845.70 sq. km</strong> (core of <strong>2,750 sq. km</strong> Similipal TR).</li>
+              <li><span class="hl-b">Multi-Tag:</span> <strong>Tiger Reserve (1973</strong> — one of original 9) + <strong>National BR (1994)</strong> + <strong>UNESCO MAB Biosphere Reserve (2009)</strong> + <strong>Mayurbhanj Elephant Reserve</strong> (Similipal–Hadgarh–Kuldiha).</li>
+              <li><span class="hl-c">Geography, Peaks, Falls &amp; Rivers:</span> Named after <em>Simul</em> (red silk cotton tree); climax Sal forest + <strong>104 orchid species</strong>. Peaks: <strong>Khairiburu</strong> (highest, 1,168 m) &amp; <strong>Meghasani</strong>. Waterfalls: <strong>Barehipani</strong> &amp; <strong>Joranda</strong>. Rivers: <strong>Budhabalanga, Kharkai, Deo, Salandi</strong> (drains into Budhabalanga, Baitarani, Subarnarekha basins).</li>
+              <li><span class="hl-p">Tribes &amp; Schemes:</span> Indigenous tribes: <strong>Ho, Munda, Santhal, Khadia, Mankadia</strong>. Schemes: <em>Greater Similipal Landscape Programme</em> (AI cameras, V-SAT surveillance) &amp; <em>Ama Similipal Yojana</em>; tigresses translocated from <strong>Tadoba–Andhari TR (Maharashtra)</strong> to boost tiger genetic diversity.</li>
+            </ul>
+          </div>
+
+          <div class="inner-panel">
+            <h3 class="sub-head" style="color:var(--accent-green); margin-top:0;">NP 2 (Coast): Bhitarkanika National Park (Kendrapara)</h3>
+            <ul class="sketch-list">
+              <li><span class="hl-g">Flagship Fauna:</span> <strong>India's largest population of Saltwater / Estuarine Crocodiles</strong> (<em>Crocodylus porosus</em>, including rare <strong>albino/white crocodiles</strong> &gt;5m; Dangmal breeding centre); King Cobra, Water Monitor Lizard, Indian Python, <strong>Mangrove Pitta</strong>, Horseshoe Crab, 8 species of Kingfisher, ~1.2 lakh winter migratory birds.</li>
+              <li><span class="hl-y">Adjacent Olive Ridley Link:</span> Eastern edge is <strong>Gahirmatha Beach &amp; Marine Sanctuary</strong>, the world's largest <em>arribada</em> (mass nesting) rookery for <strong>Olive Ridley Sea Turtles</strong>.</li>
+              <li><span class="hl-b">Legal &amp; Global Status:</span> Area: <strong>145 sq. km</strong> (core of 672 sq. km WLS est. 1975). Notified NP on <strong>16 September 1998</strong>. Designated <strong>Ramsar Site in August 2002</strong> (Odisha's 2nd Ramsar wetland after Chilika Lake).</li>
+              <li><span class="hl-c">Geography &amp; Ecosystem:</span> Estuarine delta of <strong>Brahmani, Baitarani, Dhamra, and Pathsala</strong> rivers. <strong>India's 2nd-largest mangrove ecosystem</strong> (after Sundarbans) with <strong>62–70 mangrove species</strong> (<em>Sundari</em>, casuarinas, reed grasses) acting as a natural cyclone &amp; storm-surge barrier.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-head">All 19 Wildlife Sanctuaries of Odisha (Grouped by Odisha Map Region)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Wildlife Sanctuary</th>
+                <th>District(s)</th>
+                <th>Flagship Animal &amp; Exam Tag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="zone-row"><td colspan="4">⬆️ 1. NORTH ODISHA CLUSTER (Mayurbhanj Elephant Reserve: Similipal – Hadgarh – Kuldiha)</td></tr>
+              <tr><td>1</td><td><strong>Similipal</strong></td><td>Mayurbhanj</td><td><strong>Largest WLS of Odisha</strong> (2,750 sq. km TR); Melanistic Tiger, Elephant, Mugger (Ramtirtha)</td></tr>
+              <tr><td>2</td><td><strong>Hadgarh</strong></td><td>Keonjhar, Mayurbhanj</td><td><strong>Mugger Crocodile, Elephant</strong>; Salandi reservoir; Mayurbhanj Elephant Reserve</td></tr>
+              <tr><td>3</td><td><strong>Kuldiha</strong></td><td>Balasore</td><td><strong>Asian Elephant, Gaur</strong>, Giant Squirrel; Nilgiri hills; linked to Similipal (Mayurbhanj ER)</td></tr>
+
+              <tr class="zone-row"><td colspan="4">🌊 2. COASTAL ODISHA CLUSTER (North → South along Bay of Bengal)</td></tr>
+              <tr><td>4</td><td><strong>Bhitarkanika</strong></td><td>Kendrapara</td><td><strong>Saltwater Crocodile</strong>, Mangroves, King Cobra, Mangrove Pitta (surrounds Bhitarkanika NP)</td></tr>
+              <tr><td>5</td><td><strong>Gahirmatha (Marine)</strong></td><td>Kendrapara, Bhadrak</td><td><strong>Odisha's only Marine Sanctuary</strong> (1,435 sq. km); world's largest <strong>Olive Ridley Turtle</strong> <em>arribada</em> rookery; Dhamra–Brahmani mouths</td></tr>
+              <tr><td>6</td><td><strong>Nandankanan</strong></td><td>Khordha</td><td><strong>Smallest WLS of Odisha</strong> (4.37 sq. km); <strong>White Tigers</strong>, world's <strong>1st captive Gharial breeding centre (1980)</strong>, Kanjia Lake</td></tr>
+              <tr><td>7</td><td><strong>Balukhand–Konark</strong></td><td>Puri</td><td><strong>Blackbuck</strong>, Spotted Deer, Olive Ridley nesting; Puri–Konark Casuarina coast</td></tr>
+              <tr><td>8</td><td><strong>Chilika (Nalabana) Bird</strong></td><td>Khordha, Puri, Ganjam</td><td><strong>Odisha's only Bird Sanctuary</strong> (15.53 sq. km); core of Chilika (<strong>India's 1st Ramsar Site, 1981</strong>); Irrawaddy Dolphin</td></tr>
+
+              <tr class="zone-row"><td colspan="4">🏞️ 3. CENTRAL / MAHANADI CORRIDOR CLUSTER (Mahanadi Elephant Reserve: Satkosia – Baisipalli)</td></tr>
+              <tr><td>9</td><td><strong>Satkosia Gorge</strong></td><td>Angul, Nayagarh, Boudh, Cuttack</td><td><strong>Gharial</strong> (Tikarpada breeding centre), Mugger, Tiger; 22 km Mahanadi gorge; <strong>Ramsar Site</strong>; Satkosia TR</td></tr>
+              <tr><td>10</td><td><strong>Baisipalli</strong></td><td>Nayagarh</td><td><strong>Tiger, Elephant</strong>; forms <strong>Satkosia TR</strong> (with Satkosia Gorge) &amp; Mahanadi Elephant Reserve</td></tr>
+              <tr><td>11</td><td><strong>Chandaka–Dampara</strong></td><td>Khordha, Cuttack</td><td><strong>Asian Elephant</strong> (<em>"Chandaka Elephant Sanctuary"</em>); bounded north by Mahanadi</td></tr>
+              <tr><td>12</td><td><strong>Kapilash</strong></td><td>Dhenkanal</td><td><strong>Newest WLS of Odisha (2011)</strong>; Elephant, Leopard, Spotted Deer; separated from Chandaka by Mahanadi</td></tr>
+
+              <tr class="zone-row"><td colspan="4">⬅️ 4. WEST ODISHA CLUSTER (Hirakud &amp; Chhattisgarh Border; Sambalpur ER + 2 Proposed TRs)</td></tr>
+              <tr><td>13</td><td><strong>Debrigarh</strong></td><td>Bargarh</td><td><strong>Indian Gaur (Bison)</strong>, Leopard, Tiger; Hirakud shore; <strong>100% core relocation done</strong>, proposed 3rd TR &amp; 1st Gaur NP; <strong>Veer Surendra Sai's</strong> Barapahad base; <em>Nov 2026: tiger entered via Dechuan–Lakhanpur corridor</em></td></tr>
+              <tr><td>14</td><td><strong>Badrama (Ushakothi)</strong></td><td>Sambalpur</td><td><strong>Elephant, Tiger, Gaur</strong>; part of Sambalpur Elephant Reserve</td></tr>
+              <tr><td>15</td><td><strong>Khalasuni</strong></td><td>Sambalpur, Deogarh</td><td><strong>Elephant, Leopard</strong>; adjacent to Badrama; part of Sambalpur Elephant Reserve</td></tr>
+              <tr><td>16</td><td><strong>Sunabeda</strong></td><td>Nuapada</td><td><strong>Swamp Deer (Barasingha), Wild Water Buffalo</strong>, Tiger; Jonk River; contiguous with CG's Udanti–Sitanadi TR (<strong>Proposed TR</strong>)</td></tr>
+
+              <tr class="zone-row"><td colspan="4">⬇️ 5. SOUTH ODISHA / EASTERN GHATS CLUSTER</td></tr>
+              <tr><td>17</td><td><strong>Karlapat</strong></td><td>Kalahandi</td><td><strong>Elephant, Leopard</strong>, Phurlijharan waterfall (Eastern Ghats)</td></tr>
+              <tr><td>18</td><td><strong>Kotagarh</strong></td><td>Kandhamal</td><td><strong>Elephant, Tiger, Gaur</strong> (Eastern Ghats)</td></tr>
+              <tr><td>19</td><td><strong>Lakhari Valley</strong></td><td>Gajapati</td><td><strong>Asian Elephant</strong>, Blackbuck (Eastern Ghats)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mnemonic-box">
+          <span class="mnemonic-title">🧠 ODISHA STORY MNEMONICS (RAMSAR, ELEPHANT RESERVES &amp; ALL 19 WLS)</span>
+          <ul class="sketch-list" style="margin-bottom:0;">
+            <li><strong>6 Ramsar Sites:</strong> <em>"<strong>C</strong>hilika's <strong>B</strong>ig <strong>S</strong>hark <strong>H</strong>unts <strong>A</strong>t <strong>T</strong>ampara"</em> → <strong>C</strong>hilika (1981), <strong>B</strong>hitarkanika (2002), <strong>S</strong>atkosia Gorge, <strong>H</strong>irakud, <strong>A</strong>nsupa (largest freshwater oxbow lake), <strong>T</strong>ampara.</li>
+            <li><strong>3 Elephant Reserves:</strong> Mayurbhanj = <em>"<strong>Simi Had Kulfi</strong>"</em> (Similipal, Hadgarh, Kuldiha) | Mahanadi = <em>"<strong>Sat Bai</strong>"</em> (Satkosia, Baisipalli) | Sambalpur = <em>"<strong>Bad Khal</strong>"</em> (Badrama, Khalasuni).</li>
+            <li><strong>Coast (5 — N to S):</strong> <em>"From <strong>Bhitarkanika</strong>, <strong>Gahirmatha</strong> turtles swam to <strong>Chilika</strong>'s <strong>Balukhand</strong> beach to visit <strong>Nandankanan</strong>."</em></li>
+            <li><strong>North (3):</strong> <em>"<strong>Simi Had Kulfi</strong>"</em> | <strong>Central (4):</strong> <em>"<strong>Satkosia</strong>'s <strong>Baisipalli</strong> elephants walked to <strong>Chandaka</strong> and prayed at <strong>Kapilash</strong>."</em></li>
+            <li><strong>West (4) &amp; South (3):</strong> West: <em>"<strong>Debi</strong> (Debrigarh) hid <strong>Suna</strong> (Sunabeda) in <strong>Badrama</strong>'s <strong>Khal</strong> (Khalasuni)."</em> | South: <em>"A <strong>Car</strong> (Karlapat) and a <strong>Coat</strong> (Kotagarh) cost a <strong>Lakh</strong> (Lakhari Valley)."</em></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 8: PROJECT TIGER & ALL 58 TIGER RESERVES (GEOGRAPHIC MAP ORDER) -->
+      <article class="polaroid-card span-12">
+        <div class="card-header">
+          <h2>🐅 8. Project Tiger, IBCA &amp; All 58 Tiger Reserves (Ordered by Map: North → South)</h2>
+          <span class="card-tag" style="color:#ff6b6b;">NTCA Nov 2026 Verified</span>
+        </div>
+
+        <div class="inner-split">
+          <div class="inner-panel">
+            <h3 class="sub-head" style="color:var(--accent-coral); margin-top:0;">Project Tiger &amp; Census Facts</h3>
+            <ul class="sketch-list">
+              <li><span class="hl-c">Launch (1 April 1973):</span> From <strong>Jim Corbett NP</strong> (UK) with <strong>9 original TRs</strong>: <em>Bandipur, Corbett, Kanha, Manas, Melghat, Palamau, Ranthambore, Similipal, Sundarbans</em>.</li>
+              <li><span class="hl-y">National Animal &amp; NTCA:</span> Tiger replaced Lion as National Animal in <strong>1972</strong> (adopted 1973). <strong>NTCA</strong> is a statutory body under WPA 1972 (<strong>2006 Amendment</strong>), chaired by <strong>Union Environment Minister</strong>.</li>
+              <li><span class="hl-g">AITE 2022 Census (via M-STrIPES):</span> <strong>3,682 tigers</strong> (~70% of world's wild tigers; min. confirmed 3,167). Highest single TR: <strong>Corbett (260)</strong>. <strong>Odisha: 20</strong>.</li>
+              <li><span class="hl-b">Global Frameworks:</span> <strong>International Tiger Day (29 July)</strong>; <strong>TX2</strong> (2010 St. Petersburg goal); <strong>MEE</strong> (Management Effectiveness Evaluation); <strong>IBCA</strong> (launched 9 April 2023, HQ <strong>New Delhi</strong>, protects <strong>7 big cats</strong> — Tiger, Lion, Leopard, Snow Leopard, Cheetah, Jaguar, Puma; <strong>31 members</strong> as of Nov 2026).</li>
+            </ul>
+          </div>
+
+          <div class="mnemonic-box" style="margin:0;">
+            <span class="mnemonic-title">🧠 PROJECT TIGER &amp; TOP STATE STORY MNEMONICS</span>
+            <ul class="sketch-list" style="margin-bottom:0;">
+              <li><strong>Latest 4 TRs (55th → 58th):</strong> <em>"<strong>Dhol</strong> (55th <strong>Dhol</strong>pur–Karauli, RJ) played for <strong>Guru</strong> (56th <strong>Guru</strong> Ghasidas–Tamor Pingla, CG, 3rd largest) at <strong>Raat</strong> (57th <strong>Rat</strong>apani, MP, Dec 2024) with <strong>Madhav</strong> (58th <strong>Madhav</strong>, MP, Mar 2025 — wholly in MP)."</em></li>
+              <li><strong>9 Original TRs (1973):</strong> <em>"<strong>Bandi Corbett</strong> and <strong>Kanha</strong> met <strong>Manas</strong> at <strong>Melghat</strong>; <strong>Palamau</strong>'s <strong>Ranthambore</strong> tiger swam from <strong>Similipal</strong> to <strong>Sundarbans</strong>."</em></li>
+              <li><strong>Zero-Tiger TRs (AITE 2022):</strong> <em>"<strong>Sat</strong> (<strong>Sat</strong>kosia, OD) on a <strong>Dam</strong> (<strong>Dam</strong>pa, MZ), <strong>Kal</strong> (<strong>Kaw</strong>al, TG) in <strong>Sahyadri</strong> (MH) — saw 0 tigers."</em></li>
+              <li><strong>MP (9):</strong> <em>"<strong>Kanha</strong> flew a <strong>Pench</strong> in <strong>Bandhavgarh</strong> for <strong>Panna</strong>; <strong>Satpura</strong>'s <strong>Sanjay</strong> met <strong>Veerangana</strong> at <strong>Raat</strong> (Ratapani) with <strong>Madhav</strong>."</em></li>
+              <li><strong>MH (6):</strong> <em>"<strong>Mel</strong> (Melghat) and <strong>Tadoba</strong> played <strong>Pench</strong> in <strong>Sahyadri</strong>; <strong>Nawegaon</strong> got <strong>Bor</strong>ed."</em></li>
+              <li><strong>KA (5):</strong> <em>"<strong>Bandi</strong> and <strong>Bhadra</strong> saw <strong>Kali</strong> in <strong>Nagar</strong> (Nagarhole) <strong>Temple</strong> (BRT)."</em></li>
+              <li><strong>RJ (5):</strong> <em>"<strong>Ranthambore</strong>'s <strong>Sariska</strong> climbed <strong>Mukundara</strong> hills with <strong>Ram</strong> (Ramgarh) and a <strong>Dhol</strong>."</em></li>
+              <li><strong>TN (5):</strong> <em>"<strong>Kala</strong> (Kalakad) and <strong>Anna</strong> (Anamalai) saw <strong>Mud</strong> (Mudumalai) at <strong>Satya</strong>'s <strong>Sri</strong> (Srivilliputhur) temple."</em></li>
+              <li><strong>CG (4):</strong> <em>"<strong>Indra</strong> saw <strong>Udaan</strong> (Udanti–Sitanadi) <strong>Achanak</strong> (Achanakmar) with <strong>Guru</strong>."</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-head">Complete State-Wise Roster of All 58 Notified Tiger Reserves (Map Order: North → Plains → West → Central → East → NE → South)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Zone</th>
+                <th>State</th>
+                <th>Count</th>
+                <th>All Notified Tiger Reserves (Note: Amanagarh in UP is a buffer of Corbett TR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. North</strong></td><td><strong>Uttarakhand</strong></td><td>2</td><td>Corbett <em>(highest tiger count: 260)</em>, Rajaji</td></tr>
+              <tr><td><strong>2. Plains</strong></td><td><strong>Uttar Pradesh</strong></td><td>3</td><td>Dudhwa, Pilibhit, Ranipur</td></tr>
+              <tr><td><strong>2. Plains</strong></td><td><strong>Bihar</strong></td><td>1</td><td>Valmiki</td></tr>
+              <tr><td><strong>3. West</strong></td><td><strong>Rajasthan</strong></td><td><span class="hl-g">5</span></td><td>Ranthambore, Sariska, Mukundara Hills, Ramgarh Vishdhari, Dholpur–Karauli <em>(55th)</em></td></tr>
+              <tr><td><strong>4. Central</strong></td><td><strong>Madhya Pradesh</strong></td><td><span class="hl-y">9</span></td><td>Kanha, Pench (MP), Bandhavgarh, Panna, Satpura, Sanjay–Dubri, Veerangana Durgavati, Ratapani <em>(57th)</em>, Madhav <em>(58th)</em></td></tr>
+              <tr><td><strong>4. Central</strong></td><td><strong>Chhattisgarh</strong></td><td><span class="hl-b">4</span></td><td>Indravati, Udanti–Sitanadi, Achanakmar, Guru Ghasidas–Tamor Pingla <em>(56th — 3rd largest TR)</em></td></tr>
+              <tr><td><strong>4. Central</strong></td><td><strong>Maharashtra</strong></td><td><span class="hl-y">6</span></td><td>Melghat, Tadoba–Andhari, Pench (MH), Sahyadri, Nawegaon–Nagzira, Bor</td></tr>
+              <tr><td><strong>5. East</strong></td><td><strong>Jharkhand</strong></td><td>1</td><td>Palamau</td></tr>
+              <tr><td><strong>5. East</strong></td><td><strong>West Bengal</strong></td><td>2</td><td>Sundarbans, Buxa</td></tr>
+              <tr><td><strong>5. East</strong></td><td><strong>Odisha</strong></td><td><span class="hl-p">2</span></td><td><strong>Similipal</strong> <em>(1973; 6th largest — 2,750 sq. km)</em>, <strong>Satkosia</strong> <em>(2007; 963.87 sq. km)</em></td></tr>
+              <tr><td><strong>6. NE</strong></td><td><strong>Assam</strong></td><td><span class="hl-b">4</span></td><td>Manas <em>(2nd largest TR)</em>, Nameri, Kaziranga, Orang</td></tr>
+              <tr><td><strong>6. NE</strong></td><td><strong>Arunachal Pradesh</strong></td><td>3</td><td>Namdapha, Pakke, Kamlang</td></tr>
+              <tr><td><strong>6. NE</strong></td><td><strong>Mizoram</strong></td><td>1</td><td>Dampa</td></tr>
+              <tr><td><strong>7. South</strong></td><td><strong>Telangana</strong></td><td>2</td><td>Kawal, Amrabad</td></tr>
+              <tr><td><strong>7. South</strong></td><td><strong>Andhra Pradesh</strong></td><td>1</td><td>Nagarjunsagar–Srisailam <em>(Largest TR in India — 3,296.31 sq. km)</em></td></tr>
+              <tr><td><strong>7. South</strong></td><td><strong>Karnataka</strong></td><td><span class="hl-g">5</span></td><td>Bandipur, Bhadra, Kali (Dandeli–Anshi), Nagarahole, Biligiri Ranganatha Temple (BRT)</td></tr>
+              <tr><td><strong>7. South</strong></td><td><strong>Kerala</strong></td><td>2</td><td>Periyar, Parambikulam</td></tr>
+              <tr><td><strong>7. South</strong></td><td><strong>Tamil Nadu</strong></td><td><span class="hl-g">5</span></td><td>Kalakad–Mundanthurai, Anamalai, Mudumalai, Sathyamangalam, Srivilliputhur–Megamalai</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="board-footer">
+      Interactive Spatial Sketchnote Board • Click <strong>📝 ADD NOTES</strong> for draggable sticky notes, <strong>🖍️ HIGHLIGHT</strong> to mark key points (click highlight to undo), <strong>📋 COPY</strong> for AI-ready Markdown, or <strong>☁️ SAVE</strong> for a standalone HTML snapshot.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'opsc_aso_np_wls_tr_spatial_sketchnote_v4';
+      let highlightMode = false;
+      let activeHlColor = '#ffd166';
+      const stickyPalette = ['#ffd166', '#06d6a0', '#4cc9f0', '#ff6b6b', '#c77dff'];
+
+      const btnAddNote = document.getElementById('btnAddNote');
+      const btnHighlight = document.getElementById('btnHighlight');
+      const hlPalette = document.getElementById('hlPalette');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnSave = document.getElementById('btnSave');
+
+      // Utility: Auto-contrast text color for highlights
+      function getContrastColor(hex) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return luminance > 0.55 ? '#111111' : '#ffffff';
+      }
+
+      // Persist state to localStorage (Smart Hydration)
+      function persistState() {
+        try {
+          const notes = Array.from(document.querySelectorAll('.sticky-note')).map((el) => {
+            const ta = el.querySelector('.sticky-body');
+            return {
+              id: el.dataset.noteId,
+              left: el.style.left,
+              top: el.style.top,
+              width: el.style.width,
+              height: el.style.height,
+              bg: el.style.backgroundColor || '#ffd166',
+              text: ta ? ta.value : ''
+            };
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ notes }));
+        } catch (e) {
+          // Ignore storage quota errors in restricted frames
+        }
+      }
+
+      // Attach listeners to a sticky note element (works for newly created & hydrated notes)
+      function bindStickyEvents(noteEl) {
+        const header = noteEl.querySelector('.sticky-header');
+        const closeBtn = noteEl.querySelector('.sticky-close');
+        const textarea = noteEl.querySelector('.sticky-body');
+        const dots = noteEl.querySelectorAll('.sticky-color-dot');
+
+        dots.forEach((dot) => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const c = dot.dataset.color;
+            noteEl.style.backgroundColor = c;
+            persistState();
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            noteEl.remove();
+            persistState();
+          });
+        }
+
+        if (textarea) {
+          textarea.addEventListener('input', () => {
+            textarea.textContent = textarea.value;
+            persistState();
+          });
+        }
+
+        // Dragging
+        let isDragging = false;
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+        header.addEventListener('mousedown', (e) => {
+          if (e.target.closest('button')) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = parseFloat(noteEl.style.left) || noteEl.offsetLeft;
+          origTop = parseFloat(noteEl.style.top) || noteEl.offsetTop;
+          noteEl.style.zIndex = 9500;
+          e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          noteEl.style.left = Math.max(8, origLeft + dx) + 'px';
+          noteEl.style.top = Math.max(60, origTop + dy) + 'px';
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (isDragging) {
+            isDragging = false;
+            noteEl.style.zIndex = 9000;
+            persistState();
+          }
+        });
+
+        noteEl.addEventListener('mouseup', () => persistState());
+      }
+
+      function createStickyNote(opts = {}) {
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        note.dataset.noteId = opts.id || 'note_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        note.style.left = opts.left || (40 + Math.floor(Math.random() * 120)) + 'px';
+        note.style.top = opts.top || (window.scrollY + 110) + 'px';
+        if (opts.width) note.style.width = opts.width;
+        if (opts.height) note.style.height = opts.height;
+        note.style.backgroundColor = opts.bg || '#ffd166';
+
+        const dotsHtml = stickyPalette
+          .map(
+            (c) =>
+              `<button type="button" class="sticky-color-dot" data-color="${c}" style="background:${c};" title="Note color"></button>`
+          )
+          .join('');
+
+        note.innerHTML = `
+          <div class="sticky-header">
+            <div class="sticky-colors">${dotsHtml}</div>
+            <button type="button" class="sticky-close" title="Delete note">×</button>
+          </div>
+          <textarea class="sticky-body" placeholder="Write revision note..."></textarea>
+        `;
+
+        const ta = note.querySelector('.sticky-body');
+        ta.value = opts.text || '';
+        ta.textContent = opts.text || '';
+
+        document.body.appendChild(note);
+        bindStickyEvents(note);
+        persistState();
+        return note;
+      }
+
+      // Smart Hydration: Load from DOM first; if none in DOM and localStorage has notes, hydrate from localStorage
+      function hydrateBoard() {
+        const existingDomNotes = document.querySelectorAll('.sticky-note');
+        if (existingDomNotes.length > 0) {
+          existingDomNotes.forEach((n) => {
+            const ta = n.querySelector('.sticky-body');
+            if (ta && !ta.value && ta.textContent) {
+              ta.value = ta.textContent;
+            }
+            bindStickyEvents(n);
+          });
+          return;
+        }
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.notes)) {
+            parsed.notes.forEach((n) => createStickyNote(n));
+          }
+        } catch (e) {
+          // Ignore malformed storage
+        }
+      }
+
+      btnAddNote.addEventListener('click', () => {
+        const n = createStickyNote();
+        const ta = n.querySelector('.sticky-body');
+        if (ta) ta.focus();
+      });
+
+      // Highlight Tool
+      btnHighlight.addEventListener('click', () => {
+        highlightMode = !highlightMode;
+        btnHighlight.classList.toggle('active', highlightMode);
+        hlPalette.classList.toggle('visible', highlightMode);
+        document.body.classList.toggle('highlight-mode', highlightMode);
+      });
+
+      hlPalette.querySelectorAll('.hl-swatch').forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          hlPalette.querySelectorAll('.hl-swatch').forEach((s) => s.classList.remove('selected'));
+          swatch.classList.add('selected');
+          activeHlColor = swatch.dataset.color;
+        });
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!highlightMode) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        const container = range.commonAncestorContainer;
+        const parentEl = container.nodeType === 1 ? container : container.parentElement;
+        if (!parentEl || parentEl.closest('#actionBar') || parentEl.closest('.sticky-note') || parentEl.closest('svg')) return;
+
+        const text = sel.toString().trim();
+        if (!text) return;
+
+        const mark = document.createElement('mark');
+        mark.className = 'sketchnote-hl';
+        mark.style.backgroundColor = activeHlColor;
+        mark.style.color = getContrastColor(activeHlColor);
+        mark.title = 'Click to remove highlight';
+
+        try {
+          range.surroundContents(mark);
+        } catch (err) {
+          const frag = range.extractContents();
+          mark.appendChild(frag);
+          range.insertNode(mark);
+        }
+        sel.removeAllRanges();
+      });
+
+      // Click-to-undo highlight
+      document.addEventListener('click', (e) => {
+        const mark = e.target.closest('mark.sketchnote-hl');
+        if (!mark) return;
+        const parent = mark.parentNode;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+
+      // Helper: Convert HTML Table to clean Markdown Table
+      function tableToMarkdown(tableEl) {
+        const rows = Array.from(tableEl.querySelectorAll('tr'));
+        if (!rows.length) return '';
+        const colCount = rows[0].querySelectorAll('th, td').length;
+        const mdRows = rows.map((tr) => {
+          const rawCells = Array.from(tr.querySelectorAll('th, td'));
+          if (rawCells.length === 1 && colCount > 1) {
+            const text = rawCells[0].innerText.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
+            return '| **' + text + '** |' + Array(colCount - 1).fill(' |').join('');
+          }
+          const cells = rawCells.map((cell) =>
+            cell.innerText.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
+          );
+          return '| ' + cells.join(' | ') + ' |';
+        });
+        if (mdRows.length >= 1) {
+          const sep = '| ' + Array(colCount).fill('---').join(' | ') + ' |';
+          mdRows.splice(1, 0, sep);
+        }
+        return mdRows.join('\n');
+      }
+
+      // COPY Tool: Extract all shortnotes into AI-ready Markdown (excluding UI buttons & decorative SVGs)
+      btnCopy.addEventListener('click', async () => {
+        const lines = [];
+        const heroTitle = document.querySelector('.hero-header h1');
+        if (heroTitle) {
+          lines.push('# ' + heroTitle.innerText.trim());
+          lines.push('');
+        }
+
+        // 1. Ultra-Short Revision Sheet
+        const qr = document.getElementById('quick-revision');
+        if (qr) {
+          const qrHead = qr.querySelector('h2');
+          lines.push('## ⚡ ' + (qrHead ? qrHead.innerText.trim() : 'Quick Revision Sheet'));
+          qr.querySelectorAll('.qr-box').forEach((box) => {
+            const h3 = box.querySelector('h3');
+            if (h3) lines.push('### ' + h3.innerText.trim());
+            box.querySelectorAll('li').forEach((li) => {
+              lines.push('- ' + li.innerText.replace(/\s+/g, ' ').trim());
+            });
+            lines.push('');
+          });
+        }
+
+        // 2. All Sketchnote Cards
+        document.querySelectorAll('.polaroid-card').forEach((card) => {
+          const h2 = card.querySelector('.card-header h2');
+          if (h2) lines.push('## ' + h2.innerText.trim());
+
+          const walker = card.querySelectorAll('h3.sub-head, ul.sketch-list, .table-wrap table, .callout-box, .trap-box, .mnemonic-box');
+          walker.forEach((node) => {
+            if (node.matches('ul.sketch-list') && node.closest('.callout-box, .trap-box, .mnemonic-box')) {
+              return;
+            }
+            if (node.matches('h3.sub-head')) {
+              lines.push('### ' + node.innerText.trim());
+            } else if (node.matches('ul.sketch-list')) {
+              node.querySelectorAll(':scope > li').forEach((li) => {
+                lines.push('- ' + li.innerText.replace(/\s+/g, ' ').trim());
+              });
+              lines.push('');
+            } else if (node.matches('table')) {
+              lines.push(tableToMarkdown(node));
+              lines.push('');
+            } else if (node.matches('.callout-box, .trap-box, .mnemonic-box')) {
+              const boxLines = node.innerText
+                .split('\n')
+                .map((l) => l.trim())
+                .filter(Boolean)
+                .map((l) => '> ' + l);
+              lines.push(boxLines.join('\n'));
+              lines.push('');
+            }
+          });
+        });
+
+        // 3. User-added Sticky Notes
+        const userNotes = Array.from(document.querySelectorAll('.sticky-note'))
+          .map((n) => {
+            const ta = n.querySelector('.sticky-body');
+            return ta ? ta.value.trim() : '';
+          })
+          .filter(Boolean);
+
+        if (userNotes.length > 0) {
+          lines.push('## 📝 Personal Revision Sticky Notes');
+          userNotes.forEach((txt, idx) => {
+            lines.push(`- **Note ${idx + 1}:** ${txt.replace(/\n+/g, ' ')}`);
+          });
+          lines.push('');
+        }
+
+        const mdOutput = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(mdOutput);
+            copied = true;
+          } catch (e) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const fallback = document.createElement('textarea');
+          fallback.value = mdOutput;
+          fallback.style.position = 'fixed';
+          fallback.style.left = '-9999px';
+          document.body.appendChild(fallback);
+          fallback.select();
+          try {
+            document.execCommand('copy');
+            copied = true;
+          } catch (e) {
+            copied = false;
+          }
+          document.body.removeChild(fallback);
+        }
+
+        const origLabel = btnCopy.textContent;
+        btnCopy.textContent = copied ? '✅ COPIED!' : '⚠️ COPY FAILED';
+        setTimeout(() => {
+          btnCopy.textContent = origLabel;
+        }, 2000);
+      });
+
+      // SAVE Tool: Clone-Save mechanism (clones documentElement, strips transient UI states without breaking live listeners)
+      btnSave.addEventListener('click', () => {
+        persistState();
+
+        document.querySelectorAll('.sticky-note .sticky-body').forEach((ta) => {
+          ta.textContent = ta.value;
+        });
+
+        const clone = document.documentElement.cloneNode(true);
+
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) cloneBody.classList.remove('highlight-mode');
+
+        const cloneHlBtn = clone.querySelector('#btnHighlight');
+        if (cloneHlBtn) cloneHlBtn.classList.remove('active');
+
+        const clonePalette = clone.querySelector('#hlPalette');
+        if (clonePalette) clonePalette.classList.remove('visible');
+
+        const serializedHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([serializedHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Indian_Protected_Areas_Spatial_Map_OPSC_ASO_Sketchnote.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        const origLabel = btnSave.textContent;
+        btnSave.textContent = '✅ SAVED!';
+        setTimeout(() => {
+          btnSave.textContent = origLabel;
+        }, 2000);
+      });
+
+      // Initialize board
+      hydrateBoard();
+    })();
+  </script>
+</body>
+</html>
