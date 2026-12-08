@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPSC ASO Sketchnote Board — Dams, Waterfalls, Lakes & Hill Stations (India + Odisha)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #1a1a1a;
+    --card-bg: #232328;
+    --card-border: #3a3a44;
+    --text-main: #f0f0f0;
+    --text-muted: #b8bcc8;
+    --accent-cyan: #4dd0e1;
+    --accent-amber: #ffca28;
+    --accent-coral: #ff7043;
+    --accent-lime: #aed581;
+    --accent-violet: #ba68c8;
+    --accent-pink: #f06292;
+    --trap-bg: #2c1e1e;
+    --trap-border: #ff5252;
+    --odisha-bg: #1e2724;
+    --odisha-border: #66bb6a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    position: relative;
+    margin: 0;
+    padding: 82px 20px 60px;
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      radial-gradient(rgba(77, 208, 225, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: var(--text-main);
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 17px;
+    line-height: 1.48;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating Action Bar */
+  .action-bar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(24, 24, 29, 0.94);
+    border: 2px solid #444452;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+  }
+
+  .action-btn {
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    padding: 6px 14px;
+    border: 1.5px solid #555566;
+    border-radius: 999px;
+    background: #2b2b34;
+    color: #f0f0f0;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    user-select: none;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-cyan);
+    background: #343442;
+  }
+
+  .action-btn.active {
+    background: var(--accent-amber);
+    color: #111;
+    border-color: #fff3cd;
+    box-shadow: 0 0 12px rgba(255, 202, 40, 0.5);
+  }
+
+  .action-btn.copied {
+    background: #2e7d32;
+    color: #fff;
+    border-color: #81c784;
+  }
+
+  .hl-palette {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding-left: 6px;
+    border-left: 1px dashed #555;
+  }
+
+  .hl-palette.visible {
+    display: inline-flex;
+  }
+
+  .hl-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .hl-swatch:hover {
+    transform: scale(1.18);
+  }
+
+  .hl-swatch.selected {
+    border-color: #fff;
+    transform: scale(1.15);
+  }
+
+  body.highlight-mode {
+    cursor: text;
+  }
+
+  body.highlight-mode .board-container {
+    outline: 2px dashed rgba(255, 202, 40, 0.35);
+    outline-offset: 8px;
+  }
+
+  mark.user-hl {
+    padding: 0 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  mark.user-hl:hover {
+    opacity: 0.78;
+    text-decoration: line-through;
+  }
+
+  /* Board Wrapper */
+  .board-container {
+    max-width: 1420px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Hero Header */
+  .hero-banner {
+    text-align: center;
+    margin-bottom: 24px;
+    padding: 22px 24px 18px;
+    background: linear-gradient(135deg, #232530 0%, #1e2428 100%);
+    border: 2.5px solid var(--accent-cyan);
+    border-radius: 20px 6px 22px 8px;
+    box-shadow: 6px 6px 0 rgba(77, 208, 225, 0.22);
+    position: relative;
+  }
+
+  .hero-banner h1 {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(26px, 3.2vw, 38px);
+    margin: 0 0 6px;
+    color: var(--accent-amber);
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-subtitle {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-main);
+  }
+
+  .hero-subtitle strong {
+    color: var(--accent-cyan);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .pill-badge {
+    font-family: 'Kalam', cursive;
+    font-size: 14px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px dashed;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .pill-cyan { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+  .pill-lime { border-color: var(--accent-lime); color: var(--accent-lime); }
+  .pill-coral { border-color: var(--accent-coral); color: var(--accent-coral); }
+  .pill-violet { border-color: var(--accent-violet); color: var(--accent-violet); }
+
+  /* Step 3: Ultra-Short Quick Revision Sheet */
+  .revision-sheet {
+    background: #201f29;
+    border: 2.5px dashed var(--accent-amber);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    position: relative;
+  }
+
+  .revision-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px dotted rgba(255, 202, 40, 0.45);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .revision-header h2 {
+    font-family: 'Kalam', cursive;
+    font-size: 23px;
+    margin: 0;
+    color: var(--accent-amber);
+  }
+
+  .rev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .rev-box {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1.5px solid #3c3c4c;
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .rev-box.odisha-rev { border-left-color: var(--accent-lime); }
+  .rev-box.traps-rev {
+    border-left-color: var(--trap-border);
+    background: rgba(255, 82, 82, 0.08);
+    grid-column: 1 / -1;
+  }
+
+  .rev-box h3 {
+    font-family: 'Kalam', cursive;
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--accent-cyan);
+  }
+
+  .rev-box.odisha-rev h3 { color: var(--accent-lime); }
+  .rev-box.traps-rev h3 { color: #ff8a80; }
+
+  .rev-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .rev-box li {
+    margin-bottom: 3px;
+    font-size: 16px;
+  }
+
+  .traps-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 18px;
+    list-style: decimal;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  /* Spatial / Nodal Section Dividers */
+  .spatial-section {
+    margin-bottom: 34px;
+    position: relative;
+  }
+
+  .section-node-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .node-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 20px;
+    color: #111;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+  }
+
+  .node-cyan { background: var(--accent-cyan); }
+  .node-coral { background: var(--accent-coral); }
+  .node-violet { background: var(--accent-violet); }
+  .node-amber { background: var(--accent-amber); }
+
+  .section-title {
+    font-family: 'Kalam', cursive;
+    font-size: 26px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 3px;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.22);
+  }
+
+  /* Spatial Dual-Node Grid (India + Odisha Polaroid Cards) */
+  .dual-polaroid-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 1020px) {
+    .dual-polaroid-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Polaroid Card Styling */
+  .polaroid-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-bottom: 14px solid #2e2e38;
+    border-radius: 14px 16px 12px 14px;
+    padding: 18px 16px 14px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .polaroid-card::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 84px;
+    height: 20px;
+    background: rgba(255, 202, 40, 0.28);
+    border: 1px dashed rgba(255, 202, 40, 0.55);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .polaroid-card.odisha-card {
+    background: var(--odisha-bg);
+    border-color: rgba(102, 187, 106, 0.55);
+    border-bottom-color: #283a2e;
+  }
+
+  .polaroid-card.odisha-card::before {
+    background: rgba(174, 213, 129, 0.3);
+    border-color: rgba(174, 213, 129, 0.65);
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
+  }
+
+  .card-heading h3 {
+    font-family: 'Kalam', cursive;
+    font-size: 20px;
+    margin: 0;
+    color: var(--accent-cyan);
+  }
+
+  .odisha-card .card-heading h3 {
+    color: var(--accent-lime);
+  }
+
+  .count-chip {
+    font-family: 'Kalam', cursive;
+    font-size: 13px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--accent-amber);
+    border: 1px solid rgba(255, 202, 40, 0.45);
+    white-space: nowrap;
+  }
+
+  /* Tables inside Polaroid Cards */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table.sketch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.8px;
+  }
+
+  table.sketch-table th {
+    font-family: 'Kalam', cursive;
+    text-align: left;
+    padding: 7px 8px;
+    background: rgba(0, 0, 0, 0.38);
+    color: var(--accent-amber);
+    border-bottom: 2px solid rgba(255, 202, 40, 0.45);
+    font-size: 15.5px;
+    white-space: nowrap;
+  }
+
+  table.sketch-table td {
+    padding: 6px 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.13);
+    vertical-align: top;
+  }
+
+  table.sketch-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  table.sketch-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .hl-key {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .hl-cyan { color: var(--accent-cyan); font-weight: 700; }
+  .hl-amber { color: var(--accent-amber); font-weight: 700; }
+  .hl-lime { color: var(--accent-lime); font-weight: 700; }
+  .hl-coral { color: #ff8a65; font-weight: 700; }
+  .hl-violet { color: #ce93d8; font-weight: 700; }
+  .hl-trap {
+    display: inline-block;
+    background: rgba(255, 82, 82, 0.22);
+    color: #ffab91;
+    border: 1px solid rgba(255, 82, 82, 0.55);
+    border-radius: 5px;
+    padding: 0 5px;
+    font-weight: 700;
+  }
+
+  .polaroid-caption {
+    margin-top: 10px;
+    text-align: right;
+    font-family: 'Kalam', cursive;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+  }
+
+  /* Trap Spotlight Footer Card */
+  .trap-card {
+    background: var(--trap-bg);
+    border: 2.5px solid var(--trap-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 24px rgba(255, 82, 82, 0.16);
+    margin-top: 10px;
+  }
+
+  .trap-card h3 {
+    font-family: 'Kalam', cursive;
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #ff8a80;
+  }
+
+  .trap-card ol {
+    margin: 0;
+    padding-left: 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 22px;
+  }
+
+  .trap-card li {
+    font-size: 17px;
+  }
+
+  /* Draggable, Resizable Sticky Notes */
+  .sticky-note {
+    position: absolute;
+    min-width: 190px;
+    min-height: 140px;
+    width: 230px;
+    height: 175px;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    resize: both;
+    border: 1.5px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .sticky-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: rgba(0, 0, 0, 0.16);
+    cursor: move;
+    user-select: none;
+  }
+
+  .sticky-colors {
+    display: flex;
+    gap: 4px;
+  }
+
+  .sticky-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+
+  .sticky-close {
+    background: transparent;
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    color: inherit;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  .sticky-body {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 16px;
+    color: inherit;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  /* Save / GitHub Clone-Save Modal */
+  .save-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .save-modal-backdrop.open {
+    display: flex;
+  }
+
+  .save-modal {
+    background: #23232c;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    padding: 20px;
+    color: #f0f0f0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+  }
+
+  .save-modal h3 {
+    font-family: 'Kalam', cursive;
+    margin: 0 0 10px;
+    color: var(--accent-cyan);
+    font-size: 22px;
+  }
+
+  .save-modal label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 8px 0 3px;
+  }
+
+  .save-modal input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #454555;
+    background: #17171d;
+    color: #fff;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: flex-end;
+  }
+
+  .modal-status {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--accent-amber);
+    min-height: 20px;
+  }
+
+  @media print {
+    .action-bar, .save-modal-backdrop { display: none !important; }
+    body { padding-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Interactive Floating Action Bar -->
+<div class="action-bar" data-ui-only="true">
+  <button class="action-btn" id="btnAddNote" type="button" title="Add draggable sticky note">📝 ADD NOTES</button>
+  <button class="action-btn" id="btnHighlight" type="button" title="Toggle text highlighter (click existing highlight to undo)">🖍️ HIGHLIGHT</button>
+  <div class="hl-palette" id="hlPalette" title="Pick highlight color">
+    <span class="hl-swatch selected" data-color="#ffeb3b" style="background:#ffeb3b;"></span>
+    <span class="hl-swatch" data-color="#4dd0e1" style="background:#4dd0e1;"></span>
+    <span class="hl-swatch" data-color="#aed581" style="background:#aed581;"></span>
+    <span class="hl-swatch" data-color="#ff8a65" style="background:#ff8a65;"></span>
+    <span class="hl-swatch" data-color="#f48fb1" style="background:#f48fb1;"></span>
+  </div>
+  <button class="action-btn" id="btnCopy" type="button" title="Copy clean AI-ready Markdown for quiz/MCQ generation">📋 COPY</button>
+  <button class="action-btn" id="btnSave" type="button" title="Clone-Save HTML snapshot locally or sync to GitHub">☁️ SAVE</button>
+</div>
+
+<!-- Main Sketchnote Canvas -->
+<main class="board-container" id="sketchnoteBoard">
+
+  <!-- Hero Title -->
+  <header class="hero-banner">
+    <svg data-decorative="true" width="44" height="44" viewBox="0 0 64 64" style="position:absolute;top:14px;right:18px;opacity:0.75;" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="none" stroke="#4dd0e1" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <polygon points="32,8 37,27 56,32 37,37 32,56 27,37 8,32 27,27" fill="none" stroke="#ffca28" stroke-width="2.2"/>
+      <circle cx="32" cy="32" r="4" fill="#ff7043"/>
+    </svg>
+    <h1>🧭 OPSC ASO Static Geography — Visual Sketchnote Board</h1>
+    <p class="hero-subtitle">
+      Crisp, <strong>OPSC ASO–calibrated notes</strong>. Unlike UPSC, OPSC ASO focuses on <strong>direct static recall (River, State, Superlatives)</strong> paired heavily with <strong>Odisha-specific districts and rivers</strong>.
+    </p>
+    <div class="badge-row">
+      <span class="pill-badge pill-cyan">1. Major Dams &amp; Projects (25 India + 8 Odisha)</span>
+      <span class="pill-badge pill-coral">2. Major Waterfalls (11 India + 10 Odisha)</span>
+      <span class="pill-badge pill-violet">3. Major Lakes (15 India + 5 Odisha)</span>
+      <span class="pill-badge pill-lime">4. Major Hill Stations (17 India + 4 Odisha)</span>
+    </div>
+  </header>
+
+  <!-- STEP 3: ULTRA-SHORT QUICK REVISION SHEET -->
+  <section class="revision-sheet" id="ultraShortRevision">
+    <div class="revision-header">
+      <h2>⚡ Ultra-Short Quick Revision Sheet (30-Second Glance)</h2>
+      <span class="count-chip">100% High-Yield Core Facts</span>
+    </div>
+
+    <div class="rev-grid">
+      <div class="rev-box">
+        <h3>🏗️ Dams Superlatives (India)</h3>
+        <ul>
+          <li><span class="hl-amber">Highest Dam:</span> Tehri (Bhagirathi, Uttarakhand, ~260.5 m)</li>
+          <li><span class="hl-amber">Highest Gravity Dam:</span> Bhakra Nangal (Sutlej, HP/Punjab; Govind Sagar)</li>
+          <li><span class="hl-amber">Longest Earthen Dam:</span> Hirakud (Mahanadi, Odisha)</li>
+          <li><span class="hl-amber">Largest Reservoir Capacity:</span> Indira Sagar (Narmada, MP)</li>
+          <li><span class="hl-amber">Oldest Dam (Chola era):</span> Kallanai / Grand Anicut (Kaveri, TN)</li>
+          <li><span class="hl-amber">1st Multipurpose (Indep. India):</span> DVC — Tilaiya, Maithon, Konar, Panchet</li>
+        </ul>
+      </div>
+
+      <div class="rev-box">
+        <h3>🌊 Waterfalls &amp; Lakes (India)</h3>
+        <ul>
+          <li><span class="hl-coral">Highest Waterfall:</span> Kunchikal (Varahi, Karnataka, ~455 m)</li>
+          <li><span class="hl-coral">2nd Highest:</span> Barehipani (Budhabalanga, Odisha, ~399 m)</li>
+          <li><span class="hl-coral">Highest Plunge:</span> Nohkalikai (Rain-fed, Meghalaya, ~340 m)</li>
+          <li><span class="hl-violet">Largest Freshwater Lake:</span> Wular (J&amp;K, Tectonic, Jhelum)</li>
+          <li><span class="hl-violet">Largest Brackish Lagoon:</span> Chilika (Odisha; 1st Ramsar site)</li>
+          <li><span class="hl-violet">Longest Lake:</span> Vembanad (Kerala, ~96.5 km) | <span class="hl-violet">Smallest Ramsar:</span> Renuka (HP)</li>
+        </ul>
+      </div>
+
+      <div class="rev-box odisha-rev">
+        <h3>🌿 Odisha Must-Knows (District + River)</h3>
+        <ul>
+          <li><span class="hl-lime">Dams:</span> Hirakud (Sambalpur), Rengali (Angul), Mandira (Sundargarh), Hadgarh (Keonjhar), Upper Indravati (Nabarangpur/Kalahandi), Balimela (Malkangiri), Upper Kolab &amp; Machkund (Koraput)</li>
+          <li><span class="hl-lime">Waterfalls:</span> Barehipani &amp; Joranda (Mayurbhanj/Similipal), Khandadhar (Sundargarh), Duduma (Koraput), Sanaghagara/Badaghagara (Keonjhar)</li>
+          <li><span class="hl-lime">Lakes:</span> Chilika (Puri/Khordha/Ganjam), Anshupa (Cuttack — largest freshwater), Tampara (Ganjam), Kanjia (Khordha), Sara (Puri)</li>
+          <li><span class="hl-lime">Hills:</span> Daringbadi (Kandhamal), Deomali (Koraput, 1,672 m), Mahendragiri (Gajapati, 1,501 m), Taptapani (Ganjam)</li>
+        </ul>
+      </div>
+
+      <div class="rev-box traps-rev">
+        <h3>🚨 5 Quick OPSC ASO Traps to Remember</h3>
+        <ol class="traps-list">
+          <li><strong>Highest Dam = Tehri</strong> | <strong>Longest Dam = Hirakud</strong>.</li>
+          <li><strong>Largest Freshwater Lake (India) = Wular</strong> | <strong>(Odisha) = Anshupa</strong>.</li>
+          <li><strong>Highest Waterfall (India) = Kunchikal</strong> | <strong>(Odisha) = Barehipani</strong> (2nd in India).</li>
+          <li><strong>KRS Dam = Kaveri</strong> (NOT Krishna).</li>
+          <li><strong>Kodaikanal = Palani Hills</strong>; <strong>Yercaud = Shevaroy Hills (Eastern Ghats)</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: MAJOR DAMS & PROJECTS -->
+  <section class="spatial-section" id="section-dams">
+    <div class="section-node-bar">
+      <div class="node-circle node-cyan">1</div>
+      <h2 class="section-title">MAJOR DAMS &amp; PROJECTS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dual-polaroid-grid">
+      <!-- 1A. India -->
+      <article class="polaroid-card">
+        <div class="card-heading">
+          <h3>1A. India — Dams &amp; Projects (High-Yield for OPSC ASO)</h3>
+          <span class="count-chip">25 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Dam / Project</th>
+                <th>River</th>
+                <th>State</th>
+                <th>One-Liner Exam Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Tehri</td><td class="hl-cyan">Bhagirathi</td><td>Uttarakhand</td><td><span class="hl-amber">Highest dam in India (~260.5 m)</span></td></tr>
+              <tr><td class="hl-key">Bhakra Nangal</td><td class="hl-cyan">Sutlej</td><td>HP / Punjab</td><td><span class="hl-amber">Highest gravity dam</span>; Govind Sagar reservoir</td></tr>
+              <tr><td class="hl-key">Hirakud</td><td class="hl-cyan">Mahanadi</td><td class="hl-lime">Odisha</td><td><span class="hl-amber">Longest earthen dam in India</span></td></tr>
+              <tr><td class="hl-key">Sardar Sarovar</td><td class="hl-cyan">Narmada</td><td>Gujarat</td><td>Shared by GJ, MP, MH, RJ</td></tr>
+              <tr><td class="hl-key">Indira Sagar</td><td class="hl-cyan">Narmada</td><td>MP</td><td><span class="hl-amber">Largest reservoir capacity in India</span></td></tr>
+              <tr><td class="hl-key">Omkareshwar</td><td class="hl-cyan">Narmada</td><td>MP</td><td>Downstream of Indira Sagar</td></tr>
+              <tr><td class="hl-key">Ukai &amp; Kakrapar</td><td class="hl-cyan">Tapi</td><td>Gujarat</td><td>Flood control for Surat</td></tr>
+              <tr><td class="hl-key">Mahi Bajaj Sagar</td><td class="hl-cyan">Mahi</td><td>Rajasthan</td><td><span class="hl-amber">Mahi crosses Tropic of Cancer twice</span></td></tr>
+              <tr><td class="hl-key">Rihand</td><td class="hl-cyan">Rihand (Son trib.)</td><td>UP</td><td>Creates Govind Ballabh Pant Sagar</td></tr>
+              <tr><td class="hl-key">Farakka Barrage</td><td class="hl-cyan">Ganga</td><td>West Bengal</td><td>Diverts water to Hooghly</td></tr>
+              <tr><td class="hl-key">Gandhi Sagar, Rana Pratap Sagar, Jawahar Sagar</td><td class="hl-cyan">Chambal</td><td>MP / Rajasthan</td><td>Gandhi Sagar in MP; other two in RJ</td></tr>
+              <tr><td class="hl-key">DVC (Tilaiya, Maithon, Konar, Panchet)</td><td class="hl-cyan">Damodar / Barakar</td><td>Jharkhand / WB</td><td><span class="hl-amber">1st multipurpose project of independent India</span></td></tr>
+              <tr><td class="hl-key">Salal, Baglihar, Dulhasti</td><td class="hl-cyan">Chenab</td><td>J&amp;K</td><td>Frequently asked "Which river?"</td></tr>
+              <tr><td class="hl-key">Uri &amp; Tulbul</td><td class="hl-cyan">Jhelum</td><td>J&amp;K</td><td>Tulbul is on Wular Lake</td></tr>
+              <tr><td class="hl-key">Pong (Maharana Pratap Sagar)</td><td class="hl-cyan">Beas</td><td>Himachal Pradesh</td><td>Major Beas project</td></tr>
+              <tr><td class="hl-key">Ranjit Sagar (Thein)</td><td class="hl-cyan">Ravi</td><td>Punjab / J&amp;K</td><td>Major Ravi project</td></tr>
+              <tr><td class="hl-key">Nagarjuna Sagar &amp; Srisailam</td><td class="hl-cyan">Krishna</td><td>Telangana / AP</td><td>Major Krishna mainstem dams</td></tr>
+              <tr><td class="hl-key">Almatti &amp; Basava Sagar</td><td class="hl-cyan">Krishna</td><td>Karnataka</td><td>Upper Krishna Project</td></tr>
+              <tr><td class="hl-key">Tungabhadra</td><td class="hl-cyan">Tungabhadra</td><td>Karnataka</td><td>Krishna tributary</td></tr>
+              <tr><td class="hl-key">Koyna</td><td class="hl-cyan">Koyna</td><td>Maharashtra</td><td>Krishna tributary</td></tr>
+              <tr><td class="hl-key">Jayakwadi, Sriram Sagar, Polavaram</td><td class="hl-cyan">Godavari</td><td>MH / TS / AP</td><td><span class="hl-coral">Polavaram = Odisha (Malkangiri) dispute</span></td></tr>
+              <tr><td class="hl-key">Nizam Sagar</td><td class="hl-cyan">Manjira</td><td>Telangana</td><td>Godavari tributary</td></tr>
+              <tr><td class="hl-key">Krishna Raja Sagara (KRS)</td><td class="hl-cyan">Kaveri</td><td>Karnataka</td><td><span class="hl-trap">Trap: On Kaveri, NOT Krishna</span></td></tr>
+              <tr><td class="hl-key">Mettur &amp; Kallanai (Grand Anicut)</td><td class="hl-cyan">Kaveri</td><td>Tamil Nadu</td><td><span class="hl-amber">Kallanai = oldest dam in India (Chola era)</span></td></tr>
+              <tr><td class="hl-key">Idukki &amp; Mullaperiyar</td><td class="hl-cyan">Periyar</td><td>Kerala</td><td>Idukki = arch dam; Mullaperiyar = Kerala–TN dispute</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📌 Node 1A • All-India River Valley Superlatives</div>
+      </article>
+
+      <!-- 1B. Odisha -->
+      <article class="polaroid-card odisha-card">
+        <div class="card-heading">
+          <h3>1B. Odisha — Dams &amp; Projects (Must-Know with Districts)</h3>
+          <span class="count-chip">8 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Dam / Project</th>
+                <th>River</th>
+                <th>District</th>
+                <th>Key Pointer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Hirakud</td><td class="hl-cyan">Mahanadi</td><td class="hl-lime">Sambalpur</td><td>Longest earthen dam; <span class="hl-amber">Ramsar site</span></td></tr>
+              <tr><td class="hl-key">Rengali</td><td class="hl-cyan">Brahmani</td><td class="hl-lime">Angul</td><td>2nd largest hydro project in Odisha</td></tr>
+              <tr><td class="hl-key">Mandira</td><td class="hl-cyan">Sankh</td><td class="hl-lime">Sundargarh</td><td>Supplies water to Rourkela Steel Plant</td></tr>
+              <tr><td class="hl-key">Hadgarh (Salandi)</td><td class="hl-cyan">Salandi</td><td class="hl-lime">Keonjhar</td><td>Near Hadgarh Wildlife Sanctuary</td></tr>
+              <tr><td class="hl-key">Upper Indravati</td><td class="hl-cyan">Indravati</td><td class="hl-lime">Nabarangpur / Kalahandi</td><td>Diverts Godavari water to Mahanadi basin</td></tr>
+              <tr><td class="hl-key">Upper Kolab</td><td class="hl-cyan">Kolab (Sabari)</td><td class="hl-lime">Koraput</td><td>Major south Odisha hydro project</td></tr>
+              <tr><td class="hl-key">Balimela</td><td class="hl-cyan">Sileru</td><td class="hl-lime">Malkangiri</td><td>Joint Odisha–AP project</td></tr>
+              <tr><td class="hl-key">Machkund (Jalaput)</td><td class="hl-cyan">Machkund</td><td class="hl-lime">Koraput</td><td>Joint Odisha–AP project</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📍 Node 1B • Odisha Basin &amp; District Focus</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MAJOR WATERFALLS -->
+  <section class="spatial-section" id="section-waterfalls">
+    <div class="section-node-bar">
+      <div class="node-circle node-coral">2</div>
+      <h2 class="section-title">MAJOR WATERFALLS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dual-polaroid-grid">
+      <!-- 2A. India -->
+      <article class="polaroid-card">
+        <div class="card-heading">
+          <h3>2A. India — Major Waterfalls</h3>
+          <span class="count-chip">11 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Waterfall</th>
+                <th>River</th>
+                <th>State</th>
+                <th>One-Liner Exam Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Kunchikal</td><td class="hl-cyan">Varahi</td><td>Karnataka</td><td><span class="hl-amber">Highest waterfall in India (~455 m)</span></td></tr>
+              <tr><td class="hl-key">Barehipani</td><td class="hl-cyan">Budhabalanga</td><td class="hl-lime">Odisha</td><td><span class="hl-amber">2nd highest in India (~399 m)</span></td></tr>
+              <tr><td class="hl-key">Nohkalikai</td><td class="hl-cyan">Rain-fed</td><td>Meghalaya</td><td><span class="hl-amber">Highest plunge (single-drop) waterfall (~340 m)</span></td></tr>
+              <tr><td class="hl-key">Jog (Gersoppa)</td><td class="hl-cyan">Sharavathi</td><td>Karnataka</td><td>4 cascades: Raja, Rani, Roarer, Rocket</td></tr>
+              <tr><td class="hl-key">Dudhsagar</td><td class="hl-cyan">Mandovi</td><td>Goa</td><td>Bhagwan Mahaveer Sanctuary</td></tr>
+              <tr><td class="hl-key">Dhuandhar, Kapildhara, Sahastradhara</td><td class="hl-cyan">Narmada</td><td>MP</td><td>Dhuandhar = Marble Rocks (Jabalpur)</td></tr>
+              <tr><td class="hl-key">Chitrakote</td><td class="hl-cyan">Indravati</td><td>Chhattisgarh</td><td><span class="hl-coral">"Niagara of India"</span></td></tr>
+              <tr><td class="hl-key">Hundru</td><td class="hl-cyan">Subarnarekha</td><td>Jharkhand</td><td>Ranchi plateau</td></tr>
+              <tr><td class="hl-key">Shivanasamudra &amp; Hogenakkal</td><td class="hl-cyan">Kaveri</td><td>Karnataka / TN</td><td><span class="hl-coral">Hogenakkal = "Niagara of South India"</span></td></tr>
+              <tr><td class="hl-key">Chulia</td><td class="hl-cyan">Chambal</td><td>Rajasthan</td><td>Near Kota</td></tr>
+              <tr><td class="hl-key">Athirappilly &amp; Vazhachal</td><td class="hl-cyan">Chalakudy</td><td>Kerala</td><td>Thrissur district</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📌 Node 2A • Heights, Nicknames &amp; Rivers</div>
+      </article>
+
+      <!-- 2B. Odisha -->
+      <article class="polaroid-card odisha-card">
+        <div class="card-heading">
+          <h3>2B. Odisha — Waterfalls (Very High Frequency in OPSC)</h3>
+          <span class="count-chip">10 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Waterfall</th>
+                <th>River / Hills</th>
+                <th>District</th>
+                <th>Key Pointer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Barehipani</td><td class="hl-cyan">Budhabalanga</td><td class="hl-lime">Mayurbhanj</td><td><span class="hl-amber">Highest in Odisha</span>; inside Similipal NP</td></tr>
+              <tr><td class="hl-key">Joranda</td><td>—</td><td class="hl-lime">Mayurbhanj</td><td>Inside Similipal NP</td></tr>
+              <tr><td class="hl-key">Khandadhar</td><td class="hl-cyan">Korapani Nala</td><td class="hl-lime">Sundargarh</td><td>Horse-tail waterfall (smaller one in Keonjhar)</td></tr>
+              <tr><td class="hl-key">Duduma</td><td class="hl-cyan">Machkund</td><td class="hl-lime">Koraput</td><td>Odisha–AP border</td></tr>
+              <tr><td class="hl-key">Sanaghagara &amp; Badaghagara</td><td class="hl-cyan">Machhakandana</td><td class="hl-lime">Keonjhar</td><td>Popular twin waterfalls</td></tr>
+              <tr><td class="hl-key">Bhimkund</td><td class="hl-cyan">Baitarani</td><td class="hl-lime">Keonjhar / Mayurbhanj</td><td>Natural gorge &amp; waterfall</td></tr>
+              <tr><td class="hl-key">Harishankar</td><td class="hl-cyan">Gandhamardan Hills</td><td class="hl-lime">Balangir</td><td>Southern slope of Gandhamardan</td></tr>
+              <tr><td class="hl-key">Nrusinghanath</td><td class="hl-cyan">Gandhamardan Hills</td><td class="hl-lime">Bargarh</td><td>Northern slope of Gandhamardan</td></tr>
+              <tr><td class="hl-key">Pradhanpat</td><td>—</td><td class="hl-lime">Deogarh</td><td>Early hydro-power site in Odisha</td></tr>
+              <tr><td class="hl-key">Phurlijharan</td><td>—</td><td class="hl-lime">Kalahandi</td><td>Perennial waterfall</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📍 Node 2B • High-Frequency OPSC District Matches</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MAJOR LAKES -->
+  <section class="spatial-section" id="section-lakes">
+    <div class="section-node-bar">
+      <div class="node-circle node-violet">3</div>
+      <h2 class="section-title">MAJOR LAKES</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dual-polaroid-grid">
+      <!-- 3A. India -->
+      <article class="polaroid-card">
+        <div class="card-heading">
+          <h3>3A. India — Major Lakes</h3>
+          <span class="count-chip">15 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Lake</th>
+                <th>State / UT</th>
+                <th>Type</th>
+                <th>One-Liner Exam Fact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Wular</td><td>J&amp;K</td><td class="hl-violet">Freshwater (Tectonic)</td><td><span class="hl-amber">Largest freshwater lake in India (Jhelum)</span></td></tr>
+              <tr><td class="hl-key">Dal</td><td>J&amp;K</td><td class="hl-violet">Freshwater</td><td>Srinagar; "Jewel in the crown of Kashmir"</td></tr>
+              <tr><td class="hl-key">Pangong Tso</td><td>Ladakh</td><td class="hl-coral">Saline</td><td>India–China border</td></tr>
+              <tr><td class="hl-key">Chilika</td><td class="hl-lime">Odisha</td><td class="hl-cyan">Brackish Lagoon</td><td><span class="hl-amber">Largest brackish water lagoon in India/Asia</span></td></tr>
+              <tr><td class="hl-key">Pulicat</td><td>AP–TN</td><td class="hl-cyan">Brackish Lagoon</td><td>2nd largest lagoon; Sriharikota island</td></tr>
+              <tr><td class="hl-key">Vembanad</td><td>Kerala</td><td class="hl-cyan">Brackish Backwater</td><td><span class="hl-amber">Longest lake in India (~96.5 km)</span></td></tr>
+              <tr><td class="hl-key">Ashtamudi</td><td>Kerala</td><td class="hl-cyan">Brackish Backwater</td><td>8-branched lagoon</td></tr>
+              <tr><td class="hl-key">Sasthamkotta</td><td>Kerala</td><td class="hl-violet">Freshwater</td><td>Largest freshwater lake in Kerala</td></tr>
+              <tr><td class="hl-key">Kolleru</td><td>Andhra Pradesh</td><td class="hl-violet">Freshwater</td><td>Between Godavari &amp; Krishna deltas</td></tr>
+              <tr><td class="hl-key">Sambhar</td><td>Rajasthan</td><td class="hl-coral">Saline</td><td><span class="hl-amber">Largest inland salt lake in India</span></td></tr>
+              <tr><td class="hl-key">Lonar</td><td>Maharashtra</td><td class="hl-coral">Saline (Crater)</td><td>Meteorite impact crater lake</td></tr>
+              <tr><td class="hl-key">Loktak</td><td>Manipur</td><td class="hl-violet">Freshwater</td><td>Floating Phumdis; Keibul Lamjao (only floating NP)</td></tr>
+              <tr><td class="hl-key">Kanwar (Kabar) Tal</td><td>Bihar</td><td class="hl-violet">Freshwater (Oxbow)</td><td><span class="hl-amber">Asia's largest freshwater oxbow lake</span></td></tr>
+              <tr><td class="hl-key">Nainital &amp; Bhimtal</td><td>Uttarakhand</td><td class="hl-violet">Freshwater</td><td>Kumaon lakes</td></tr>
+              <tr><td class="hl-key">Renuka</td><td>Himachal Pradesh</td><td class="hl-violet">Freshwater</td><td><span class="hl-amber">Smallest Ramsar site in India</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📌 Node 3A • Freshwater vs. Brackish vs. Saline</div>
+      </article>
+
+      <!-- 3B. Odisha -->
+      <article class="polaroid-card odisha-card">
+        <div class="card-heading">
+          <h3>3B. Odisha — Major Lakes</h3>
+          <span class="count-chip">5 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Lake</th>
+                <th>District</th>
+                <th>Type</th>
+                <th>Key Pointer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Chilika</td><td class="hl-lime">Puri, Khordha, Ganjam</td><td class="hl-cyan">Brackish Lagoon</td><td><span class="hl-amber">1st Ramsar site of India</span>; Nalabana Bird Sanctuary</td></tr>
+              <tr><td class="hl-key">Anshupa</td><td class="hl-lime">Cuttack</td><td class="hl-violet">Freshwater Oxbow</td><td><span class="hl-amber">Largest freshwater lake in Odisha (Mahanadi)</span>; Ramsar site</td></tr>
+              <tr><td class="hl-key">Tampara</td><td class="hl-lime">Ganjam</td><td class="hl-violet">Freshwater</td><td><span class="hl-amber">Ramsar site</span></td></tr>
+              <tr><td class="hl-key">Kanjia</td><td class="hl-lime">Khordha</td><td class="hl-violet">Freshwater</td><td>Inside Nandankanan Zoological Park</td></tr>
+              <tr><td class="hl-key">Sara (Sar)</td><td class="hl-lime">Puri</td><td class="hl-violet">Freshwater</td><td>Near Puri</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📍 Node 3B • Ramsar Wetlands &amp; Districts</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MAJOR HILL STATIONS -->
+  <section class="spatial-section" id="section-hills">
+    <div class="section-node-bar">
+      <div class="node-circle node-amber">4</div>
+      <h2 class="section-title">MAJOR HILL STATIONS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dual-polaroid-grid">
+      <!-- 4A. India -->
+      <article class="polaroid-card">
+        <div class="card-heading">
+          <h3>4A. India — Hill Stations (Range + State)</h3>
+          <span class="count-chip">17 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Hill Station</th>
+                <th>State / UT</th>
+                <th>Mountain Range</th>
+                <th>Exam Tag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Gulmarg, Pahalgam, Sonamarg</td><td>J&amp;K</td><td class="hl-cyan">Pir Panjal / Kashmir</td><td>Major J&amp;K hill stations</td></tr>
+              <tr><td class="hl-key">Shimla, Manali, Dalhousie, Dharamshala</td><td>Himachal Pradesh</td><td class="hl-cyan">Lesser Himalayas / Dhauladhar</td><td>Khajjiar = "Mini Switzerland"</td></tr>
+              <tr><td class="hl-key">Mussoorie, Nainital, Ranikhet, Almora</td><td>Uttarakhand</td><td class="hl-cyan">Lesser Himalayas</td><td>Mussoorie = "Queen of the Hills"</td></tr>
+              <tr><td class="hl-key">Darjeeling, Kalimpong</td><td>West Bengal</td><td class="hl-cyan">Eastern Himalayas</td><td>Tiger Hill, GI Tea</td></tr>
+              <tr><td class="hl-key">Gangtok</td><td>Sikkim</td><td class="hl-cyan">Eastern Himalayas</td><td>State capital</td></tr>
+              <tr><td class="hl-key">Shillong</td><td>Meghalaya</td><td class="hl-cyan">Khasi Hills</td><td>"Scotland of the East"</td></tr>
+              <tr><td class="hl-key">Haflong</td><td>Assam</td><td class="hl-cyan">North Cachar / Barail Hills</td><td><span class="hl-amber">Only hill station of Assam</span></td></tr>
+              <tr><td class="hl-key">Mount Abu</td><td>Rajasthan</td><td class="hl-cyan">Aravalli Range</td><td>Near Guru Shikhar; Dilwara Temples</td></tr>
+              <tr><td class="hl-key">Pachmarhi</td><td>MP</td><td class="hl-cyan">Satpura (Mahadeo Hills)</td><td>"Queen of Satpura"</td></tr>
+              <tr><td class="hl-key">Saputara</td><td>Gujarat</td><td class="hl-cyan">Sahyadri / Satpura</td><td><span class="hl-amber">Only hill station of Gujarat</span></td></tr>
+              <tr><td class="hl-key">Mahabaleshwar, Lonavala, Matheran</td><td>Maharashtra</td><td class="hl-cyan">Western Ghats</td><td>Mahabaleshwar = Krishna origin</td></tr>
+              <tr><td class="hl-key">Coorg (Madikeri), Chikmagalur</td><td>Karnataka</td><td class="hl-cyan">Western Ghats</td><td>Coffee belt</td></tr>
+              <tr><td class="hl-key">Ooty (Udhagamandalam), Coonoor</td><td>Tamil Nadu</td><td class="hl-cyan">Nilgiri Hills</td><td>Near Doddabetta</td></tr>
+              <tr><td class="hl-key">Kodaikanal</td><td>Tamil Nadu</td><td class="hl-cyan">Palani Hills</td><td><span class="hl-trap">Not Nilgiris!</span></td></tr>
+              <tr><td class="hl-key">Yercaud</td><td>Tamil Nadu</td><td class="hl-cyan">Shevaroy Hills (Eastern Ghats)</td><td><span class="hl-trap">Not Western Ghats!</span></td></tr>
+              <tr><td class="hl-key">Munnar</td><td>Kerala</td><td class="hl-cyan">Cardamom / Western Ghats</td><td>Near Anamudi</td></tr>
+              <tr><td class="hl-key">Araku Valley</td><td>Andhra Pradesh</td><td class="hl-cyan">Eastern Ghats</td><td>Coffee; near Visakhapatnam</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📌 Node 4A • Mountain Range &amp; Sobriquet Map</div>
+      </article>
+
+      <!-- 4B. Odisha -->
+      <article class="polaroid-card odisha-card">
+        <div class="card-heading">
+          <h3>4B. Odisha — Hill Stations &amp; Peaks</h3>
+          <span class="count-chip">4 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>District</th>
+                <th>Exam Tag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hl-key">Daringbadi</td><td class="hl-lime">Kandhamal</td><td><span class="hl-amber">"Kashmir of Odisha"</span> (only place in Odisha with regular frost/snowfall)</td></tr>
+              <tr><td class="hl-key">Deomali</td><td class="hl-lime">Koraput</td><td><span class="hl-amber">Highest peak of Odisha (1,672 m)</span></td></tr>
+              <tr><td class="hl-key">Mahendragiri</td><td class="hl-lime">Gajapati</td><td><span class="hl-amber">2nd highest peak of Odisha (1,501 m)</span></td></tr>
+              <tr><td class="hl-key">Taptapani</td><td class="hl-lime">Ganjam</td><td>Hill station famous for hot sulphur springs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="polaroid-caption">📍 Node 4B • Odisha Peaks &amp; Springs</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUICK TRAPS SPOTLIGHT -->
+  <section class="trap-card" id="section-traps">
+    <h3>⚠️ 5 Quick OPSC ASO Traps to Remember (Final Check)</h3>
+    <ol>
+      <li><span class="hl-amber">Highest Dam = Tehri</span> | <span class="hl-cyan">Longest Dam = Hirakud</span>.</li>
+      <li><span class="hl-amber">Largest Freshwater Lake (India) = Wular</span> | <span class="hl-lime">(Odisha) = Anshupa</span>.</li>
+      <li><span class="hl-amber">Highest Waterfall (India) = Kunchikal</span> | <span class="hl-lime">(Odisha) = Barehipani (2nd in India)</span>.</li>
+      <li><span class="hl-trap">KRS Dam = Kaveri (not Krishna)</span>.</li>
+      <li><span class="hl-trap">Kodaikanal = Palani Hills</span>; <span class="hl-trap">Yercaud = Shevaroy Hills (Eastern Ghats)</span>.</li>
+    </ol>
+  </section>
+
+</main>
+
+<!-- Clone-Save Modal (GitHub Sync + Local HTML Download) -->
+<div class="save-modal-backdrop" id="saveModal" data-ui-only="true">
+  <div class="save-modal">
+    <h3>☁️ Clone-Save Sketchnote Board</h3>
+    <p style="margin:0 0 10px;font-size:15px;color:#b8bcc8;">
+      Clones the full DOM cleanly (preserving highlights &amp; sticky notes without breaking active listeners) to download as a standalone HTML file or push directly to GitHub.
+    </p>
+    <label for="ghRepo">GitHub Repo (owner/repo)</label>
+    <input id="ghRepo" type="text" placeholder="e.g. username/repo-name" />
+    <label for="ghPath">File Path in Repo</label>
+    <input id="ghPath" type="text" placeholder="e.g. notes/opsc-aso-geography.html" />
+    <label for="ghToken">GitHub Personal Access Token (optional, stored locally)</label>
+    <input id="ghToken" type="password" placeholder="ghp_..." />
+    <div class="modal-status" id="saveStatus"></div>
+    <div class="modal-actions">
+      <button class="action-btn" id="btnCloseModal" type="button">Cancel</button>
+      <button class="action-btn" id="btnDownloadHtml" type="button">💾 Download HTML</button>
+      <button class="action-btn" id="btnPushGithub" type="button" style="border-color:#4dd0e1;color:#4dd0e1;">☁️ Sync to GitHub</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY_NOTES = 'opsc_aso_geo_sketchnote_notes_v1';
+  const STORAGE_KEY_BOARD = 'opsc_aso_geo_sketchnote_board_v1';
+  const STORAGE_KEY_GH = 'opsc_aso_geo_sketchnote_gh_v1';
+
+  const NOTE_COLORS = [
+    { bg: '#fff59d', fg: '#1a1a1a' },
+    { bg: '#80deea', fg: '#102027' },
+    { bg: '#c5e1a5', fg: '#1b2e13' },
+    { bg: '#ffab91', fg: '#2b120b' },
+    { bg: '#f48fb1', fg: '#2c0d18' },
+    { bg: '#ce93d8', fg: '#230d29' }
+  ];
+
+  let highlightMode = false;
+  let activeHighlightColor = '#ffeb3b';
+  let noteCounter = 1;
+
+  const board = document.getElementById('sketchnoteBoard');
+  const btnAddNote = document.getElementById('btnAddNote');
+  const btnHighlight = document.getElementById('btnHighlight');
+  const hlPalette = document.getElementById('hlPalette');
+  const btnCopy = document.getElementById('btnCopy');
+  const btnSave = document.getElementById('btnSave');
+  const saveModal = document.getElementById('saveModal');
+  const btnCloseModal = document.getElementById('btnCloseModal');
+  const btnDownloadHtml = document.getElementById('btnDownloadHtml');
+  const btnPushGithub = document.getElementById('btnPushGithub');
+  const saveStatus = document.getElementById('saveStatus');
+
+  // Auto-contrast helper for highlighted text
+  function getContrastColor(hex) {
+    const clean = hex.replace('#', '');
+    const r = parseInt(clean.substring(0, 2), 16);
+    const g = parseInt(clean.substring(2, 4), 16);
+    const b = parseInt(clean.substring(4, 6), 16);
+    const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+    return yiq >= 135 ? '#111111' : '#ffffff';
+  }
+
+  // Persist Board HTML (highlights)
+  function saveBoardState() {
+    try {
+      localStorage.setItem(STORAGE_KEY_BOARD, board.innerHTML);
+    } catch (e) {}
+  }
+
+  // Persist Sticky Notes
+  function saveNotesState() {
+    const notes = [];
+    document.querySelectorAll('.sticky-note').forEach((el) => {
+      const textarea = el.querySelector('.sticky-body');
+      notes.push({
+        id: el.dataset.noteId,
+        left: el.style.left,
+        top: el.style.top,
+        width: el.style.width,
+        height: el.style.height,
+        bg: el.dataset.bg || '#fff59d',
+        fg: el.dataset.fg || '#1a1a1a',
+        text: textarea ? textarea.value : ''
+      });
+    });
+    try {
+      localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
+    } catch (e) {}
+  }
+
+  // Create Sticky Note DOM
+  function createStickyNote(opts = {}) {
+    const id = opts.id || ('note_' + Date.now() + '_' + (noteCounter++));
+    const bg = opts.bg || NOTE_COLORS[0].bg;
+    const fg = opts.fg || NOTE_COLORS[0].fg;
+
+    const note = document.createElement('div');
+    note.className = 'sticky-note';
+    note.dataset.noteId = id;
+    note.dataset.bg = bg;
+    note.dataset.fg = fg;
+    note.style.backgroundColor = bg;
+    note.style.color = fg;
+    note.style.left = opts.left || (window.scrollX + 40 + ((noteCounter * 24) % 180)) + 'px';
+    note.style.top = opts.top || (window.scrollY + 95 + ((noteCounter * 20) % 140)) + 'px';
+    if (opts.width) note.style.width = opts.width;
+    if (opts.height) note.style.height = opts.height;
+
+    const header = document.createElement('div');
+    header.className = 'sticky-header';
+
+    const colorsWrap = document.createElement('div');
+    colorsWrap.className = 'sticky-colors';
+    NOTE_COLORS.forEach((c) => {
+      const dot = document.createElement('span');
+      dot.className = 'sticky-color-dot';
+      dot.style.backgroundColor = c.bg;
+      dot.title = 'Change note color';
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        note.style.backgroundColor = c.bg;
+        note.style.color = c.fg;
+        note.dataset.bg = c.bg;
+        note.dataset.fg = c.fg;
+        saveNotesState();
+      });
+      colorsWrap.appendChild(dot);
+    });
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'sticky-close';
+    closeBtn.type = 'button';
+    closeBtn.textContent = '×';
+    closeBtn.title = 'Delete note';
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      note.remove();
+      saveNotesState();
+    });
+
+    header.appendChild(colorsWrap);
+    header.appendChild(closeBtn);
+
+    const body = document.createElement('textarea');
+    body.className = 'sticky-body';
+    body.placeholder = 'Write quick memory trick or extra fact...';
+    body.value = opts.text || '';
+    body.addEventListener('input', saveNotesState);
+
+    note.appendChild(header);
+    note.appendChild(body);
+    document.body.appendChild(note);
+
+    attachNoteDragAndResize(note, header);
+    saveNotesState();
+    return note;
+  }
+
+  function attachNoteDragAndResize(note, header) {
+    let dragging = false;
+    let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    function onPointerDown(e) {
+      if (e.target.closest('.sticky-color-dot') || e.target.closest('.sticky-close')) return;
+      dragging = true;
+      const pt = e.touches ? e.touches[0] : e;
+      startX = pt.clientX;
+      startY = pt.clientY;
+      origLeft = parseFloat(note.style.left) || note.offsetLeft;
+      origTop = parseFloat(note.style.top) || note.offsetTop;
+      note.style.zIndex = 5001;
+      e.preventDefault();
+    }
+
+    function onPointerMove(e) {
+      if (!dragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const dx = pt.clientX - startX;
+      const dy = pt.clientY - startY;
+      note.style.left = Math.max(4, origLeft + dx) + 'px';
+      note.style.top = Math.max(4, origTop + dy) + 'px';
+    }
+
+    function onPointerUp() {
+      if (!dragging) return;
+      dragging = false;
+      note.style.zIndex = 5000;
+      saveNotesState();
+    }
+
+    header.addEventListener('mousedown', onPointerDown);
+    header.addEventListener('touchstart', onPointerDown, { passive: false });
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('touchmove', onPointerMove, { passive: false });
+    window.addEventListener('mouseup', onPointerUp);
+    window.addEventListener('touchend', onPointerUp);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => saveNotesState());
+      ro.observe(note);
+    }
+  }
+
+  // Smart Hydration: Load from localStorage OR hydrate static DOM sticky notes if localStorage is empty
+  function hydrateWorkspace() {
+    try {
+      const savedBoard = localStorage.getItem(STORAGE_KEY_BOARD);
+      if (savedBoard) {
+        board.innerHTML = savedBoard;
+      }
+    } catch (e) {}
+
+    let loadedFromStorage = false;
+    try {
+      const rawNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+      if (rawNotes) {
+        const parsed = JSON.parse(rawNotes);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          document.querySelectorAll('.sticky-note').forEach((n) => n.remove());
+          parsed.forEach((n) => createStickyNote(n));
+          loadedFromStorage = true;
+        }
+      }
+    } catch (e) {}
+
+    // If localStorage is empty, hydrate any static sticky notes already present in the saved DOM
+    if (!loadedFromStorage) {
+      const existingDomNotes = document.querySelectorAll('.sticky-note');
+      existingDomNotes.forEach((el) => {
+        const header = el.querySelector('.sticky-header');
+        const body = el.querySelector('.sticky-body');
+        const closeBtn = el.querySelector('.sticky-close');
+        if (header) attachNoteDragAndResize(el, header);
+        if (body) body.addEventListener('input', saveNotesState);
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            el.remove();
+            saveNotesState();
+          });
+        }
+        el.querySelectorAll('.sticky-color-dot').forEach((dot, idx) => {
+          const c = NOTE_COLORS[idx % NOTE_COLORS.length];
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            el.style.backgroundColor = c.bg;
+            el.style.color = c.fg;
+            el.dataset.bg = c.bg;
+            el.dataset.fg = c.fg;
+            saveNotesState();
+          });
+        });
+      });
+    }
+
+    // Load saved GitHub config
+    try {
+      const gh = JSON.parse(localStorage.getItem(STORAGE_KEY_GH) || '{}');
+      if (gh.repo) document.getElementById('ghRepo').value = gh.repo;
+      if (gh.path) document.getElementById('ghPath').value = gh.path;
+      if (gh.token) document.getElementById('ghToken').value = gh.token;
+    } catch (e) {}
+  }
+
+  // Highlight Mode Logic
+  btnHighlight.addEventListener('click', () => {
+    highlightMode = !highlightMode;
+    btnHighlight.classList.toggle('active', highlightMode);
+    hlPalette.classList.toggle('visible', highlightMode);
+    document.body.classList.toggle('highlight-mode', highlightMode);
+  });
+
+  hlPalette.querySelectorAll('.hl-swatch').forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      hlPalette.querySelectorAll('.hl-swatch').forEach((s) => s.classList.remove('selected'));
+      swatch.classList.add('selected');
+      activeHighlightColor = swatch.dataset.color;
+    });
+  });
+
+  // Apply Highlight on text selection
+  board.addEventListener('mouseup', () => {
+    if (!highlightMode) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+    const range = sel.getRangeAt(0);
+    if (!board.contains(range.commonAncestorContainer)) return;
+
+    const mark = document.createElement('mark');
+    mark.className = 'user-hl';
+    mark.style.backgroundColor = activeHighlightColor;
+    mark.style.color = getContrastColor(activeHighlightColor);
+    mark.title = 'Click to remove highlight';
+
+    try {
+      range.surroundContents(mark);
+      sel.removeAllRanges();
+      saveBoardState();
+    } catch (err) {
+      // Fallback for cross-element selections
+      const frag = range.extractContents();
+      mark.appendChild(frag);
+      range.insertNode(mark);
+      sel.removeAllRanges();
+      saveBoardState();
+    }
+  });
+
+  // Click existing highlight to undo
+  board.addEventListener('click', (e) => {
+    const mark = e.target.closest('mark.user-hl');
+    if (!mark) return;
+    const parent = mark.parentNode;
+    while (mark.firstChild) {
+      parent.insertBefore(mark.firstChild, mark);
+    }
+    mark.remove();
+    parent.normalize();
+    saveBoardState();
+  });
+
+  // Add Sticky Note Button
+  btnAddNote.addEventListener('click', () => {
+    createStickyNote();
+  });
+
+  // Convert HTML Table to Clean Markdown Table
+  function tableToMarkdown(tableEl) {
+    const rows = Array.from(tableEl.querySelectorAll('tr'));
+    if (!rows.length) return '';
+    const mdRows = [];
+    rows.forEach((tr, rIdx) => {
+      const cells = Array.from(tr.querySelectorAll('th, td')).map((cell) =>
+        cell.innerText.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
+      );
+      mdRows.push('| ' + cells.join(' | ') + ' |');
+      if (rIdx === 0) {
+        mdRows.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+      }
+    });
+    return mdRows.join('\n');
+  }
+
+  // 📋 COPY Tool: Extract all shortnotes + sticky notes into clean AI-ready Markdown
+  function extractCleanMarkdown() {
+    const lines = [];
+    const heroTitle = board.querySelector('.hero-banner h1');
+    const heroSub = board.querySelector('.hero-subtitle');
+    if (heroTitle) lines.push('# ' + heroTitle.innerText.trim());
+    if (heroSub) lines.push(heroSub.innerText.replace(/\s+/g, ' ').trim());
+    lines.push('');
+
+    // Ultra-Short Revision Sheet
+    const rev = document.getElementById('ultraShortRevision');
+    if (rev) {
+      const revH2 = rev.querySelector('h2');
+      if (revH2) lines.push('## ' + revH2.innerText.trim());
+      rev.querySelectorAll('.rev-box').forEach((box) => {
+        const h3 = box.querySelector('h3');
+        if (h3) lines.push('\n### ' + h3.innerText.trim());
+        box.querySelectorAll('li').forEach((li, i) => {
+          const prefix = box.querySelector('ol') ? `${i + 1}. ` : '- ';
+          lines.push(prefix + li.innerText.replace(/\s+/g, ' ').trim());
+        });
+      });
+      lines.push('');
+    }
+
+    // Spatial Sections & Polaroid Cards
+    board.querySelectorAll('.spatial-section').forEach((sec) => {
+      const secTitle = sec.querySelector('.section-title');
+      if (secTitle) lines.push('## ' + secTitle.innerText.trim() + '\n');
+
+      sec.querySelectorAll('.polaroid-card').forEach((card) => {
+        const h3 = card.querySelector('.card-heading h3');
+        if (h3) lines.push('### ' + h3.innerText.trim() + '\n');
+        card.querySelectorAll('table.sketch-table').forEach((tbl) => {
+          lines.push(tableToMarkdown(tbl));
+          lines.push('');
+        });
+        card.querySelectorAll('ul > li, ol > li').forEach((li) => {
+          lines.push('- ' + li.innerText.replace(/\s+/g, ' ').trim());
+        });
+      });
+    });
+
+    // Trap Box
+    const trapCard = document.getElementById('section-traps');
+    if (trapCard) {
+      const h3 = trapCard.querySelector('h3');
+      if (h3) lines.push('## ' + h3.innerText.trim());
+      trapCard.querySelectorAll('li').forEach((li, idx) => {
+        lines.push(`${idx + 1}. ` + li.innerText.replace(/\s+/g, ' ').trim());
+      });
+      lines.push('');
+    }
+
+    // User Sticky Notes
+    const stickyNotes = Array.from(document.querySelectorAll('.sticky-note .sticky-body'))
+      .map((ta) => ta.value.trim())
+      .filter(Boolean);
+    if (stickyNotes.length) {
+      lines.push('## User Added Notes');
+      stickyNotes.forEach((txt, idx) => {
+        lines.push(`- **Note ${idx + 1}:** ${txt.replace(/\n+/g, ' ')}`);
+      });
+      lines.push('');
+    }
+
+    return lines.join('\n').trim();
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+    }
+    // Offline file:// fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  btnCopy.addEventListener('click', async () => {
+    const md = extractCleanMarkdown();
+    const ok = await copyTextToClipboard(md);
+    if (ok) {
+      const orig = btnCopy.textContent;
+      btnCopy.textContent = '✅ COPIED!';
+      btnCopy.classList.add('copied');
+      setTimeout(() => {
+        btnCopy.textContent = orig;
+        btnCopy.classList.remove('copied');
+      }, 2000);
+    }
+  });
+
+  // Clone-Save Mechanism: Clone documentElement safely without disturbing active listeners
+  function buildCleanSnapshotHtml() {
+    // Sync textarea values into textContent before cloning
+    document.querySelectorAll('.sticky-note .sticky-body').forEach((ta) => {
+      ta.textContent = ta.value;
+    });
+
+    const clone = document.documentElement.cloneNode(true);
+    // Reset transient states on clone
+    const cloneBody = clone.querySelector('body');
+    if (cloneBody) cloneBody.classList.remove('highlight-mode');
+    const cloneModal = clone.querySelector('#saveModal');
+    if (cloneModal) cloneModal.classList.remove('open');
+    const cloneHlBtn = clone.querySelector('#btnHighlight');
+    if (cloneHlBtn) cloneHlBtn.classList.remove('active');
+    const clonePalette = clone.querySelector('#hlPalette');
+    if (clonePalette) clonePalette.classList.remove('visible');
+    const cloneStatus = clone.querySelector('#saveStatus');
+    if (cloneStatus) cloneStatus.textContent = '';
+
+    // Strip any sensitive token input value from clone
+    const cloneToken = clone.querySelector('#ghToken');
+    if (cloneToken) cloneToken.setAttribute('value', '');
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  btnSave.addEventListener('click', () => {
+    saveStatus.textContent = '';
+    saveModal.classList.add('open');
+  });
+
+  btnCloseModal.addEventListener('click', () => {
+    saveModal.classList.remove('open');
+  });
+
+  saveModal.addEventListener('click', (e) => {
+    if (e.target === saveModal) saveModal.classList.remove('open');
+  });
+
+  // Local Download via Clone-Save
+  btnDownloadHtml.addEventListener('click', () => {
+    const html = buildCleanSnapshotHtml();
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'OPSC-ASO-Geography-Sketchnote.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    saveStatus.textContent = '✅ Downloaded clean HTML snapshot!';
+  });
+
+  // GitHub API Sync via Clone-Save
+  btnPushGithub.addEventListener('click', async () => {
+    const repo = document.getElementById('ghRepo').value.trim();
+    const path = document.getElementById('ghPath').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+
+    if (!repo || !path || !token) {
+      saveStatus.textContent = '⚠️ Please fill Repo, File Path, and Token (or use Download HTML).';
+      return;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY_GH, JSON.stringify({ repo, path, token }));
+    } catch (e) {}
+
+    saveStatus.textContent = '⏳ Syncing cloned snapshot to GitHub...';
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+    const htmlContent = buildCleanSnapshotHtml();
+    const encoded = btoa(unescape(encodeURIComponent(htmlContent)));
+
+    try {
+      let sha = null;
+      const getRes = await fetch(apiUrl, {
+        headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
+      });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const putBody = {
+        message: 'Update OPSC ASO Geography Sketchnote Board',
+        content: encoded
+      };
+      if (sha) putBody.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(putBody)
+      });
+
+      if (putRes.ok) {
+        saveStatus.textContent = '✅ Successfully synced to GitHub!';
+      } else {
+        const errData = await putRes.json().catch(() => ({}));
+        saveStatus.textContent = '❌ GitHub Error: ' + (errData.message || putRes.status);
+      }
+    } catch (err) {
+      saveStatus.textContent = '❌ Network error: ' + err.message;
+    }
+  });
+
+  // Initialize Workspace
+  hydrateWorkspace();
+})();
+</script>
+</body>
+</html>
