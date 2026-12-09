@@ -1,1131 +1,1452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Reports & Indices 2025–2027 — Sketchnote Board</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #1a1a1a;
-    --card-bg: #232328;
-    --card-border: #3a3a44;
-    --text: #f0f0f0;
-    --muted: #b5b5c3;
-    --accent-yellow: #ffd166;
-    --accent-cyan: #4cc9f0;
-    --accent-pink: #ff6b9d;
-    --accent-green: #06d6a0;
-    --accent-orange: #ff9f1c;
-    --accent-purple: #c77dff;
-    --trap-bg: rgba(255, 107, 157, 0.12);
-    --tip-bg: rgba(6, 214, 160, 0.12);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Reports &amp; Indices (Actual Margin Values + Mnemonics) — Sketchnote Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1a1a1a;
+      --card-bg: #242424;
+      --card-border: #3a3a3a;
+      --text-main: #f0f0f0;
+      --text-muted: #b8b8b8;
+      --accent-gold: #ffd166;
+      --accent-cyan: #4cc9f0;
+      --accent-mint: #06d6a0;
+      --accent-coral: #ff6b6b;
+      --accent-violet: #c77dff;
+      --accent-amber: #ff9f1c;
+    }
 
-  * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    position: relative;
-    margin: 0;
-    padding: 80px 20px 80px;
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: var(--text);
-    font-family: 'Patrick Hand', cursive;
-    font-size: 18px;
-    line-height: 1.45;
-    min-height: 100vh;
-  }
+    body {
+      position: relative;
+      margin: 0;
+      padding: 84px 20px 60px;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(76, 201, 240, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 102, 0.08) 0%, transparent 35%),
+        radial-gradient(rgba(240, 240, 240, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      font-family: 'Patrick Hand', 'Kalam', cursive, sans-serif;
+      font-size: 18px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-  h1, h2, h3, h4 {
-    font-family: 'Kalam', cursive;
-    margin: 0 0 10px 0;
-    letter-spacing: 0.3px;
-  }
+    /* Top Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(20, 20, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed #444;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
 
-  /* Action Bar */
-  #action-bar {
-    position: fixed;
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9999;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: rgba(26, 26, 30, 0.94);
-    backdrop-filter: blur(8px);
-    border: 2px solid #444452;
-    border-radius: 16px;
-    padding: 8px 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-  }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-  .action-btn {
-    font-family: 'Kalam', cursive;
-    font-weight: 700;
-    font-size: 15px;
-    padding: 6px 13px;
-    border-radius: 10px;
-    border: 2px solid #555;
-    background: #2b2b34;
-    color: #f0f0f0;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .action-btn:hover { transform: translateY(-2px); border-color: var(--accent-cyan); }
-  .action-btn.active { background: var(--accent-yellow); color: #111; border-color: var(--accent-yellow); }
+    .brand-tag {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--accent-gold);
+      letter-spacing: 0.4px;
+    }
 
-  #hl-colors {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    padding-left: 6px;
-    border-left: 1px solid #444;
-  }
-  #hl-colors.show { display: flex; }
-  .hl-swatch {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-  .hl-swatch:hover, .hl-swatch.selected { transform: scale(1.22); box-shadow: 0 0 8px #fff; }
+    .tool-btn {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 16px;
+      font-weight: 700;
+      color: #161616;
+      background: var(--accent-gold);
+      border: 2px solid #111;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 2px 3px 0 #000;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
 
-  /* Header */
-  .board-header {
-    max-width: 1420px;
-    margin: 0 auto 24px;
-    text-align: center;
-  }
-  .board-header h1 {
-    font-size: 2.5rem;
-    color: var(--accent-yellow);
-    text-shadow: 3px 3px 0 #000;
-  }
-  .board-subtitle {
-    color: var(--muted);
-    font-size: 1.1rem;
-    margin-top: -6px;
-  }
+    .tool-btn:hover {
+      transform: translateY(-1px);
+    }
 
-  /* Ultra-Short Revision Sheet */
-  .ultra-short {
-    max-width: 1420px;
-    margin: 0 auto 30px;
-    background: linear-gradient(135deg, #24242d 0%, #1e242b 100%);
-    border: 3px dashed var(--accent-yellow);
-    border-radius: 18px;
-    padding: 18px 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  }
-  .ultra-short-title {
-    font-family: 'Kalam', cursive;
-    font-size: 1.55rem;
-    color: var(--accent-yellow);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .ultra-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-  .ultra-box {
-    background: rgba(0,0,0,0.35);
-    border: 1.5px solid #3c3c4a;
-    border-radius: 12px;
-    padding: 10px 14px;
-  }
-  .ultra-box h3 {
-    font-size: 1.15rem;
-    color: var(--accent-cyan);
-    margin-bottom: 6px;
-    border-bottom: 1px dashed #444;
-    padding-bottom: 3px;
-  }
-  .ultra-box ul {
-    margin: 0;
-    padding-left: 18px;
-  }
-  .ultra-box li { margin-bottom: 3px; }
+    .tool-btn:active {
+      transform: translateY(1px);
+    }
 
-  /* Masonry / Polaroid Grid */
-  .masonry-board {
-    max-width: 1420px;
-    margin: 0 auto;
-    column-count: 2;
-    column-gap: 24px;
-  }
-  @media (max-width: 1080px) {
-    .masonry-board { column-count: 1; }
-  }
+    .tool-btn.highlight-btn {
+      background: var(--accent-mint);
+    }
 
-  .polaroid-card {
-    break-inside: avoid;
-    margin-bottom: 26px;
-    background: var(--card-bg);
-    border: 2.5px solid var(--card-border);
-    border-radius: 14px;
-    padding: 18px 18px 24px;
-    box-shadow: 0 12px 26px rgba(0,0,0,0.55);
-    position: relative;
-    transition: transform 0.2s ease;
-  }
-  .polaroid-card::before {
-    content: "";
-    position: absolute;
-    top: -11px;
-    left: 50%;
-    transform: translateX(-50%) rotate(-1.5deg);
-    width: 84px;
-    height: 20px;
-    background: rgba(255, 209, 102, 0.25);
-    border: 1px dashed rgba(255, 209, 102, 0.45);
-    border-radius: 3px;
-  }
-  .polaroid-card.c-cyan { border-top: 6px solid var(--accent-cyan); }
-  .polaroid-card.c-yellow { border-top: 6px solid var(--accent-yellow); }
-  .polaroid-card.c-green { border-top: 6px solid var(--accent-green); }
-  .polaroid-card.c-pink { border-top: 6px solid var(--accent-pink); }
-  .polaroid-card.c-purple { border-top: 6px solid var(--accent-purple); }
-  .polaroid-card.c-orange { border-top: 6px solid var(--accent-orange); }
+    .tool-btn.highlight-btn.active {
+      background: var(--accent-coral);
+      color: #fff;
+      outline: 2px solid #fff;
+    }
 
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 2px dashed #444452;
-    padding-bottom: 8px;
-    margin-bottom: 12px;
-  }
-  .card-header h2 {
-    font-size: 1.45rem;
-    margin: 0;
-  }
-  .badge {
-    font-family: 'Kalam', cursive;
-    font-size: 0.9rem;
-    padding: 2px 10px;
-    border-radius: 20px;
-    background: #333340;
-    color: var(--accent-yellow);
-    border: 1px solid #555;
-  }
+    .tool-btn.copy-btn {
+      background: var(--accent-cyan);
+    }
 
-  .hook-box {
-    background: var(--tip-bg);
-    border-left: 4px solid var(--accent-green);
-    padding: 7px 12px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    font-size: 1rem;
-  }
-  .trap-box {
-    background: var(--trap-bg);
-    border-left: 4px solid var(--accent-pink);
-    padding: 7px 12px;
-    border-radius: 6px;
-    margin-top: 10px;
-    font-size: 0.98rem;
-  }
+    .tool-btn.save-btn {
+      background: var(--accent-violet);
+      color: #111;
+    }
 
-  /* Tables */
-  .table-wrap {
-    overflow-x: auto;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16.5px;
-  }
-  th, td {
-    padding: 7px 8px;
-    text-align: left;
-    border-bottom: 1px dashed #3d3d4a;
-    vertical-align: top;
-  }
-  th {
-    font-family: 'Kalam', cursive;
-    color: var(--accent-yellow);
-    border-bottom: 2px solid #525263;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  tr:hover td { background: rgba(255,255,255,0.03); }
+    .palette-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 0 0 1px #000;
+    }
 
-  .rank-pill {
-    display: inline-block;
-    background: rgba(76, 201, 240, 0.16);
-    color: var(--accent-cyan);
-    font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 6px;
-    border: 1px solid rgba(76, 201, 240, 0.35);
-  }
-  .rank-top {
-    background: rgba(6, 214, 160, 0.18);
-    color: var(--accent-green);
-    border-color: rgba(6, 214, 160, 0.4);
-  }
-  .rank-low {
-    background: rgba(255, 107, 157, 0.18);
-    color: var(--accent-pink);
-    border-color: rgba(255, 107, 157, 0.4);
-  }
-  .sub-note {
-    display: block;
-    font-size: 0.88em;
-    color: var(--muted);
-  }
+    .palette-swatch.selected {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #fff, 0 0 8px var(--accent-gold);
+    }
 
-  .shortcut-list {
-    margin: 0;
-    padding-left: 20px;
-  }
-  .shortcut-list li {
-    margin-bottom: 6px;
-  }
+    .status-toast {
+      font-size: 15px;
+      color: var(--accent-mint);
+      min-height: 20px;
+    }
 
-  .hl-y { color: var(--accent-yellow); font-weight: 700; }
-  .hl-c { color: var(--accent-cyan); font-weight: 700; }
-  .hl-g { color: var(--accent-green); font-weight: 700; }
-  .hl-p { color: var(--accent-pink); font-weight: 700; }
-  .hl-o { color: var(--accent-orange); font-weight: 700; }
+    /* Hero Header */
+    .board-header {
+      max-width: 1320px;
+      margin: 0 auto 22px;
+      text-align: center;
+      padding: 18px 20px;
+      border: 2px solid #454545;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #232323 0%, #1d1d1d 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
 
-  /* Highlighter mark */
-  mark.user-hl {
-    padding: 0 3px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  mark.user-hl:hover { opacity: 0.75; text-decoration: line-through; }
+    .board-header h1 {
+      font-family: 'Kalam', cursive;
+      font-size: clamp(26px, 4.2vw, 42px);
+      margin: 0 0 6px;
+      color: var(--accent-gold);
+      text-shadow: 2px 2px 0 #000;
+    }
 
-  body.highlight-mode { cursor: text; }
+    .board-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
 
-  /* Sticky Notes */
-  .sticky-note {
-    position: absolute;
-    width: 230px;
-    min-width: 170px;
-    min-height: 130px;
-    background: #fff3b0;
-    color: #1a1a1a;
-    border-radius: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.65);
-    z-index: 5000;
-    display: flex;
-    flex-direction: column;
-    resize: both;
-    overflow: hidden;
-    border: 2px solid rgba(0,0,0,0.2);
-  }
-  .sticky-header {
-    background: rgba(0,0,0,0.12);
-    padding: 5px 8px;
-    cursor: move;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    user-select: none;
-  }
-  .sticky-colors {
-    display: flex;
-    gap: 5px;
-  }
-  .sticky-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 1.5px solid #222;
-    cursor: pointer;
-  }
-  .sticky-del {
-    background: transparent;
-    border: none;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #222;
-    line-height: 1;
-  }
-  .sticky-body {
-    flex: 1;
-    padding: 8px 10px;
-    outline: none;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 17px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-  }
-</style>
+    /* Ultra-Short Revision Sheet */
+    .revision-sheet {
+      max-width: 1320px;
+      margin: 0 auto 30px;
+      background: #22252a;
+      border: 2.5px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .revision-sheet > h2 {
+      font-family: 'Kalam', cursive;
+      margin: 0 0 14px;
+      color: var(--accent-cyan);
+      font-size: 26px;
+      border-bottom: 1.5px dashed #475569;
+      padding-bottom: 6px;
+    }
+
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .rev-box {
+      background: #1b1e23;
+      border: 1.5px solid #383e47;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .rev-box h3 {
+      font-family: 'Kalam', cursive;
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--accent-gold);
+    }
+
+    .rev-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rev-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Polaroid Masonry Grid */
+    .polaroid-grid {
+      max-width: 1320px;
+      margin: 0 auto 34px;
+      column-count: 2;
+      column-gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .polaroid-grid {
+        column-count: 1;
+      }
+    }
+
+    .polaroid-card {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 24px;
+      break-inside: avoid;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-bottom-width: 12px;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .polaroid-card.tilt-a { transform: rotate(-0.45deg); }
+    .polaroid-card.tilt-b { transform: rotate(0.45deg); }
+    .polaroid-card.tilt-a:hover,
+    .polaroid-card.tilt-b:hover { transform: rotate(0deg) translateY(-2px); }
+
+    .card-tape {
+      width: 78px;
+      height: 16px;
+      margin: -26px auto 10px;
+      background: rgba(255, 209, 102, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+    }
+
+    .polaroid-card h2 {
+      font-family: 'Kalam', cursive;
+      margin: 0 0 10px;
+      font-size: 23px;
+      color: var(--accent-gold);
+    }
+
+    .polaroid-card h3 {
+      font-family: 'Kalam', cursive;
+      margin: 12px 0 6px;
+      font-size: 19px;
+      color: var(--accent-mint);
+    }
+
+    .polaroid-card ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .polaroid-card li {
+      margin-bottom: 5px;
+    }
+
+    .callout-box {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-amber);
+      background: rgba(255, 159, 28, 0.12);
+      color: #ffe8c2;
+      font-size: 16.5px;
+    }
+
+    .callout-box.actual {
+      border-left-color: var(--accent-mint);
+      background: rgba(6, 214, 160, 0.13);
+      color: #c8fff0;
+    }
+
+    /* Responsive Sketchnote Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #424242;
+    }
+
+    table.sketchnote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      background: #1b1b1b;
+    }
+
+    table.sketchnote-table th,
+    table.sketchnote-table td {
+      border: 1px solid #353535;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.sketchnote-table th {
+      background: #2c2f36;
+      color: var(--accent-cyan);
+      font-family: 'Kalam', cursive;
+      font-size: 16.5px;
+    }
+
+    table.sketchnote-table tr:nth-child(even) td {
+      background: #202020;
+    }
+
+    .old-print {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .strike-item {
+      text-decoration: line-through;
+      color: var(--accent-coral);
+      opacity: 0.85;
+    }
+
+    .hl-gold { color: var(--accent-gold); font-weight: 700; }
+    .hl-cyan { color: var(--accent-cyan); font-weight: 700; }
+    .hl-mint { color: var(--accent-mint); font-weight: 700; }
+    .hl-coral { color: var(--accent-coral); font-weight: 700; }
+    .hl-violet { color: var(--accent-violet); font-weight: 700; }
+
+    /* User Highlights */
+    .user-highlight {
+      border-radius: 4px;
+      padding: 0 3px;
+      cursor: pointer;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    body.highlight-mode-active,
+    body.highlight-mode-active * {
+      cursor: text;
+    }
+
+    /* Draggable & Resizable Sticky Notes */
+    .sticky-note {
+      position: absolute;
+      min-width: 210px;
+      min-height: 150px;
+      width: 240px;
+      height: 180px;
+      border-radius: 10px;
+      border: 2px solid rgba(0, 0, 0, 0.35);
+      box-shadow: 6px 10px 22px rgba(0, 0, 0, 0.6);
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      resize: both;
+      overflow: hidden;
+      font-family: 'Kalam', cursive;
+    }
+
+    .sticky-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: rgba(0, 0, 0, 0.14);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .sticky-header:active {
+      cursor: grabbing;
+    }
+
+    .sticky-colors {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sticky-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sticky-close {
+      background: rgba(0, 0, 0, 0.22);
+      color: #111;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      padding: 3px 6px;
+      cursor: pointer;
+    }
+
+    .sticky-body {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      font-family: 'Kalam', cursive;
+      font-size: 17px;
+      line-height: 1.35;
+      resize: none;
+      outline: none;
+    }
+
+    /* GitHub Save Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #232323;
+      border: 2px solid var(--accent-violet);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      color: var(--text-main);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      font-family: 'Kalam', cursive;
+      color: var(--accent-violet);
+      font-size: 22px;
+    }
+
+    .modal-box label {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #444;
+      background: #161616;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+  </style>
 </head>
 <body>
-
-<!-- Interactive Action Bar -->
-<div id="action-bar" data-ui="true">
-  <button class="action-btn" id="btn-add-note">📝 ADD NOTES</button>
-  <button class="action-btn" id="btn-highlight">🖍️ HIGHLIGHT</button>
-  <div id="hl-colors">
-    <span class="hl-swatch selected" data-color="#ffd166" style="background:#ffd166" title="Yellow"></span>
-    <span class="hl-swatch" data-color="#06d6a0" style="background:#06d6a0" title="Green"></span>
-    <span class="hl-swatch" data-color="#ff6b9d" style="background:#ff6b9d" title="Pink"></span>
-    <span class="hl-swatch" data-color="#4cc9f0" style="background:#4cc9f0" title="Cyan"></span>
-  </div>
-  <button class="action-btn" id="btn-copy">📋 COPY</button>
-  <button class="action-btn" id="btn-save">☁️ SAVE</button>
-</div>
-
-<!-- Board Header -->
-<header class="board-header">
-  <h1>🌍 Global Reports &amp; Indices (2025–2027)</h1>
-  <div class="board-subtitle">33 Verified Indices • 6 Thematic Clusters • Zero-Omission Quick Revision Board</div>
-</header>
-
-<!-- Ultra-Short Quick Revision Sheet -->
-<section class="ultra-short" id="ultra-short-sheet">
-  <div class="ultra-short-title">⚡ ULTRA-SHORT REVISION SHEET (AT-A-GLANCE)</div>
-  <div class="ultra-grid">
-    <div class="ultra-box">
-      <h3>👯 The 4 Rank Twins</h3>
-      <ul>
-        <li><span class="hl-g">3rd:</span> Healthcare Quality &amp; Asia Power</li>
-        <li><span class="hl-g">6th:</span> Asia Manufacturing &amp; Happiest Cities (Jaipur)</li>
-        <li><span class="hl-p">127th:</span> Global Peace &amp; HDI (0.700)</li>
-        <li><span class="hl-p">131st:</span> Gender Gap &amp; Women, Peace &amp; Security</li>
-      </ul>
+  <!-- Top Interactive Action Bar -->
+  <div class="action-bar" data-ui-control="true">
+    <div class="action-group">
+      <span class="brand-tag">🌍 Actual Margin Values + Mnemonics Board</span>
+      <button type="button" class="tool-btn" id="btnAddNote">📝 ADD NOTES</button>
+      <button type="button" class="tool-btn highlight-btn" id="btnHighlight">🖍️ HIGHLIGHT</button>
+      <span title="Highlighter color">
+        <button type="button" class="palette-swatch selected" data-hl-color="#fff176" style="background:#fff176;" aria-label="Yellow highlight"></button>
+        <button type="button" class="palette-swatch" data-hl-color="#64ffda" style="background:#64ffda;" aria-label="Mint highlight"></button>
+        <button type="button" class="palette-swatch" data-hl-color="#ff8a80" style="background:#ff8a80;" aria-label="Coral highlight"></button>
+        <button type="button" class="palette-swatch" data-hl-color="#82b1ff" style="background:#82b1ff;" aria-label="Sky blue highlight"></button>
+      </span>
     </div>
-    <div class="ultra-box">
-      <h3>🛂 A–H–G Passport Trio</h3>
-      <ul>
-        <li><span class="hl-c">Arton Capital:</span> 74th (UAE #1)</li>
-        <li><span class="hl-c">Henley:</span> 84th (Singapore #1)</li>
-        <li><span class="hl-c">Global Citizen:</span> 125th (Sweden #1)</li>
-        <li><span class="hl-y">Rule:</span> Alphabetical = Rising Rank (74→84→125)</li>
-      </ul>
-    </div>
-    <div class="ultra-box">
-      <h3>🚨 116–132 Danger Zone &amp; Bottom 2</h3>
-      <ul>
-        <li><span class="hl-y">116</span> Happiness → <span class="hl-y">120</span> Livability (Delhi) → <span class="hl-y">125</span> GC Passport</li>
-        <li><span class="hl-p">127</span> Peace &amp; HDI → <span class="hl-p">131</span> Gender &amp; WPS → <span class="hl-p">132</span> Eco Freedom</li>
-        <li><span class="hl-p">Bottom 2 (150+):</span> 157 Press Freedom → 176 EPI</li>
-      </ul>
-    </div>
-    <div class="ultra-box">
-      <h3>🏢 Repeat Publishers</h3>
-      <ul>
-        <li><span class="hl-c">WEF (T-E-G):</span> Travel (31), Energy (70), Gender (131)</li>
-        <li><span class="hl-c">IEP (163):</span> Terrorism (13), Peace (127)</li>
-        <li><span class="hl-c">Germanwatch:</span> Climate Risk (9/15), CCPI (28)</li>
-        <li><span class="hl-c">UN SDSN:</span> SDG (94), Happiness (116) — Finland #1</li>
-        <li><span class="hl-c">IMD:</span> Sust. Trade (21), Smart City (Delhi 104)</li>
-        <li><span class="hl-c">EIU:</span> Food Security (68), Livability (Delhi 120)</li>
-      </ul>
+    <div class="action-group">
+      <span class="status-toast" id="statusToast"></span>
+      <button type="button" class="tool-btn copy-btn" id="btnCopy">📋 COPY</button>
+      <button type="button" class="tool-btn save-btn" id="btnSave">☁️ SAVE</button>
     </div>
   </div>
-</section>
 
-<!-- Main Masonry Polaroid Board -->
-<main class="masonry-board" id="sketchnote-board">
+  <!-- Board Header -->
+  <header class="board-header">
+    <h1>🌍 Global Reports &amp; Indices — Actual Values First</h1>
+    <p>Handwritten margin values treated as the actual figures, with outdated printed figures noted only as reference</p>
+  </header>
 
-  <!-- Cluster 1 -->
-  <article class="polaroid-card c-cyan">
-    <div class="card-header">
-      <h2 style="color:var(--accent-cyan)">🛂 Cluster 1: Passports &amp; Mobility</h2>
-      <span class="badge">3 Indices</span>
+  <!-- Step 3: Ultra-Short Revision Sheet -->
+  <section class="revision-sheet" id="ultra-short-revision-sheet">
+    <h2>⚡ Ultra-Short Revision Sheet (Actual Values)</h2>
+    <div class="rev-grid">
+      <div class="rev-box">
+        <h3>✅ Updated Actual Figures (Margin / Edits)</h3>
+        <ul>
+          <li><span class="hl-gold">Global Passport Ranking 2025:</span> <span class="hl-mint">74th</span> <span class="old-print">(printed 67th)</span></li>
+          <li><span class="hl-gold">Climate Change Perf. Index 2026:</span> <span class="hl-mint">28th</span> <span class="old-print">(printed 23rd)</span></li>
+          <li><span class="hl-gold">Global Climate Risk Index 2025:</span> <span class="hl-mint">9th</span> <span class="old-print">(printed 15th)</span></li>
+          <li><span class="hl-gold">Sustainable Business Index 2025:</span> <span class="hl-mint">21st</span> <span class="old-print">(printed 23rd)</span></li>
+          <li><span class="hl-gold">Global Hunger Index 2025:</span> <span class="hl-mint">100th</span> <span class="old-print">(printed 102nd)</span></li>
+          <li><span class="hl-gold">Index of Economic Freedom 2025:</span> <span class="hl-mint">132nd</span> <span class="old-print">(printed 128th; Hong Kong struck out)</span></li>
+          <li><span class="hl-gold">Global Innovation Index 2025:</span> <span class="hl-mint">38th</span> <span class="old-print">(printed 38th, 39 in 2024)</span></li>
+          <li><span class="hl-gold">Human Development Report 2025:</span> <span class="hl-mint">127th (0.7)</span> <span class="old-print">(printed 130th, Score-0.685)</span></li>
+          <li><span class="hl-gold">Food Security Index 2026:</span> <span class="hl-mint">Switzerland</span> <span class="old-print">(Iceland struck out)</span>; Score <span class="hl-mint">53.1</span></li>
+        </ul>
+      </div>
+
+      <div class="rev-box">
+        <h3>🛂 Passports &amp; Mobility</h3>
+        <ul>
+          <li><span class="hl-cyan">Henley Passport Index 2026 (192, Singapore):</span> <span class="hl-mint">84th</span> (Previously-81) | <span class="old-print">Row 12 printed 81st</span></li>
+          <li><span class="hl-cyan">Global Passport Index 2026 (197, Sweden):</span> <span class="hl-mint">125th</span> (124th in 2025)</li>
+          <li><span class="hl-cyan">Global Passport Ranking 2025 (179, UAE):</span> <span class="hl-mint">74th</span> <span class="old-print">(printed 67th)</span></li>
+        </ul>
+      </div>
+
+      <div class="rev-box">
+        <h3>📊 Economy, Trade, Tech, Cities &amp; Safety</h3>
+        <ul>
+          <li><span class="hl-mint">Asia Manufacturing 2026:</span> 11 | China | <span class="hl-mint">6th</span></li>
+          <li><span class="hl-mint">Sustainable Business 2025:</span> 30 | UK | <span class="hl-mint">21st</span> <span class="old-print">(printed 23rd)</span></li>
+          <li><span class="hl-mint">Travel &amp; Tourism Dev. 2026:</span> 110 | Japan | <span class="hl-mint">31st</span> (39 in 2024)</li>
+          <li><span class="hl-mint">GII 2026:</span> 139 | Switzerland | <span class="hl-mint">38th</span> (38 in 2025) | <span class="hl-mint">GII 2025:</span> <span class="hl-mint">38th</span></li>
+          <li><span class="hl-mint">Network Readiness 2025:</span> 127 | US | <span class="hl-mint">45th</span> (49th in 2024)</li>
+          <li><span class="hl-mint">Food Security 2026:</span> 162 | <span class="hl-mint">Switzerland</span> | Score <span class="hl-mint">53.1</span></li>
+          <li><span class="hl-mint">CPI 2025:</span> 180 | Denmark | <span class="hl-mint">91st</span> (96th in 2024)</li>
+          <li><span class="hl-mint">Economic Freedom 2025:</span> 176 | <span class="hl-mint">132nd</span> <span class="old-print">(printed 128th)</span></li>
+          <li><span class="hl-mint">Cities &amp; Safety:</span> Livability 2026 (73, Copenhagen, Delhi 120th); Happy City 2026 (-, Bath (England), Jaipur 6th); Numbio Safety 2026 (304, Qingdao, China, 1st in India - Mangaluru); Smart City 2025 (146, Zurich, Delhi-104th)</li>
+        </ul>
+      </div>
+
+      <div class="rev-box">
+        <h3>🌱 Climate, Power, Peace, Press &amp; Human Dev</h3>
+        <ul>
+          <li><span class="hl-violet">EPI 2026:</span> 177 | Estonia | <span class="hl-mint">176th</span></li>
+          <li><span class="hl-violet">CCPI 2026:</span> 63+EU | Denmark (4th) | <span class="hl-mint">28th</span> <span class="old-print">(printed 23rd)</span></li>
+          <li><span class="hl-violet">Energy Transition 2026:</span> 120 | Sweden | <span class="hl-mint">70th</span> (71 in 2025)</li>
+          <li><span class="hl-violet">Climate Risk 2025:</span> - | Saint Vincent | <span class="hl-mint">9th</span> <span class="old-print">(printed 15th)</span></li>
+          <li><span class="hl-violet">Asia Power 2025:</span> 26 | US | <span class="hl-mint">3rd</span> (3rd in 2024) | <span class="hl-violet">Firepower 2026:</span> 145 | US | <span class="hl-mint">4th</span> (4th in 2025)</li>
+          <li><span class="hl-violet">Terrorism 2026:</span> 163 | Pakistan | <span class="hl-mint">13th</span> (14th in 2025) | <span class="hl-violet">Responsible Nations 2026:</span> 154 | Singapore | <span class="hl-mint">16th</span> (Score: 0.551)</li>
+          <li><span class="hl-violet">Peace 2026:</span> 163 | Iceland | <span class="hl-mint">127th</span> (115 in 2025) | <span class="hl-violet">Press Freedom 2026:</span> 180 | Norway | <span class="hl-mint">157st</span> (151 in 2025)</li>
+          <li><span class="hl-violet">Health 3rd; Hunger 2026:</span> <span class="hl-mint">100th</span> (102 in 2025); <span class="hl-violet">Hunger 2025:</span> <span class="hl-mint">100th</span> <span class="old-print">(printed 102nd)</span>; <span class="hl-violet">SDG 2026:</span> <span class="hl-mint">94th</span> (Score - 68.3); <span class="hl-violet">Happiness 2026:</span> <span class="hl-mint">116th</span> (118th in 2025); <span class="hl-violet">HDR 2025:</span> <span class="hl-mint">127th (0.7)</span> <span class="old-print">(printed 130th, Score-0.685)</span>; <span class="hl-violet">Gender Gap 2026:</span> <span class="hl-mint">131st</span> (131 in 2025); <span class="hl-violet">WPS 2025:</span> <span class="hl-mint">131st</span> (Score - 0.607); <span class="hl-violet">Commitment to Dev.:</span> <span class="hl-mint">36th</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="hook-box">💡 <strong>Memory Hook:</strong> <strong>A–H–G</strong> (Alphabetical = India's rank rises: <strong>74 → 84 → 125</strong>)</div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 Rank</th><th>India's Rank</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Global Passport Ranking 2026</strong></td>
-            <td>Arton Capital</td>
-            <td>199</td>
-            <td>UAE</td>
-            <td><span class="rank-pill">74th</span><span class="sub-note">67th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Henley Passport Index 2026</strong></td>
-            <td>Henley &amp; Partners</td>
-            <td>199</td>
-            <td>Singapore</td>
-            <td><span class="rank-pill">84th</span><span class="sub-note">Prev: 81st</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Passport Index 2026</strong></td>
-            <td>Global Citizen Solutions</td>
-            <td>197</td>
-            <td>Sweden</td>
-            <td><span class="rank-pill rank-low">125th</span><span class="sub-note">124th in 2025</span></td>
-          </tr>
-        </tbody>
-      </table>
+  </section>
+
+  <!-- Step 4: Polaroid Sketchnote Board -->
+  <main class="polaroid-grid" id="sketchnote-board">
+    <!-- Part A: Rows 1 to 18 -->
+    <article class="polaroid-card tilt-a" id="sheet-rows-1-18">
+      <div class="card-tape"></div>
+      <h2>📋 Entries 1–18 (Actual Values)</h2>
+      <div class="callout-box actual">
+        ✅ <strong>Why they looked split before:</strong> Earlier I put the printed value first and the margin note after a pipe. Now the <strong>actual (margin/edited) value</strong> is shown directly as the main value, with any outdated printed figure tucked quietly beside it.
+      </div>
+      <div class="table-wrap">
+        <table class="sketchnote-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reports / Indexes</th>
+              <th>Issued by</th>
+              <th>T. Contry</th>
+              <th>First Rank</th>
+              <th>India's Actual Rank / Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Healthcare Service Quality Perception Index</td>
+              <td>Ipsos</td>
+              <td>32</td>
+              <td>Malaysia</td>
+              <td><span class="hl-mint">3rd</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Henley Passport Index 2026</td>
+              <td>Henley &amp; Partners</td>
+              <td>192</td>
+              <td>Singapore</td>
+              <td><span class="hl-mint">84th</span> (Previously-81)</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Global Hunger Index 2026</td>
+              <td>Welthungerhilfe (German Organization)</td>
+              <td>122</td>
+              <td>Armenia</td>
+              <td><span class="hl-mint">100th</span> (102 in 2025)</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Global Innovation Index 2026</td>
+              <td>WIPO</td>
+              <td>139</td>
+              <td>Switzerland</td>
+              <td><span class="hl-mint">38th</span> (38 in 2025)</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Global Gender Gap Index 2026</td>
+              <td>World Economic Forum</td>
+              <td>145</td>
+              <td>Iceland</td>
+              <td><span class="hl-mint">131st</span> (131 in 2025)</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Travel &amp; Tourism Development 2026</td>
+              <td>World Economic Forum</td>
+              <td>110</td>
+              <td>Japan</td>
+              <td><span class="hl-mint">31st</span> (39 in 2024)</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Environmental Performance Index 2026</td>
+              <td>Yale University</td>
+              <td>177</td>
+              <td>Estonia</td>
+              <td><span class="hl-mint">176th</span></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Global Livability Index 2026</td>
+              <td>Economist Intelligence Unit</td>
+              <td>73</td>
+              <td>Copenhagen</td>
+              <td><span class="hl-mint">Delhi at 120th place</span></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Happy City Index 2026</td>
+              <td>Time Out</td>
+              <td>-</td>
+              <td>Bath (England)</td>
+              <td><span class="hl-mint">Jaipur at 6th place</span></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Global Passport Index 2026</td>
+              <td>Global Citizen Solutions</td>
+              <td>197</td>
+              <td>Sweden</td>
+              <td><span class="hl-mint">125th</span> (124th in 2025)</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Sustainable Development Goals (SDG) 2026</td>
+              <td>SDSN</td>
+              <td>167</td>
+              <td>Finland</td>
+              <td><span class="hl-mint">94th</span> (Score - 68.3)</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Henley Passport Index 2026</td>
+              <td>Henley &amp; Partners</td>
+              <td>192</td>
+              <td>Singapore</td>
+              <td><span class="hl-mint">81st</span> <span class="old-print">(row 2 updated: 84th)</span></td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Global Peace Index 2026</td>
+              <td>Institute for Economics and Peace</td>
+              <td>163</td>
+              <td>Iceland</td>
+              <td><span class="hl-mint">127th</span> (115 in 2025)</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Energy Transition Index 2026</td>
+              <td>World Economic Forum</td>
+              <td>120</td>
+              <td>Sweden</td>
+              <td><span class="hl-mint">70th</span> (71 in 2025)</td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>World Press Freedom Index 2026</td>
+              <td>Reporters Without Borders (France)</td>
+              <td>180</td>
+              <td>Norway</td>
+              <td><span class="hl-mint">157st</span> (151 in 2025)</td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>Global Terrorism Index 2026</td>
+              <td>Institute for Economics and Peace</td>
+              <td>163</td>
+              <td>Pakistan</td>
+              <td><span class="hl-mint">13th</span> (14th in 2025)</td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Food Security Index 2026</td>
+              <td>EIU</td>
+              <td>162</td>
+              <td><span class="hl-mint">Switzerland</span> <span class="strike-item">Iceland</span></td>
+              <td>India's Score - <span class="hl-mint">53.1</span></td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>World Happiness Report 2026</td>
+              <td>SDSN</td>
+              <td>147</td>
+              <td>Finland</td>
+              <td><span class="hl-mint">116th</span> (118th in 2025)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Part B: Rows 19 to 36 -->
+    <article class="polaroid-card tilt-b" id="sheet-rows-19-36">
+      <div class="card-tape"></div>
+      <h2>📋 Entries 19–36 (Actual Values)</h2>
+      <div class="callout-box">
+        📌 <strong>Outdated Print Note:</strong> Where your margin note corrected a printed number (rows 25, 27, 29, 31, 32, 33, 35), the main value is now the margin figure and the old printed value sits in muted brackets so you don't accidentally memorize the wrong one.
+      </div>
+      <div class="table-wrap">
+        <table class="sketchnote-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reports / Indexes</th>
+              <th>Issued by</th>
+              <th>T. Contry</th>
+              <th>First Rank</th>
+              <th>India's Actual Rank / Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>19</td>
+              <td>Network Readiness Index 2025</td>
+              <td>Portulans Institute</td>
+              <td>127</td>
+              <td>US</td>
+              <td><span class="hl-mint">45th</span> (49th in 2024)</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Numbio Safety Index 2026</td>
+              <td>Numbeo Crowd-Sourced</td>
+              <td>304</td>
+              <td>Qingdao, China</td>
+              <td><span class="hl-mint">1st in India - Mangaluru</span></td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Corruption Perceptions Index 2025</td>
+              <td>Transparency International</td>
+              <td>180</td>
+              <td>Denmark</td>
+              <td><span class="hl-mint">91st</span> (96th in 2024)</td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Global Firepower Index 2026</td>
+              <td>Global Firepower.com</td>
+              <td>145</td>
+              <td>US</td>
+              <td><span class="hl-mint">4th</span> (4th in 2025)</td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>Asia Manufacturing Index 2026</td>
+              <td>Dazen Shira &amp; Associates, Hong Kong</td>
+              <td>11</td>
+              <td>China</td>
+              <td><span class="hl-mint">6th</span></td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>Responsible Nations Index 2026</td>
+              <td>World Intellectual Foundation</td>
+              <td>154</td>
+              <td>Singapore</td>
+              <td><span class="hl-mint">16th</span> (Score: 0.551)</td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>Global Passport Ranking 2025</td>
+              <td>Arton Capital</td>
+              <td>179</td>
+              <td>UAE</td>
+              <td><span class="hl-mint">74th</span> <span class="old-print">(printed 67th)</span></td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td>Women Peace and Security Index 2025</td>
+              <td>Georgetown Institute for Women</td>
+              <td>181</td>
+              <td>Denmark</td>
+              <td><span class="hl-mint">131st</span> (Score - 0.607)</td>
+            </tr>
+            <tr>
+              <td>27</td>
+              <td>Climate Change Performance Index 2026</td>
+              <td>Germanwatch</td>
+              <td>63+EU</td>
+              <td>Denmark (4th)</td>
+              <td><span class="hl-mint">28th</span> <span class="old-print">(printed 23rd; 10th in 2025)</span></td>
+            </tr>
+            <tr>
+              <td>28</td>
+              <td>Global Commitment to Development Index</td>
+              <td>Center for Global Development</td>
+              <td>38</td>
+              <td>Sweden</td>
+              <td><span class="hl-mint">36th</span></td>
+            </tr>
+            <tr>
+              <td>29</td>
+              <td>Global Climate Risk Index 2025</td>
+              <td>Germanwatch</td>
+              <td>-</td>
+              <td>Saint Vincent</td>
+              <td><span class="hl-mint">9th</span> <span class="old-print">(printed 15th; 10th in 2024)</span></td>
+            </tr>
+            <tr>
+              <td>30</td>
+              <td>Asia Power Index 2025</td>
+              <td>Lowy Institute (Sydney)</td>
+              <td>26</td>
+              <td>United States</td>
+              <td><span class="hl-mint">3rd</span> (3rd in 2024)</td>
+            </tr>
+            <tr>
+              <td>31</td>
+              <td>Sustainable Business Index 2025</td>
+              <td>Hinrich Foundation and IMD</td>
+              <td>30</td>
+              <td>United Kingdom</td>
+              <td><span class="hl-mint">21st</span> <span class="old-print">(printed 23rd; 23rd in 2024)</span></td>
+            </tr>
+            <tr>
+              <td>32</td>
+              <td>Global Hunger Index 2025</td>
+              <td>Welthungerhilfe (German Institute)</td>
+              <td>123</td>
+              <td>Armenia</td>
+              <td><span class="hl-mint">100th</span> <span class="old-print">(printed 102nd; 105th in 2024)</span></td>
+            </tr>
+            <tr>
+              <td>33</td>
+              <td>Index of Economic Freedom 2025</td>
+              <td>The Heritage Foundation</td>
+              <td>176</td>
+              <td><span class="strike-item">Hong Kong</span></td>
+              <td><span class="hl-mint">132nd</span> <span class="old-print">(printed 128th; 84th in 2024)</span></td>
+            </tr>
+            <tr>
+              <td>34</td>
+              <td>Global Innovation Index 2025</td>
+              <td>World Intellectual Property Org. (WIPO)</td>
+              <td>139</td>
+              <td>Switzerland</td>
+              <td><span class="hl-mint">38th</span> (39th in 2024)</td>
+            </tr>
+            <tr>
+              <td>35</td>
+              <td>Human Development Report 2025</td>
+              <td>UNDP</td>
+              <td>193</td>
+              <td>Iceland</td>
+              <td><span class="hl-mint">127th (0.7)</span> <span class="old-print">(printed 130th, Score-0.685)</span></td>
+            </tr>
+            <tr>
+              <td>36</td>
+              <td>Smart City Index 2025</td>
+              <td>International Management Institute</td>
+              <td>146</td>
+              <td>Zurich</td>
+              <td><span class="hl-mint">Delhi-104th</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Part C: Complete Wordplay & Number-Line Mnemonics (Every Rank & Entry Covered) -->
+    <article class="polaroid-card tilt-a" id="complete-mnemonics-card">
+      <div class="card-tape"></div>
+      <h2>🎭 Complete Wordplay &amp; Number-Line Mnemonics</h2>
+
+      <h3>Single Digits &amp; Teens (3 to 16)</h3>
+      <ul>
+        <li><strong>3 = Healthcare Quality &amp; Asia Power:</strong> <strong>3</strong> = <em>"Three-in-one"</em>—two different indices (<strong>Health</strong> &amp; <strong>Asia Power</strong>) both claiming <strong>3rd</strong> like twins wearing the exact same shirt to confuse the roll call.</li>
+        <li><strong>4 = Firepower:</strong> <strong>4</strong> sounds like <strong>"fore"</strong> (golf) or <strong>"four-star"</strong>—imagine a military convoy rolling up with <strong>4</strong> tanks when everyone else brought slingshots.</li>
+        <li><strong>6 = Asia Manufacturing &amp; Jaipur (Happiest City):</strong> <strong>Jaipur = Pink City</strong> + <strong>6</strong> = <strong>"Chhakka"</strong> (sixer)—picture hitting a <strong>6</strong> straight into <strong>Jaipur's</strong> pink palace while a <strong>factory</strong> siren goes off.</li>
+        <li><strong>9 / 15 = Climate Risk (9 actual / long-term, 15 printed / 2024):</strong> <strong>9</strong> rhymes with <strong>"rain/line"</strong> for the actual/long-haul <strong>9</strong>, and <strong>15</strong> is a single mid-month date—one long movie (<strong>9</strong>) vs. one episode (<strong>15</strong>).</li>
+        <li><strong>13 = Global Terrorism Index:</strong> Friday the <strong>13th</strong>—literally the classic spooky/unlucky number wired straight to <strong>terrorism</strong>.</li>
+        <li><strong>16 = Responsible Nations Index:</strong> <strong>"Sweet 16"</strong>—turning <strong>16</strong> is when society suddenly expects you to act <strong>responsible</strong> instead of messing around.</li>
+      </ul>
+
+      <h3>20s, 30s &amp; 40s (21 to 46)</h3>
+      <ul>
+        <li><strong>21 = Sustainable Business / Trade <span class="old-print">(printed 23)</span>:</strong> <strong>21</strong> is the legal/grown-up threshold—old enough to sign a <strong>sustainable business</strong> contract without needing an adult chaperone.</li>
+        <li><strong>28 = CCPI <span class="old-print">(printed 23)</span>:</strong> <strong>28</strong> is just <strong>1</strong> step past <strong>27</strong>—like a climate report showing up <strong>1</strong> spot behind schedule at <strong>28</strong>.</li>
+        <li><strong>31 = Travel &amp; Tourism Development:</strong> <strong>31</strong> days in a month—a full <strong>31-day</strong> travel binge where you pack for <strong>31</strong> outfits and wear <strong>3</strong>.</li>
+        <li><strong>36 = Global Commitment to Development:</strong> <strong>36</strong>—the classic <em>"36 ka aankda"</em> (total contrast) between promising big <strong>development</strong> and delivering a polite <strong>36</strong>.</li>
+        <li><strong>38 = Global Innovation Index (2025 &amp; 2026):</strong> Think <strong>"38"</strong> where someone invents a gadget that does <strong>38</strong> useless things except the one thing you asked for.</li>
+        <li><strong>45 = Network Readiness Index:</strong> <strong>45</strong>—like a Wi-Fi router with <strong>45</strong> blinking lights that still says <em>"Connected, no internet"</em> right before an exam.</li>
+        <li><strong>Mangaluru (#1 in India, Numbio Safety):</strong> <strong>Mangaluru</strong> = <em>"Mangal"</em> (Tuesday / auspicious) + <strong>safe</strong>—India's #1 safe city on the sheet while everyone else panics over traffic.</li>
+      </ul>
+
+      <h3>Passports &amp; Mid-Pack Ranks (74 to 104)</h3>
+      <ul>
+        <li><strong>74 = Global Passport Ranking 2025 (Arton) <span class="old-print">(printed 67)</span>:</strong> <strong>Arton</strong> → <strong>"Art-on"</strong>—<strong>74</strong> stamps piled up like <strong>art</strong> on your passport pages.</li>
+        <li><strong>68 = Food Security (EIU):</strong> <strong>68</strong>—one step before <strong>69</strong>, right when you're hungry and looking at an empty <strong>food</strong> plate (<strong>68</strong> = <em>"sixty-ate all the food"</em>).</li>
+        <li><strong>53.1 = Food Security Index 2026 Score (<span class="strike-item">Iceland</span> → Switzerland):</strong> <strong>53.1</strong>—a half-and-slightly-more score (just past <strong>53</strong>) after crossing out <strong>Iceland</strong> and writing <strong>Switzerland</strong>.</li>
+        <li><strong>70 = Energy Transition:</strong> <strong>70</strong>—<strong>70</strong> volts/percent of the way through switching bulbs from <strong>energy</strong>-guzzling to <strong>transition</strong> mode.</li>
+        <li><strong>84 = Henley Passport Index 2026 (Previously-81) <span class="old-print">(row 12 printed 81)</span>:</strong> <strong>Henley</strong> → <strong>"Hen-ley"</strong>—trying to sneak a passport past border control like a <strong>hen</strong> trying to look like an eagle at <strong>84</strong>.</li>
+        <li><strong>91 = Corruption Perceptions Index (CPI):</strong> <strong>91</strong>—like a phone battery at <strong>91%</strong> when someone asks if your <strong>perception</strong> of corruption is dropping or holding steady.</li>
+        <li><strong>94 = Sustainable Development Goals (SDG):</strong> <strong>94</strong>—almost <strong>95</strong> on the <strong>Sustainable</strong> checklist, missing the last <strong>6</strong> goals like forgetting to save your file before closing.</li>
+        <li><strong>100 = Global Hunger Index <span class="old-print">(printed 102)</span>:</strong> <strong>100</strong> = a clean <strong>century</strong> mark on the <strong>hunger</strong> chart—hitting a round <strong>100</strong> instead of an outdated <strong>102</strong>.</li>
+        <li><strong>104 = Smart City Index (Delhi):</strong> <strong>104</strong>—a <strong>smart</strong> city in <strong>Delhi</strong> that's <strong>104</strong> degrees hot and still asks <em>"Are you sure you want to restart?"</em></li>
+      </ul>
+
+      <h3>The 116–132 Danger Zone &amp; Bottom Two (157–176)</h3>
+      <ul>
+        <li><strong>116 = World Happiness Report:</strong> <strong>116</strong>—<strong>100</strong> + <strong>16</strong>; trying to stay <strong>happy</strong> at <strong>116</strong> when your battery is at <strong>1%</strong> and nobody brought snacks.</li>
+        <li><strong>120 = Global Livability Index (Delhi):</strong> <strong>120</strong>—<strong>120</strong> minutes just to cross <strong>Delhi</strong> while checking <strong>livability</strong> like <em>"Is this fresh air or barbecue?"</em></li>
+        <li><strong>125 = Global Passport Index 2026 (Global Citizen):</strong> <strong>125</strong> = <strong>5³</strong>—a neat <strong>5 × 5 × 5</strong> cube for <strong>Global Citizen</strong> mobility, yet still needing a visa queue.</li>
+        <li><strong>127 (0.7) = Human Development Report &amp; Global Peace Index <span class="old-print">(printed 130, 0.685)</span>:</strong> <strong>127</strong>—<strong>Peace</strong> at <strong>127</strong> right as <strong>HDI</strong> hits <strong>0.7</strong> (<em>"0.7 unlocked—now leave me in peace"</em>).</li>
+        <li><strong>131 = Global Gender Gap &amp; Women, Peace and Security:</strong> <strong>131</strong> is a <strong>mirror number (palindrome: 1-3-1)</strong>—two <strong>women/gender</strong> indices (<strong>Gender Gap</strong> and <strong>WPS</strong>) standing face-to-face at <strong>131</strong>.</li>
+        <li><strong>132 = Index of Economic Freedom <span class="old-print">(printed 128; Hong Kong struck out)</span>:</strong> <strong>132</strong>—comes <strong>right after 131</strong> (131 → 132), like <strong>economic freedom</strong> stepping in one spot behind gender/WPS.</li>
+        <li><strong>157 ("157st" in sheet) = World Press Freedom Index:</strong> <strong>157</strong>—near the tail of <strong>180</strong> for <strong>press</strong> freedom, where <em>"breaking news"</em> means waiting for the tea break.</li>
+        <li><strong>176 = Environmental Performance Index (EPI):</strong> <strong>176</strong> out of <strong>177</strong> for <strong>environment (EPI)</strong>—one spot above last place, like getting second-last in class and still calling it a podium.</li>
+      </ul>
+    </article>
+  </main>
+
+  <!-- GitHub Save Modal -->
+  <div class="modal-backdrop" id="saveModal" data-ui-control="true">
+    <div class="modal-box">
+      <h3>☁️ Save Board State to GitHub</h3>
+      <label for="ghOwner">GitHub Owner (user or org)</label>
+      <input type="text" id="ghOwner" placeholder="e.g. my-username" />
+      <label for="ghRepo">Repository Name</label>
+      <input type="text" id="ghRepo" placeholder="e.g. study-notes" />
+      <label for="ghPath">File Path in Repo</label>
+      <input type="text" id="ghPath" value="global-reports-actual-values-mnemonics.html" />
+      <label for="ghBranch">Branch</label>
+      <input type="text" id="ghBranch" value="main" />
+      <label for="ghToken">Personal Access Token (contents:write)</label>
+      <input type="password" id="ghToken" placeholder="ghp_..." />
+      <div class="modal-actions">
+        <button type="button" class="tool-btn" id="btnCancelSave" style="background:#888;color:#fff;">Cancel</button>
+        <button type="button" class="tool-btn save-btn" id="btnConfirmSave">Push to GitHub</button>
+      </div>
     </div>
-  </article>
+  </div>
 
-  <!-- Cluster 2 -->
-  <article class="polaroid-card c-yellow">
-    <div class="card-header">
-      <h2 style="color:var(--accent-yellow)">📊 Cluster 2: Economy, Trade, Tech &amp; Governance</h2>
-      <span class="badge">8 Indices</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 Rank</th><th>India's Rank</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Asia Manufacturing Index 2026</strong></td>
-            <td>Dezan Shira &amp; Associates</td>
-            <td>11</td>
-            <td>China</td>
-            <td><span class="rank-pill rank-top">6th</span></td>
-          </tr>
-          <tr>
-            <td><strong>Sustainable Trade Index 2026</strong></td>
-            <td>Hinrich Foundation &amp; IMD</td>
-            <td>30</td>
-            <td>UK</td>
-            <td><span class="rank-pill">21st</span><span class="sub-note">23rd in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Travel &amp; Tourism Dev. Index 2026</strong></td>
-            <td>WEF</td>
-            <td>110</td>
-            <td>Japan</td>
-            <td><span class="rank-pill">31st</span><span class="sub-note">39th in 2024</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Innovation Index 2026</strong></td>
-            <td>WIPO</td>
-            <td>139</td>
-            <td>Switzerland</td>
-            <td><span class="rank-pill">38th</span><span class="sub-note">38th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Network Readiness Index 2025</strong></td>
-            <td>Portulans Institute</td>
-            <td>127</td>
-            <td>US</td>
-            <td><span class="rank-pill">45th</span><span class="sub-note">49th in 2024</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Food Security Index 2022*</strong></td>
-            <td>EIU</td>
-            <td>113</td>
-            <td>Finland</td>
-            <td><span class="rank-pill">68th</span><span class="sub-note">Latest official edition</span></td>
-          </tr>
-          <tr>
-            <td><strong>Corruption Perceptions Index 2025</strong></td>
-            <td>Transparency International</td>
-            <td>182</td>
-            <td>Denmark</td>
-            <td><span class="rank-pill">91st</span><span class="sub-note">96th in 2024; Score: 39</span></td>
-          </tr>
-          <tr>
-            <td><strong>Index of Economic Freedom 2026</strong></td>
-            <td>The Heritage Foundation</td>
-            <td>176 <span class="sub-note">(184 total)</span></td>
-            <td>Singapore</td>
-            <td><span class="rank-pill rank-low">132nd</span><span class="sub-note">128th in 2025; Score: 52.5</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="trap-box">⚠️ <strong>Exam Trap:</strong> EIU has <strong>not</strong> published a 2026 GFSI; ignore the unverified <code>162 / Iceland / 53.1</code> entry from coaching sheets. Also, <strong>Singapore</strong> tops Heritage's Economic Freedom (Hong Kong tops Fraser's).</div>
-  </article>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sketchnote_global_indices_actual_values_v1';
+      const STICKY_COLORS = ['#fff176', '#80deea', '#ffab91', '#c5e1a5', '#f48fb1'];
 
-  <!-- Cluster 3 -->
-  <article class="polaroid-card c-green">
-    <div class="card-header">
-      <h2 style="color:var(--accent-green)">🌱 Cluster 3: Climate, Energy &amp; Environment</h2>
-      <span class="badge">4 Indices</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 Rank</th><th>India's Rank</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Global Climate Risk Index (CRI) 2026</strong></td>
-            <td>Germanwatch</td>
-            <td>—</td>
-            <td>Dominica <span class="sub-note">(Long-term)</span> / St. Vincent <span class="sub-note">(2024)</span></td>
-            <td><span class="rank-pill rank-top">9th</span> <span class="sub-note">(1995–2024)</span><span class="rank-pill">15th</span> <span class="sub-note">(2024 annual)</span></td>
-          </tr>
-          <tr>
-            <td><strong>Climate Change Perf. Index 2027</strong></td>
-            <td>Germanwatch</td>
-            <td>63 + EU</td>
-            <td>Denmark <span class="sub-note">(4th; Top 3 vacant)</span></td>
-            <td><span class="rank-pill">28th</span><span class="sub-note">23rd in 2026; 10th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Energy Transition Index 2026</strong></td>
-            <td>WEF (with Accenture)</td>
-            <td>120</td>
-            <td>Sweden</td>
-            <td><span class="rank-pill">70th</span><span class="sub-note">71st in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Environmental Perf. Index 2026</strong></td>
-            <td>Yale University</td>
-            <td>177</td>
-            <td>Estonia</td>
-            <td><span class="rank-pill rank-low">176th</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </article>
+      let highlightMode = false;
+      let currentHighlightColor = '#fff176';
+      let noteCounter = 0;
 
-  <!-- Cluster 4 -->
-  <article class="polaroid-card c-pink">
-    <div class="card-header">
-      <h2 style="color:var(--accent-pink)">🛡️ Cluster 4: Peace, Power, Security &amp; Press</h2>
-      <span class="badge">6 Indices</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 Rank</th><th>India's Rank</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Asia Power Index 2025</strong></td>
-            <td>Lowy Institute (Sydney)</td>
-            <td>26</td>
-            <td>US</td>
-            <td><span class="rank-pill rank-top">3rd</span><span class="sub-note">3rd in 2024</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Firepower Index 2026</strong></td>
-            <td>Global Firepower</td>
-            <td>145</td>
-            <td>US</td>
-            <td><span class="rank-pill rank-top">4th</span><span class="sub-note">4th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Terrorism Index 2026</strong></td>
-            <td>IEP</td>
-            <td>163</td>
-            <td>Pakistan</td>
-            <td><span class="rank-pill">13th</span><span class="sub-note">14th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Responsible Nations Index 2026</strong></td>
-            <td>World Intellectual Foundation <span class="sub-note">(+ JNU, IIM-M)</span></td>
-            <td>154</td>
-            <td>Singapore</td>
-            <td><span class="rank-pill">16th</span><span class="sub-note">Score: 0.5515</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Peace Index 2026</strong></td>
-            <td>IEP</td>
-            <td>163</td>
-            <td>Iceland</td>
-            <td><span class="rank-pill rank-low">127th</span><span class="sub-note">115th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>World Press Freedom Index 2026</strong></td>
-            <td>Reporters Without Borders</td>
-            <td>180</td>
-            <td>Norway</td>
-            <td><span class="rank-pill rank-low">157th</span><span class="sub-note">151st in 2025</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </article>
+      const statusToast = document.getElementById('statusToast');
+      const btnAddNote = document.getElementById('btnAddNote');
+      const btnHighlight = document.getElementById('btnHighlight');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnSave = document.getElementById('btnSave');
+      const saveModal = document.getElementById('saveModal');
 
-  <!-- Cluster 5 -->
-  <article class="polaroid-card c-purple">
-    <div class="card-header">
-      <h2 style="color:var(--accent-purple)">🧑‍🤝‍🧑 Cluster 5: Human Dev, Society &amp; Gender</h2>
-      <span class="badge">8 Indices</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 Rank</th><th>India's Rank</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Healthcare Service Quality Perception</strong></td>
-            <td>Ipsos</td>
-            <td>32</td>
-            <td>Malaysia</td>
-            <td><span class="rank-pill rank-top">3rd</span></td>
-          </tr>
-          <tr>
-            <td><strong>Commitment to Dev. Index 2025</strong></td>
-            <td>Center for Global Development</td>
-            <td>38</td>
-            <td>Sweden</td>
-            <td><span class="rank-pill">36th</span></td>
-          </tr>
-          <tr>
-            <td><strong>Sustainable Dev. Goals (SDG) 2026</strong></td>
-            <td>UN SDSN</td>
-            <td>167</td>
-            <td>Finland</td>
-            <td><span class="rank-pill">94th</span><span class="sub-note">Score: 68.3</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Hunger Index 2026</strong></td>
-            <td>Welthungerhilfe &amp; Concern Worldwide</td>
-            <td>122</td>
-            <td>24 tied <span class="sub-note">(Armenia 1st A–Z)</span></td>
-            <td><span class="rank-pill">100th</span><span class="sub-note">102nd in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>World Happiness Report 2026</strong></td>
-            <td>Oxford Wellbeing Centre, Gallup &amp; UN SDSN</td>
-            <td>147</td>
-            <td>Finland</td>
-            <td><span class="rank-pill rank-low">116th</span><span class="sub-note">118th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Human Dev. Report (HDI) 2026</strong></td>
-            <td>UNDP</td>
-            <td>193</td>
-            <td>Iceland</td>
-            <td><span class="rank-pill rank-low">127th</span><span class="sub-note">Score: 0.700 (High HD); 130th in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Gender Gap Index 2026</strong></td>
-            <td>WEF</td>
-            <td>145</td>
-            <td>Iceland</td>
-            <td><span class="rank-pill rank-low">131st</span><span class="sub-note">131st in 2025</span></td>
-          </tr>
-          <tr>
-            <td><strong>Women, Peace &amp; Security 2025/26</strong></td>
-            <td>Georgetown Institute (with PRIO)</td>
-            <td>181</td>
-            <td>Denmark</td>
-            <td><span class="rank-pill rank-low">131st</span><span class="sub-note">Score: 0.607</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="hook-box" style="margin-top:10px; margin-bottom:0;">✨ <strong>Milestone:</strong> India entered the <strong>High Human Development</strong> category (0.700) for the first time in HDR 2026!</div>
-  </article>
-
-  <!-- Cluster 6 -->
-  <article class="polaroid-card c-orange">
-    <div class="card-header">
-      <h2 style="color:var(--accent-orange)">🏙️ Cluster 6: City-Specific Rankings</h2>
-      <span class="badge">4 Indices</span>
-    </div>
-    <div class="hook-box">💡 <strong>Memory Hook:</strong> <strong>J–M–D–D</strong> (Jaipur 6, Mangaluru 46, Delhi 104, Delhi 120)</div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Index</th><th>Publisher</th><th>Total</th><th>#1 City</th><th>India's Top City</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>World's Happiest Cities 2026</strong></td>
-            <td>Time Out</td>
-            <td>—</td>
-            <td>Bath (England)</td>
-            <td><span class="rank-pill rank-top">Jaipur – 6th</span></td>
-          </tr>
-          <tr>
-            <td><strong>Numbeo Safety Index 2026</strong></td>
-            <td>Numbeo</td>
-            <td>304</td>
-            <td>Qingdao (China)</td>
-            <td><span class="rank-pill">Mangaluru – 1st in India</span><span class="sub-note">46th globally</span></td>
-          </tr>
-          <tr>
-            <td><strong>Smart City Index 2025</strong></td>
-            <td>IMD</td>
-            <td>146</td>
-            <td>Zurich (Switzerland)</td>
-            <td><span class="rank-pill">Delhi – 104th</span></td>
-          </tr>
-          <tr>
-            <td><strong>Global Livability Index 2026</strong></td>
-            <td>EIU</td>
-            <td>173</td>
-            <td>Copenhagen (Denmark)</td>
-            <td><span class="rank-pill rank-low">Delhi – 120th</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </article>
-
-  <!-- Master #1 Country Shortcuts Card -->
-  <article class="polaroid-card c-yellow">
-    <div class="card-header">
-      <h2 style="color:var(--accent-yellow)">🏆 Top (#1) Country Shortcuts</h2>
-      <span class="badge">Nordic Default Rule</span>
-    </div>
-    <ul class="shortcut-list">
-      <li><span class="hl-c">Iceland (3):</span> Peace, Gender Gap, HDI</li>
-      <li><span class="hl-c">Denmark (3 + 1 city):</span> CPI, CCPI (4th), Women Peace &amp; Security + <em>Copenhagen</em> (Livability)</li>
-      <li><span class="hl-c">Sweden (3):</span> Energy Transition, Commitment to Dev, Global Citizen Passport</li>
-      <li><span class="hl-c">Finland (3):</span> SDG, Happiness, Food Security</li>
-      <li><span class="hl-c">Norway (1):</span> Press Freedom</li>
-      <li><span class="hl-g">US (3):</span> Asia Power, Firepower, Network Readiness</li>
-      <li><span class="hl-g">Singapore (3):</span> Henley Passport, Responsible Nations, Economic Freedom</li>
-      <li><span class="hl-g">Switzerland (2):</span> Innovation, <em>Zurich</em> (Smart City)</li>
-      <li><span class="hl-o">7 Outliers:</span> <strong>Malaysia</strong> (Healthcare), <strong>Japan</strong> (Travel &amp; Tourism), <strong>Estonia</strong> (EPI), <strong>Pakistan</strong> (Terrorism), <strong>China</strong> (Asia Mfg + Qingdao Safety), <strong>UAE</strong> (Arton Passport), <strong>UK</strong> (Sustainable Trade + Bath Happiest City)</li>
-      <li><span class="hl-p">2 Special Cases:</span> <strong>Global Hunger</strong> (24 tied; Armenia 1st A–Z), <strong>Climate Risk</strong> (Dominica long-term / St. Vincent 2024)</li>
-    </ul>
-  </article>
-
-</main>
-
-<!-- Container for persisted sticky notes -->
-<div id="sticky-container"></div>
-
-<script>
-(function() {
-  const STORAGE_KEY = 'sketchnote_reports_indices_2026_v1';
-  const stickyContainer = document.getElementById('sticky-container');
-  const btnAddNote = document.getElementById('btn-add-note');
-  const btnHighlight = document.getElementById('btn-highlight');
-  const hlColorsBar = document.getElementById('hl-colors');
-  const btnCopy = document.getElementById('btn-copy');
-  const btnSave = document.getElementById('btn-save');
-
-  let highlightMode = false;
-  let currentHlColor = '#ffd166';
-  const NOTE_COLORS = ['#fff3b0', '#ffd6e0', '#c8f7dc', '#cdeaff', '#e8d5ff'];
-
-  // Contrast helper for auto-contrast text color
-  function getContrastColor(hex) {
-    const c = hex.replace('#', '');
-    const r = parseInt(c.substr(0,2), 16);
-    const g = parseInt(c.substr(2,2), 16);
-    const b = parseInt(c.substr(4,2), 16);
-    const yiq = ((r*299)+(g*587)+(b*114))/1000;
-    return yiq >= 128 ? '#111111' : '#ffffff';
-  }
-
-  // Save sticky notes to localStorage
-  function persistNotes() {
-    const notes = [];
-    document.querySelectorAll('.sticky-note').forEach(el => {
-      notes.push({
-        id: el.dataset.id,
-        left: el.style.left,
-        top: el.style.top,
-        width: el.style.width,
-        height: el.style.height,
-        bg: el.style.backgroundColor || '#fff3b0',
-        text: el.querySelector('.sticky-body').innerText
-      });
-    });
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch(e) {}
-  }
-
-  // Create a draggable, resizable sticky note
-  function createStickyNote(data = {}) {
-    const note = document.createElement('div');
-    note.className = 'sticky-note';
-    note.dataset.id = data.id || ('note_' + Date.now() + '_' + Math.random().toString(36).slice(2,6));
-    note.style.left = data.left || (window.scrollX + 60 + Math.floor(Math.random()*80)) + 'px';
-    note.style.top = data.top || (window.scrollY + 100 + Math.floor(Math.random()*60)) + 'px';
-    if (data.width) note.style.width = data.width;
-    if (data.height) note.style.height = data.height;
-    note.style.backgroundColor = data.bg || '#fff3b0';
-
-    const header = document.createElement('div');
-    header.className = 'sticky-header';
-
-    const colorsDiv = document.createElement('div');
-    colorsDiv.className = 'sticky-colors';
-    NOTE_COLORS.forEach(col => {
-      const dot = document.createElement('span');
-      dot.className = 'sticky-dot';
-      dot.style.background = col;
-      dot.addEventListener('click', (e) => {
-        e.stopPropagation();
-        note.style.backgroundColor = col;
-        persistNotes();
-      });
-      colorsDiv.appendChild(dot);
-    });
-
-    const delBtn = document.createElement('button');
-    delBtn.className = 'sticky-del';
-    delBtn.textContent = '×';
-    delBtn.title = 'Delete note';
-    delBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      note.remove();
-      persistNotes();
-    });
-
-    header.appendChild(colorsDiv);
-    header.appendChild(delBtn);
-
-    const body = document.createElement('div');
-    body.className = 'sticky-body';
-    body.contentEditable = 'true';
-    body.innerText = data.text || 'Type your note here...';
-    body.addEventListener('input', persistNotes);
-
-    note.appendChild(header);
-    note.appendChild(body);
-    stickyContainer.appendChild(note);
-
-    // Drag logic
-    let isDragging = false, startX, startY, origLeft, origTop;
-    header.addEventListener('mousedown', (e) => {
-      if (e.target.classList.contains('sticky-dot') || e.target.classList.contains('sticky-del')) return;
-      isDragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      origLeft = parseInt(note.style.left, 10) || 0;
-      origTop = parseInt(note.style.top, 10) || 0;
-      document.addEventListener('mousemove', onDrag);
-      document.addEventListener('mouseup', stopDrag);
-    });
-    function onDrag(e) {
-      if (!isDragging) return;
-      note.style.left = (origLeft + e.clientX - startX) + 'px';
-      note.style.top = (origTop + e.clientY - startY) + 'px';
-    }
-    function stopDrag() {
-      isDragging = false;
-      document.removeEventListener('mousemove', onDrag);
-      document.removeEventListener('mouseup', stopDrag);
-      persistNotes();
-    }
-
-    // Resize observer
-    note.addEventListener('mouseup', persistNotes);
-    return note;
-  }
-
-  // Smart Hydration: Load from localStorage, or hydrate static notes already in DOM
-  function hydrateNotes() {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-    if (saved && Array.isArray(saved) && saved.length > 0) {
-      stickyContainer.innerHTML = '';
-      saved.forEach(n => createStickyNote(n));
-    } else {
-      const domNotes = Array.from(document.querySelectorAll('.sticky-note'));
-      if (domNotes.length > 0) {
-        const extracted = domNotes.map(el => ({
-          id: el.dataset.id,
-          left: el.style.left,
-          top: el.style.top,
-          width: el.style.width,
-          height: el.style.height,
-          bg: el.style.backgroundColor || '#fff3b0',
-          text: el.querySelector('.sticky-body') ? el.querySelector('.sticky-body').innerText : ''
-        }));
-        stickyContainer.innerHTML = '';
-        extracted.forEach(n => createStickyNote(n));
-        persistNotes();
+      function showToast(msg, duration = 2200) {
+        statusToast.textContent = msg;
+        if (duration > 0) {
+          clearTimeout(showToast._timer);
+          showToast._timer = setTimeout(() => {
+            if (statusToast.textContent === msg) statusToast.textContent = '';
+          }, duration);
+        }
       }
-    }
-  }
 
-  btnAddNote.addEventListener('click', () => {
-    const n = createStickyNote({ text: '' });
-    n.querySelector('.sticky-body').focus();
-    persistNotes();
-  });
-
-  // Highlighter Tool
-  btnHighlight.addEventListener('click', () => {
-    highlightMode = !highlightMode;
-    btnHighlight.classList.toggle('active', highlightMode);
-    hlColorsBar.classList.toggle('show', highlightMode);
-    document.body.classList.toggle('highlight-mode', highlightMode);
-  });
-
-  document.querySelectorAll('.hl-swatch').forEach(sw => {
-    sw.addEventListener('click', () => {
-      document.querySelectorAll('.hl-swatch').forEach(s => s.classList.remove('selected'));
-      sw.classList.add('selected');
-      currentHlColor = sw.dataset.color;
-    });
-  });
-
-  document.addEventListener('mouseup', () => {
-    if (!highlightMode) return;
-    const sel = window.getSelection();
-    if (!sel || sel.isCollapsed) return;
-    const range = sel.getRangeAt(0);
-    const common = range.commonAncestorContainer;
-    const el = common.nodeType === 1 ? common : common.parentElement;
-    if (!el || el.closest('#action-bar') || el.closest('.sticky-note')) return;
-
-    try {
-      const mark = document.createElement('mark');
-      mark.className = 'user-hl';
-      mark.style.backgroundColor = currentHlColor;
-      mark.style.color = getContrastColor(currentHlColor);
-      mark.title = 'Click to remove highlight';
-      range.surroundContents(mark);
-      sel.removeAllRanges();
-    } catch (err) {
-      // Cross-element selection fallback
-      sel.removeAllRanges();
-    }
-  });
-
-  // Click highlight to undo
-  document.addEventListener('click', (e) => {
-    if (e.target.classList && e.target.classList.contains('user-hl')) {
-      const mark = e.target;
-      const parent = mark.parentNode;
-      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
-      parent.removeChild(mark);
-      parent.normalize();
-    }
-  });
-
-  // Clean Markdown Copy Tool
-  function tableToMarkdown(table) {
-    const rows = Array.from(table.querySelectorAll('tr'));
-    if (!rows.length) return '';
-    const lines = [];
-    rows.forEach((tr, idx) => {
-      const cells = Array.from(tr.querySelectorAll('th, td')).map(td =>
-        td.innerText.replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|')
-      );
-      lines.push('| ' + cells.join(' | ') + ' |');
-      if (idx === 0) {
-        lines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+      function getContrastTextColor(bgColor) {
+        let r = 255, g = 255, b = 118;
+        if (!bgColor) return '#111111';
+        bgColor = bgColor.trim();
+        if (bgColor.startsWith('#')) {
+          let hex = bgColor.slice(1);
+          if (hex.length === 3) {
+            hex = hex.split('').map(c => c + c).join('');
+          }
+          if (hex.length >= 6) {
+            r = parseInt(hex.slice(0, 2), 16);
+            g = parseInt(hex.slice(2, 4), 16);
+            b = parseInt(hex.slice(4, 6), 16);
+          }
+        } else {
+          const m = bgColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+          if (m) {
+            r = parseInt(m[1], 10);
+            g = parseInt(m[2], 10);
+            b = parseInt(m[3], 10);
+          }
+        }
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 145 ? '#111111' : '#f8f8f8';
       }
-    });
-    return lines.join('\n');
-  }
 
-  function extractBoardMarkdown() {
-    const md = [];
-    const title = document.querySelector('.board-header h1')?.innerText.trim() || 'Shortnotes';
-    md.push(`# ${title}\n`);
-
-    // Ultra-Short Revision Sheet
-    const ultra = document.getElementById('ultra-short-sheet');
-    if (ultra) {
-      md.push('## Ultra-Short Revision Sheet');
-      ultra.querySelectorAll('.ultra-box').forEach(box => {
-        const h3 = box.querySelector('h3')?.innerText.trim();
-        if (h3) md.push(`\n### ${h3}`);
-        box.querySelectorAll('li').forEach(li => {
-          md.push(`- ${li.innerText.replace(/\s+/g, ' ').trim()}`);
+      document.querySelectorAll('.palette-swatch').forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('.palette-swatch').forEach(s => s.classList.remove('selected'));
+          swatch.classList.add('selected');
+          currentHighlightColor = swatch.getAttribute('data-hl-color') || '#fff176';
         });
       });
-      md.push('');
-    }
 
-    // Polaroid Cards
-    document.querySelectorAll('.polaroid-card').forEach(card => {
-      const h2 = card.querySelector('.card-header h2')?.innerText.trim();
-      if (h2) md.push(`## ${h2}`);
-
-      card.querySelectorAll('.hook-box, .trap-box').forEach(box => {
-        md.push(`> ${box.innerText.replace(/\s+/g, ' ').trim()}`);
+      btnHighlight.addEventListener('click', () => {
+        highlightMode = !highlightMode;
+        btnHighlight.classList.toggle('active', highlightMode);
+        document.body.classList.toggle('highlight-mode-active', highlightMode);
+        showToast(highlightMode ? 'Highlight mode ON: select text; click highlight to undo' : 'Highlight mode OFF');
       });
 
-      card.querySelectorAll('table').forEach(tbl => {
-        md.push('\n' + tableToMarkdown(tbl) + '\n');
+      document.addEventListener('mouseup', () => {
+        if (!highlightMode) return;
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+        const range = selection.getRangeAt(0);
+        const container = range.commonAncestorContainer.nodeType === 1
+          ? range.commonAncestorContainer
+          : range.commonAncestorContainer.parentElement;
+        if (!container || container.closest('[data-ui-control="true"]') || container.closest('.sticky-note')) {
+          return;
+        }
+        const span = document.createElement('span');
+        span.className = 'user-highlight';
+        span.style.backgroundColor = currentHighlightColor;
+        span.style.color = getContrastTextColor(currentHighlightColor);
+        try {
+          range.surroundContents(span);
+          selection.removeAllRanges();
+          persistLocalState();
+        } catch (err) {
+          showToast('Select text within a single block to highlight');
+        }
       });
 
-      const listItems = card.querySelectorAll('ul.shortcut-list li');
-      if (listItems.length) {
-        listItems.forEach(li => md.push(`- ${li.innerText.replace(/\s+/g, ' ').trim()}`));
-        md.push('');
+      document.addEventListener('click', (e) => {
+        const hl = e.target.closest('.user-highlight');
+        if (!hl) return;
+        const parent = hl.parentNode;
+        while (hl.firstChild) {
+          parent.insertBefore(hl.firstChild, hl);
+        }
+        parent.removeChild(hl);
+        parent.normalize();
+        persistLocalState();
+      });
+
+      function createStickyNote({ id, left, top, width, height, color, text } = {}) {
+        noteCounter += 1;
+        const noteId = id || `sticky-${Date.now()}-${noteCounter}`;
+        const bg = color || STICKY_COLORS[(noteCounter - 1) % STICKY_COLORS.length];
+        const fg = getContrastTextColor(bg);
+
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        note.id = noteId;
+        note.style.backgroundColor = bg;
+        note.style.color = fg;
+        note.style.left = left || `${Math.max(24, window.scrollX + 70 + ((noteCounter * 28) % 240))}px`;
+        note.style.top = top || `${Math.max(100, window.scrollY + 120 + ((noteCounter * 24) % 200))}px`;
+        if (width) note.style.width = width;
+        if (height) note.style.height = height;
+
+        const header = document.createElement('div');
+        header.className = 'sticky-header';
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'sticky-colors';
+        STICKY_COLORS.forEach(c => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'sticky-dot';
+          dot.style.backgroundColor = c;
+          dot.title = 'Note color';
+          dot.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            note.style.backgroundColor = c;
+            const nextFg = getContrastTextColor(c);
+            note.style.color = nextFg;
+            textarea.style.color = nextFg;
+            persistLocalState();
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'sticky-close';
+        closeBtn.textContent = '✕';
+        closeBtn.title = 'Delete note';
+        closeBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          note.remove();
+          persistLocalState();
+        });
+
+        header.appendChild(dotsWrap);
+        header.appendChild(closeBtn);
+
+        const textarea = document.createElement('textarea');
+        textarea.className = 'sticky-body';
+        textarea.style.color = fg;
+        textarea.placeholder = 'Jot a quick trick or PYQ note...';
+        textarea.value = text || '';
+        textarea.addEventListener('input', () => persistLocalState());
+
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        header.addEventListener('mousedown', (e) => {
+          if (e.target.closest('button')) return;
+          isDragging = true;
+          note.style.zIndex = String(Date.now() % 8000 + 1000);
+          const rect = note.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const nextLeft = Math.max(4, e.clientX - offsetX + window.scrollX);
+          const nextTop = Math.max(4, e.clientY - offsetY + window.scrollY);
+          note.style.left = `${nextLeft}px`;
+          note.style.top = `${nextTop}px`;
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isDragging) {
+            isDragging = false;
+            persistLocalState();
+          }
+        });
+
+        const resizeObserver = new ResizeObserver(() => {
+          persistLocalState();
+        });
+        resizeObserver.observe(note);
+
+        note.appendChild(header);
+        note.appendChild(textarea);
+        document.body.appendChild(note);
+        return note;
       }
-    });
 
-    // User Sticky Notes
-    const notes = Array.from(document.querySelectorAll('.sticky-note .sticky-body'))
-      .map(b => b.innerText.trim())
-      .filter(Boolean);
-    if (notes.length) {
-      md.push('## User Sticky Notes');
-      notes.forEach((txt, i) => md.push(`${i + 1}. ${txt.replace(/\n+/g, ' ')}`));
-    }
+      btnAddNote.addEventListener('click', () => {
+        createStickyNote({});
+        persistLocalState();
+        showToast('Sticky note added');
+      });
 
-    return md.join('\n').trim();
-  }
+      function tableToMarkdown(table) {
+        const rows = Array.from(table.querySelectorAll('tr'));
+        if (!rows.length) return '';
+        const matrix = rows.map(tr =>
+          Array.from(tr.querySelectorAll('th, td')).map(cell =>
+            cell.innerText.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
+          )
+        );
+        const colCount = Math.max(...matrix.map(r => r.length));
+        const normalized = matrix.map(r => {
+          while (r.length < colCount) r.push('');
+          return r;
+        });
+        const header = `| ${normalized[0].join(' | ')} |`;
+        const divider = `| ${normalized[0].map(() => '---').join(' | ')} |`;
+        const bodyRows = normalized.slice(1).map(r => `| ${r.join(' | ')} |`);
+        return [header, divider, ...bodyRows].join('\n');
+      }
 
-  btnCopy.addEventListener('click', () => {
-    const text = extractBoardMarkdown();
-    const finish = () => {
-      const orig = btnCopy.innerText;
-      btnCopy.innerText = '✅ COPIED!';
-      setTimeout(() => { btnCopy.innerText = orig; }, 2000);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
-    } else {
-      fallbackCopy(text, finish);
-    }
-  });
+      function buildMarkdownExport() {
+        const lines = [];
+        const h1 = document.querySelector('.board-header h1');
+        if (h1) lines.push(`# ${h1.innerText.trim()}\n`);
 
-  function fallbackCopy(text, cb) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch(e) {}
-    ta.remove();
-    cb();
-  }
+        const revSection = document.getElementById('ultra-short-revision-sheet');
+        if (revSection) {
+          const revTitle = revSection.querySelector('h2');
+          if (revTitle) lines.push(`## ${revTitle.innerText.trim()}\n`);
+          revSection.querySelectorAll('.rev-box').forEach(box => {
+            const bTitle = box.querySelector('h3');
+            if (bTitle) lines.push(`### ${bTitle.innerText.trim()}`);
+            box.querySelectorAll('li').forEach(li => {
+              lines.push(`- ${li.innerText.replace(/\s+/g, ' ').trim()}`);
+            });
+            lines.push('');
+          });
+        }
 
-  // Clone-Save Mechanism (clean DOM export without breaking live listeners)
-  btnSave.addEventListener('click', () => {
-    persistNotes();
-    const clone = document.documentElement.cloneNode(true);
-    const uiBar = clone.querySelector('#action-bar');
-    if (uiBar) uiBar.remove();
-    clone.querySelectorAll('body').forEach(b => b.classList.remove('highlight-mode'));
+        document.querySelectorAll('.polaroid-card').forEach(card => {
+          const cTitle = card.querySelector('h2');
+          if (cTitle) lines.push(`## ${cTitle.innerText.trim()}\n`);
 
-    const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
-    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'global-reports-indices-2026-sketchnote.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+          Array.from(card.children).forEach(child => {
+            if (child.classList.contains('card-tape') || child.tagName === 'H2') return;
+            if (child.classList.contains('callout-box')) {
+              lines.push(`> ${child.innerText.replace(/\s+/g, ' ').trim()}\n`);
+            } else if (child.tagName === 'H3') {
+              lines.push(`### ${child.innerText.trim()}`);
+            } else if (child.tagName === 'UL') {
+              child.querySelectorAll(':scope > li').forEach(li => {
+                lines.push(`- ${li.innerText.replace(/\s+/g, ' ').trim()}`);
+              });
+              lines.push('');
+            } else if (child.classList.contains('table-wrap')) {
+              const tbl = child.querySelector('table');
+              if (tbl) lines.push(tableToMarkdown(tbl) + '\n');
+            }
+          });
+        });
 
-    const orig = btnSave.innerText;
-    btnSave.innerText = '✅ SAVED!';
-    setTimeout(() => { btnSave.innerText = orig; }, 2000);
-  });
+        const stickies = Array.from(document.querySelectorAll('.sticky-note'));
+        if (stickies.length) {
+          lines.push('## User Sticky Notes\n');
+          stickies.forEach((note, idx) => {
+            const bodyText = (note.querySelector('.sticky-body')?.value || '').trim();
+            if (bodyText) {
+              lines.push(`- Note ${idx + 1}: ${bodyText.replace(/\n+/g, ' / ')}`);
+            }
+          });
+          lines.push('');
+        }
 
-  hydrateNotes();
-})();
-</script>
+        return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(() => fallbackTextareaCopy(text));
+        }
+        return Promise.resolve(fallbackTextareaCopy(text));
+      }
+
+      function fallbackTextareaCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      btnCopy.addEventListener('click', () => {
+        const md = buildMarkdownExport();
+        copyTextWithFallback(md).then(() => {
+          const orig = btnCopy.textContent;
+          btnCopy.textContent = '✅ COPIED!';
+          showToast('Copied Markdown notes to clipboard');
+          setTimeout(() => {
+            btnCopy.textContent = orig;
+          }, 2000);
+        });
+      });
+
+      function persistLocalState() {
+        try {
+          const stickies = Array.from(document.querySelectorAll('.sticky-note')).map(note => ({
+            id: note.id,
+            left: note.style.left,
+            top: note.style.top,
+            width: note.style.width,
+            height: note.style.height,
+            color: note.style.backgroundColor,
+            text: note.querySelector('.sticky-body')?.value || ''
+          }));
+          const highlights = Array.from(document.querySelectorAll('.user-highlight')).map((hl, idx) => {
+            hl.dataset.hlIdx = String(idx);
+            return {
+              idx,
+              bg: hl.style.backgroundColor,
+              fg: hl.style.color,
+              text: hl.textContent
+            };
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ stickies, highlights }));
+        } catch (e) {
+          // Ignore storage quota issues
+        }
+      }
+
+      function hydrateFromStorageOrDom() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.stickies)) {
+            parsed.stickies.forEach(s => {
+              if (!document.getElementById(s.id)) {
+                createStickyNote(s);
+              }
+            });
+          }
+        } catch (e) {
+          // Fallback cleanly to static DOM
+        }
+      }
+
+      function buildCleanCloneHtml() {
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelectorAll('[data-ui-control="true"], .modal-backdrop').forEach(el => el.remove());
+        document.querySelectorAll('.sticky-note').forEach(liveNote => {
+          const clonedNote = docClone.getElementById(liveNote.id);
+          if (clonedNote) {
+            const liveTa = liveNote.querySelector('.sticky-body');
+            const clonedTa = clonedNote.querySelector('.sticky-body');
+            if (liveTa && clonedTa) {
+              clonedTa.textContent = liveTa.value;
+            }
+          }
+        });
+        return '<!DOCTYPE html>\n' + docClone.outerHTML;
+      }
+
+      function toBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      btnSave.addEventListener('click', () => {
+        saveModal.classList.add('open');
+      });
+
+      document.getElementById('btnCancelSave').addEventListener('click', () => {
+        saveModal.classList.remove('open');
+      });
+
+      document.getElementById('btnConfirmSave').addEventListener('click', async () => {
+        const owner = document.getElementById('ghOwner').value.trim();
+        const repo = document.getElementById('ghRepo').value.trim();
+        const filePath = document.getElementById('ghPath').value.trim();
+        const branch = document.getElementById('ghBranch').value.trim() || 'main';
+        const token = document.getElementById('ghToken').value.trim();
+
+        if (!owner || !repo || !filePath || !token) {
+          showToast('Fill owner, repo, path, and token');
+          return;
+        }
+
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+        const headers = {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        try {
+          showToast('Checking existing file on GitHub...', 0);
+          let sha = null;
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+          if (getRes.ok) {
+            const getData = await getRes.json();
+            sha = getData.sha || null;
+          }
+
+          const cleanHtml = buildCleanCloneHtml();
+          const payload = {
+            message: `Update Global Reports & Indices (actual margin values) sketchnote (${new Date().toISOString()})`,
+            content: toBase64Utf8(cleanHtml),
+            branch
+          };
+          if (sha) payload.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(payload)
+          });
+
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `HTTP ${putRes.status}`);
+          }
+
+          saveModal.classList.remove('open');
+          showToast('☁️ Saved cleanly to GitHub!');
+        } catch (err) {
+          showToast(`Save failed: ${err.message}`, 4000);
+        }
+      });
+
+      hydrateFromStorageOrDom();
+    })();
+  </script>
 </body>
 </html>
