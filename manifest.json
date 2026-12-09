@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796699489879,
+  "timestamp": 1796791896565,
   "weekly": [
     "05102026-11102026.html",
     "12102026-18102026.html",
@@ -20,6 +20,10 @@
     "September_odisha.html"
   ],
   "shortnotes": [
+    {
+      "subject": "Current",
+      "filename": "indices.html"
+    },
     {
       "subject": "Economy",
       "filename": "Budget.html"
