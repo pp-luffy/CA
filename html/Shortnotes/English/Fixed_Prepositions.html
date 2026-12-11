@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixed Prepositions Master Board — SSC CGL &amp; OPSC ASO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #1a1a1a;
+      --bg-card: #242424;
+      --bg-card-alt: #292929;
+      --text-main: #f0f0f0;
+      --text-muted: #bdbdbd;
+      --border-sketch: #484848;
+      --accent-amber: #ffbe3b;
+      --accent-cyan: #4dd0e1;
+      --accent-pink: #ff7eb6;
+      --accent-mint: #7afcff;
+      --accent-lime: #b9f6ca;
+      --accent-coral: #ff8a65;
+      --accent-lavender: #ce93d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      padding: 88px 20px 64px;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(77, 208, 225, 0.06), transparent 34%),
+        radial-gradient(circle at 82% 24%, rgba(255, 190, 59, 0.06), transparent 36%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: 'Patrick Hand', 'Kalam', cursive, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(28, 28, 28, 0.95);
+      border: 2px solid #5a5a5a;
+      border-radius: 16px 12px 18px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      max-width: 96vw;
+    }
+
+    .action-btn {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+      background: #2f2f2f;
+      border: 1.5px solid #666;
+      border-radius: 10px 13px 9px 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px) rotate(-0.5deg);
+      background: #3a3a3a;
+      border-color: var(--accent-cyan);
+    }
+
+    .action-btn.active {
+      background: var(--accent-amber);
+      color: #161616;
+      border-color: var(--accent-amber);
+    }
+
+    .board-container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .board-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      border: 2px dashed #555;
+      border-radius: 22px 16px 24px 18px;
+      background: rgba(34, 34, 34, 0.85);
+    }
+
+    .board-header h1 {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      margin: 0 0 6px;
+      color: var(--accent-amber);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .board-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Ultra-Short Revision Sheet */
+    .quick-revision-sheet {
+      background: #21262b;
+      border: 2.5px solid var(--accent-cyan);
+      border-radius: 18px 24px 16px 22px;
+      padding: 18px 22px;
+      margin-bottom: 30px;
+      box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(77, 208, 225, 0.2);
+    }
+
+    .quick-revision-sheet h2 {
+      font-family: 'Kalam', cursive, sans-serif;
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .qr-box {
+      background: #191d21;
+      border: 1.5px dashed #4a6572;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.96rem;
+    }
+
+    .qr-box strong.qr-label {
+      display: block;
+      color: var(--accent-mint);
+      margin-bottom: 4px;
+      font-size: 1.02rem;
+    }
+
+    /* Masonry / Polaroid Board */
+    .polaroid-grid {
+      column-count: 3;
+      column-gap: 22px;
+    }
+
+    @media (max-width: 1120px) {
+      .polaroid-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .polaroid-grid {
+        column-count: 1;
+      }
+    }
+
+    .polaroid-card {
+      break-inside: avoid;
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-sketch);
+      border-bottom-width: 14px;
+      border-radius: 16px 20px 15px 22px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .polaroid-card:nth-child(odd) {
+      transform: rotate(-0.45deg);
+    }
+
+    .polaroid-card:nth-child(even) {
+      transform: rotate(0.45deg);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      border-color: var(--accent-amber);
+    }
+
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-pink);
+      border: 2px solid #111;
+      position: absolute;
+      top: 9px;
+      right: 12px;
+      box-shadow: 0 0 8px rgba(255, 126, 182, 0.6);
+    }
+
+    .card-title {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.38rem;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed #4a4a4a;
+      color: var(--accent-amber);
+    }
+
+    .sub-group {
+      margin-bottom: 12px;
+    }
+
+    .sub-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-heading {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.06rem;
+      color: var(--accent-cyan);
+      margin: 6px 0 4px;
+    }
+
+    ul.note-list {
+      margin: 4px 0 8px;
+      padding-left: 20px;
+    }
+
+    ul.note-list li {
+      margin-bottom: 5px;
+    }
+
+    .hi-yellow {
+      color: #ffd54f;
+      font-weight: 700;
+    }
+
+    .hi-cyan {
+      color: #4dd0e1;
+      font-weight: 700;
+    }
+
+    .hi-pink {
+      color: #ff80ab;
+      font-weight: 700;
+    }
+
+    .hi-green {
+      color: #a5d6a7;
+      font-weight: 700;
+    }
+
+    .trap-box {
+      background: #2f2224;
+      border-left: 4px solid var(--accent-pink);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .tip-box {
+      background: #1f2b27;
+      border-left: 4px solid var(--accent-lime);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Full-width Contrasting Pairs Card */
+    .full-span-card {
+      column-span: all;
+      background: var(--bg-card-alt);
+      border: 2px solid var(--accent-lavender);
+      border-bottom-width: 14px;
+      border-radius: 18px 14px 20px 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table.contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    table.contrast-table th,
+    table.contrast-table td {
+      border: 1px solid #454545;
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.contrast-table th {
+      background: #322938;
+      color: var(--accent-lavender);
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.05rem;
+    }
+
+    table.contrast-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Highlighter */
+    body.highlighter-active {
+      cursor: text;
+    }
+
+    .sketchnote-highlight {
+      border-radius: 4px;
+      padding: 1px 3px;
+      cursor: pointer;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .sketchnote-highlight:hover {
+      outline: 1.5px dashed #ffffff;
+    }
+
+    /* Sticky Notes */
+    .sticky-note {
+      position: absolute;
+      min-width: 210px;
+      min-height: 150px;
+      width: 240px;
+      height: 170px;
+      background: #ffe066;
+      color: #181818;
+      border-radius: 4px 14px 12px 6px;
+      box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.6);
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      resize: both;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .sticky-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: rgba(0, 0, 0, 0.12);
+      cursor: move;
+      user-select: none;
+      gap: 6px;
+    }
+
+    .sticky-colors {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sticky-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #222;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sticky-delete {
+      background: transparent;
+      border: none;
+      color: #181818;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .sticky-body {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #181818;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 17px;
+      line-height: 1.35;
+      padding: 8px 10px;
+      resize: none;
+      outline: none;
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #232323;
+      color: var(--accent-lime);
+      border: 1.5px solid var(--accent-lime);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 15px;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="action-bar" id="actionBar">
+    <button type="button" class="action-btn" id="btnAddNote" title="Add a draggable sticky note">📝 ADD NOTES</button>
+    <button type="button" class="action-btn" id="btnHighlight" title="Toggle highlighter mode; click any highlight to remove">🖍️ HIGHLIGHT</button>
+    <button type="button" class="action-btn" id="btnCopy" title="Copy all shortnotes as Markdown">📋 COPY</button>
+    <button type="button" class="action-btn" id="btnSave" title="Save state locally and export clean DOM">☁️ SAVE</button>
+  </div>
+
+  <div class="status-toast" id="statusToast">Saved</div>
+
+  <div class="board-container" id="boardContainer">
+    <header class="board-header">
+      <h1>📌 Fixed Prepositions — Complete Exam Board</h1>
+      <p>SSC CGL &amp; OPSC ASO High-Yield Reference • Grouped by Logic, Contrasts &amp; Zero-Preposition Traps • Zero Omissions</p>
+    </header>
+
+    <!-- STEP 3: ULTRA-SHORT QUICK REVISION SHEET -->
+    <section class="quick-revision-sheet" id="ultraShortRevision">
+      <h2>⚡ Ultra-Short Quick Revision Sheet (At-a-Glance)</h2>
+      <div class="qr-grid">
+        <div class="qr-box">
+          <strong class="qr-label">1. Top Reflex Killers</strong>
+          <span><span class="hi-pink">married to</span> (not <em>with</em>) • <span class="hi-pink">senior/inferior/prefer ... to</span> (not <em>than</em>) • <span class="hi-pink">cope with</span> (not <em>cope up with</em>) • <span class="hi-pink">abide by</span> (rules) • <span class="hi-pink">assent to</span> (consent)</span>
+        </div>
+        <div class="qr-box">
+          <strong class="qr-label">2. Gerund (<code>verb-ing</code>) Traps</strong>
+          <span>After <span class="hi-cyan">to</span> in: <em>accustomed to, addicted to, averse to, used to, look forward to, with a view to, committed/dedicated/devoted/given/opposed to</em>. Also after <span class="hi-cyan">abstain/refrain/prevent/prohibit/deter from</span> &amp; <span class="hi-cyan">capable of / insist on</span>.</span>
+        </div>
+        <div class="qr-box">
+          <strong class="qr-label">3. Person vs. Thing / Cause</strong>
+          <span><span class="hi-yellow">Angry/annoyed/vexed</span>: <em>with</em> person, <em>at</em> thing/situation. <span class="hi-yellow">Agree</span>: <em>with</em> person, <em>to</em> proposal, <em>on</em> matter. <span class="hi-yellow">Die</span>: <em>of</em> disease/hunger, <em>from</em> overwork/wound, <em>for</em> cause. <span class="hi-yellow">Part</span>: <em>from</em> person, <em>with</em> thing/money.</span>
+        </div>
+        <div class="qr-box">
+          <strong class="qr-label">4. Zero-Preposition (Active Voice)</strong>
+          <span>No preposition after: <em>discuss, describe, order, request, reach, resemble, emphasize/stress, comprise, investigate, attack/invade, violate/obey, await</em>; <em>marry</em> (active: no prep; passive: <em>married to</em>).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: POLAROID / MASONRY BOARD -->
+    <main class="polaroid-grid" id="polaroidBoard">
+
+      <!-- CARD 1: TO -->
+      <article class="polaroid-card" id="card-to">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">1. Preposition: <code>TO</code> — Direction, Attachment, Consent, Comparison &amp; Consequence</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Consent &amp; Compliance</h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">assent to</span></li>
+            <li><span class="hi-yellow">accede to</span></li>
+            <li><span class="hi-yellow">consent to</span></li>
+            <li><span class="hi-yellow">agree to</span> (a proposal)</li>
+            <li><span class="hi-yellow">submit to</span></li>
+            <li><span class="hi-yellow">yield to</span></li>
+            <li><span class="hi-yellow">succumb to</span></li>
+            <li><span class="hi-yellow">adhere to</span></li>
+            <li><span class="hi-yellow">conform to</span></li>
+            <li><span class="hi-yellow">stick to</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Comparison &amp; Rank</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">senior to</span> — Senior <em>to</em> me (Never <em>than</em>).</li>
+            <li><span class="hi-cyan">junior to</span></li>
+            <li><span class="hi-cyan">superior to</span></li>
+            <li><span class="hi-cyan">inferior to</span></li>
+            <li><span class="hi-cyan">prior to</span> — Prior <em>to</em> retirement (Never <em>than</em>).</li>
+            <li><span class="hi-cyan">posterior to</span></li>
+            <li><span class="hi-cyan">prefer [A] to [B]</span> — Prefer tea <em>to</em> coffee (Never <em>than</em>).</li>
+            <li><span class="hi-cyan">preferable to</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Direction &amp; Relation</h4>
+          <ul class="note-list">
+            <li><span class="hi-green">according to</span>, <span class="hi-green">adjacent to</span>, <span class="hi-green">akin to</span>, <span class="hi-green">analogous to</span></li>
+            <li><span class="hi-green">applicable to</span>, <span class="hi-green">pertinent to</span>, <span class="hi-green">relevant to</span>, <span class="hi-green">relative to</span></li>
+            <li><span class="hi-green">conducive to</span>, <span class="hi-green">detrimental to</span>, <span class="hi-green">harmful to</span>, <span class="hi-green">injurious to</span>, <span class="hi-green">fatal to</span></li>
+            <li><span class="hi-green">essential to</span>, <span class="hi-green">indispensable to</span>, <span class="hi-green">vital to</span>, <span class="hi-green">beneficial to</span></li>
+            <li><span class="hi-green">prone to</span>, <span class="hi-green">subject to</span>, <span class="hi-green">vulnerable to</span>, <span class="hi-green">liable to</span></li>
+            <li><span class="hi-green">indebted to</span>, <span class="hi-green">grateful to</span>, <span class="hi-green">obliged to</span></li>
+            <li><span class="hi-pink">married to</span> — She is married <em>to</em> a doctor (Never <em>married with</em>).</li>
+            <li><span class="hi-green">engaged to</span>, <span class="hi-green">related to</span>, <span class="hi-green">heir to</span></li>
+            <li><span class="hi-green">key to</span>, <span class="hi-green">antidote to</span>, <span class="hi-green">preface to</span>, <span class="hi-green">sequel to</span></li>
+            <li><span class="hi-green">exception to</span>, <span class="hi-green">objection to</span>, <span class="hi-green">alternative to</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Habit &amp; Attitude (+ <code>verb-ing</code>)</h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">accustomed to</span>, <span class="hi-yellow">addicted to</span>, <span class="hi-yellow">averse to</span></li>
+            <li><span class="hi-yellow">committed to</span>, <span class="hi-yellow">dedicated to</span>, <span class="hi-yellow">devoted to</span></li>
+            <li><span class="hi-yellow">given to</span>, <span class="hi-yellow">habituated to</span>, <span class="hi-yellow">inclined to</span></li>
+            <li><span class="hi-yellow">indifferent to</span>, <span class="hi-yellow">immune to</span>, <span class="hi-yellow">oblivious to</span></li>
+            <li><span class="hi-yellow">opposed to</span>, <span class="hi-yellow">partial to</span>, <span class="hi-yellow">reconciled to</span></li>
+            <li><span class="hi-yellow">reduced to</span>, <span class="hi-yellow">used to</span>, <span class="hi-yellow">look forward to</span>, <span class="hi-yellow">with a view to</span></li>
+          </ul>
+          <div class="tip-box"><strong>Gerund Rule:</strong> When a verb follows these <code>to</code> expressions, use <strong>verb + -ing</strong> (e.g., <em>look forward to going</em>, <em>averse to taking risks</em>).</div>
+        </div>
+      </article>
+
+      <!-- CARD 2: WITH -->
+      <article class="polaroid-card" id="card-with">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">2. Preposition: <code>WITH</code> — Company, Harmony, Alignment, Handling &amp; Emotion</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Alignment &amp; Rules</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">in accordance with</span></li>
+            <li><span class="hi-cyan">consistent with</span></li>
+            <li><span class="hi-cyan">compatible with</span></li>
+            <li><span class="hi-cyan">consonant with</span></li>
+            <li><span class="hi-cyan">commensurate with</span></li>
+            <li><span class="hi-cyan">synonymous with</span></li>
+            <li><span class="hi-cyan">comply with</span></li>
+            <li><span class="hi-pink">acquiesce in</span> — Note: <em>acquiesce in</em> takes <strong>in</strong>, while <em>comply/accord</em> takes <strong>with</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Handling &amp; Contact</h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">cope with</span> — Never <em>cope up with</em>.</li>
+            <li><span class="hi-yellow">contend with</span>, <span class="hi-yellow">dispense with</span></li>
+            <li><span class="hi-yellow">part with</span> (a thing/money)</li>
+            <li><span class="hi-yellow">meddle with</span>, <span class="hi-yellow">tamper with</span></li>
+            <li><span class="hi-yellow">interfere with</span> (an object/process)</li>
+            <li><span class="hi-yellow">collide with</span>, <span class="hi-yellow">coincide with</span></li>
+            <li><span class="hi-yellow">sympathise with</span>, <span class="hi-yellow">condole with</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">State &amp; Emotion</h4>
+          <ul class="note-list">
+            <li><span class="hi-green">acquainted with</span>, <span class="hi-green">conversant with</span>, <span class="hi-green">familiar with</span>, <span class="hi-green">intimate with</span></li>
+            <li><span class="hi-green">endowed with</span>, <span class="hi-green">gifted with</span>, <span class="hi-green">blessed with</span></li>
+            <li><span class="hi-green">afflicted with</span>, <span class="hi-green">beset with</span>, <span class="hi-green">fraught with</span>, <span class="hi-green">infested with</span>, <span class="hi-green">replete with</span>, <span class="hi-green">teeming with</span></li>
+            <li><span class="hi-green">delighted with</span>, <span class="hi-green">pleased with</span>, <span class="hi-green">satisfied with</span>, <span class="hi-green">contented with</span></li>
+            <li><span class="hi-green">disgusted with</span>, <span class="hi-green">fed up with</span></li>
+            <li><span class="hi-green">annoyed/angry/vexed with</span> (a person)</li>
+            <li><span class="hi-green">patient with</span>, <span class="hi-green">popular with</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 3: OF -->
+      <article class="polaroid-card" id="card-of">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">3. Preposition: <code>OF</code> — Belonging, Content, Charge/Guilt, Cause &amp; Awareness</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Awareness &amp; Knowledge</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">aware of</span>, <span class="hi-cyan">conscious of</span>, <span class="hi-cyan">cognizant of</span>, <span class="hi-cyan">apprised of</span></li>
+            <li><span class="hi-cyan">ignorant of</span>, <span class="hi-cyan">oblivious of</span>, <span class="hi-cyan">mindful of</span>, <span class="hi-cyan">heedless of</span></li>
+            <li><span class="hi-cyan">sensible of</span>, <span class="hi-cyan">sceptical of</span>, <span class="hi-cyan">suspicious of</span> (<em>sceptical of</em> claims; <em>about</em> is also seen in usage)</li>
+            <li><span class="hi-cyan">assured of</span>, <span class="hi-cyan">certain of</span>, <span class="hi-cyan">confident of</span>, <span class="hi-cyan">sure of</span>, <span class="hi-cyan">convinced of</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Fear, Pride &amp; Emotion</h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">afraid of</span>, <span class="hi-yellow">scared of</span>, <span class="hi-yellow">terrified of</span>, <span class="hi-yellow">apprehensive of</span></li>
+            <li><span class="hi-yellow">ashamed of</span>, <span class="hi-yellow">proud of</span>, <span class="hi-yellow">vain of</span>, <span class="hi-yellow">boast of</span></li>
+            <li><span class="hi-yellow">jealous of</span>, <span class="hi-yellow">envious of</span>, <span class="hi-yellow">fond of</span>, <span class="hi-yellow">enamoured of</span></li>
+            <li><span class="hi-yellow">tired of</span>, <span class="hi-yellow">sick of</span>, <span class="hi-yellow">weary of</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Content, Lack &amp; Ability</h4>
+          <ul class="note-list">
+            <li><span class="hi-green">capable of</span>, <span class="hi-green">incapable of</span></li>
+            <li><span class="hi-green">worthy of</span>, <span class="hi-green">unworthy of</span>, <span class="hi-green">deserving of</span></li>
+            <li><span class="hi-green">devoid of</span>, <span class="hi-green">bereft of</span>, <span class="hi-green">destitute of</span>, <span class="hi-green">deprived of</span>, <span class="hi-green">void of</span>, <span class="hi-green">short of</span></li>
+            <li><span class="hi-green">full of</span>, <span class="hi-green">composed of</span>, <span class="hi-green">consisting of</span>, <span class="hi-green">inclusive of</span>, <span class="hi-green">exclusive of</span></li>
+            <li><span class="hi-green">characteristic of</span>, <span class="hi-green">indicative of</span>, <span class="hi-green">reminiscent of</span></li>
+            <li><span class="hi-green">tolerant of</span>, <span class="hi-green">tenacious of</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Guilt, Relief &amp; Advantage</h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">accused of</span>, <span class="hi-pink">convicted of</span>, <span class="hi-pink">guilty of</span>, <span class="hi-pink">innocent of</span>, <span class="hi-pink">acquitted of</span>, <span class="hi-pink">absolved of</span></li>
+            <li><span class="hi-pink">cured of</span>, <span class="hi-pink">rid of</span></li>
+            <li><span class="hi-pink">avail of</span> (reflexive: <em>avail oneself of</em>)</li>
+            <li><span class="hi-pink">die of</span> (disease)</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 4: FROM -->
+      <article class="polaroid-card" id="card-from">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">4. Preposition: <code>FROM</code> — Separation, Restraint, Protection &amp; Origin</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Restraint &amp; Prevention (+ <code>verb-ing</code>)</h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">abstain from</span>, <span class="hi-yellow">refrain from</span>, <span class="hi-yellow">desist from</span></li>
+            <li><span class="hi-yellow">prevent from</span>, <span class="hi-yellow">prohibit from</span>, <span class="hi-yellow">bar from</span>, <span class="hi-yellow">debar from</span></li>
+            <li><span class="hi-yellow">deter from</span>, <span class="hi-yellow">dissuade from</span>, <span class="hi-yellow">hinder from</span>, <span class="hi-yellow">stop from</span>, <span class="hi-yellow">restrain from</span>, <span class="hi-yellow">keep from</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Separation &amp; Protection</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">aloof from</span>, <span class="hi-cyan">apart from</span>, <span class="hi-cyan">away from</span></li>
+            <li><span class="hi-cyan">different from</span>, <span class="hi-cyan">distinct from</span></li>
+            <li><span class="hi-cyan">free from</span>, <span class="hi-cyan">exempt from</span>, <span class="hi-cyan">exonerate from</span>, <span class="hi-cyan">absolve from</span></li>
+            <li><span class="hi-cyan">rescue from</span>, <span class="hi-cyan">save from</span>, <span class="hi-cyan">shield from</span>, <span class="hi-cyan">protect from</span>, <span class="hi-cyan">escape from</span></li>
+            <li><span class="hi-cyan">part from</span> (a person), <span class="hi-cyan">divorce from</span>, <span class="hi-cyan">deviate from</span>, <span class="hi-cyan">digress from</span>, <span class="hi-cyan">recoil from</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Origin &amp; Suffering</h4>
+          <ul class="note-list">
+            <li><span class="hi-green">derive from</span>, <span class="hi-green">emerge from</span>, <span class="hi-green">emanate from</span>, <span class="hi-green">originate from</span>, <span class="hi-green">stem from</span>, <span class="hi-green">result from</span></li>
+            <li><span class="hi-green">suffer from</span>, <span class="hi-green">recover from</span></li>
+            <li><span class="hi-green">die from</span> (indirect cause like overwork/hunger)</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 5: BY & IN -->
+      <article class="polaroid-card" id="card-by-in">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">5. Prepositions: <code>BY</code> &amp; <code>IN</code> — Rules, Agency &amp; Domain</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading"><code>BY</code> — Rule Adherence, Agency &amp; Measure</h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">abide by</span> (classic rule-following trap)</li>
+            <li><span class="hi-yellow">stand by</span>, <span class="hi-yellow">swear by</span>, <span class="hi-yellow">go by</span></li>
+            <li><span class="hi-yellow">bound by</span>, <span class="hi-yellow">governed by</span>, <span class="hi-yellow">surrounded by</span>, <span class="hi-yellow">accompanied by</span></li>
+            <li><span class="hi-yellow">overwhelmed by</span></li>
+            <li><span class="hi-yellow">shocked/alarmed/astonished by</span> (also <em>at</em>)</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading"><code>IN</code> — Domain, Absorption, Belief &amp; Involvement</h4>
+          <ul class="note-list">
+            <li><strong>Absorption &amp; Skill:</strong> <span class="hi-cyan">absorbed in</span>, <span class="hi-cyan">engrossed in</span>, <span class="hi-cyan">immersed in</span>, <span class="hi-cyan">involved in</span>, <span class="hi-cyan">interested in</span>, <span class="hi-cyan">versed in</span>, <span class="hi-cyan">proficient in</span>, <span class="hi-cyan">skilled in</span>, <span class="hi-cyan">experienced in</span>, <span class="hi-cyan">deficient in</span>, <span class="hi-cyan">lacking in</span>, <span class="hi-cyan">wanting in</span></li>
+            <li><strong>Action &amp; Belief:</strong> <span class="hi-green">believe in</span>, <span class="hi-green">confide in</span>, <span class="hi-green">trust in</span>, <span class="hi-green">delight in</span>, <span class="hi-green">indulge in</span>, <span class="hi-green">persist in</span>, <span class="hi-green">persevere in</span>, <span class="hi-green">succeed in</span>, <span class="hi-green">fail in</span>, <span class="hi-green">excel in</span>, <span class="hi-green">culminate in</span>, <span class="hi-green">result in</span> (cause an outcome), <span class="hi-green">consist in</span> (lie in/reside in), <span class="hi-green">deal in</span> (trade/business), <span class="hi-green">interfere in</span> (someone's affairs), <span class="hi-green">acquiesce in</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 6: ON / UPON -->
+      <article class="polaroid-card" id="card-on">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">6. Prepositions: <code>ON</code> / <code>UPON</code> — Reliance, Focus &amp; Imposition</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Reliance &amp; Focus</h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">depend on/upon</span>, <span class="hi-yellow">rely on/upon</span>, <span class="hi-yellow">count on</span>, <span class="hi-yellow">bank on</span>, <span class="hi-yellow">hinge on</span></li>
+            <li><span class="hi-cyan">insist on</span>, <span class="hi-cyan">bent on</span>, <span class="hi-cyan">intent on</span>, <span class="hi-cyan">keen on</span>, <span class="hi-cyan">set on</span></li>
+            <li><span class="hi-green">focus on</span>, <span class="hi-green">concentrate on</span>, <span class="hi-green">dwell on</span>, <span class="hi-green">embark on</span></li>
+            <li><span class="hi-pink">encroach on</span>, <span class="hi-pink">infringe on</span>, <span class="hi-pink">impose on</span>, <span class="hi-pink">inflict on</span>, <span class="hi-pink">bestow on</span>, <span class="hi-pink">confer on</span></li>
+            <li><span class="hi-yellow">congratulate on</span>, <span class="hi-yellow">compliment on</span>, <span class="hi-yellow">comment on</span>, <span class="hi-yellow">act on</span>, <span class="hi-yellow">based on</span>, <span class="hi-yellow">founded on</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 7: AT -->
+      <article class="polaroid-card" id="card-at">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">7. Preposition: <code>AT</code> — Exact Target, Point &amp; Sudden Reaction</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Skill &amp; Target</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">good at</span>, <span class="hi-cyan">bad at</span>, <span class="hi-cyan">clever at</span>, <span class="hi-cyan">quick at</span>, <span class="hi-cyan">slow at</span>, <span class="hi-cyan">weak at</span>, <span class="hi-cyan">adept at</span></li>
+            <li><span class="hi-yellow">aim at</span>, <span class="hi-yellow">point at</span>, <span class="hi-yellow">shoot at</span>, <span class="hi-yellow">throw at</span></li>
+            <li><span class="hi-yellow">stare at</span>, <span class="hi-yellow">gaze at</span>, <span class="hi-yellow">glance at</span>, <span class="hi-yellow">glare at</span></li>
+            <li><span class="hi-yellow">laugh at</span>, <span class="hi-yellow">jeer at</span>, <span class="hi-yellow">mock at</span>, <span class="hi-yellow">smile at</span></li>
+            <li><span class="hi-yellow">grasp at</span>, <span class="hi-yellow">hint at</span>, <span class="hi-yellow">knock at</span>, <span class="hi-yellow">arrive at</span> (station/place/conclusion)</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Reaction</h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">astonished at</span>, <span class="hi-pink">amazed at</span>, <span class="hi-pink">surprised at</span>, <span class="hi-pink">shocked at</span>, <span class="hi-pink">startled at</span>, <span class="hi-pink">alarmed at</span></li>
+            <li><span class="hi-pink">annoyed/angry/vexed at</span> (a thing/situation)</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 8: FOR -->
+      <article class="polaroid-card" id="card-for">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">8. Preposition: <code>FOR</code> — Purpose, Suitability, Penalty &amp; Longing</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Suitability &amp; Purpose</h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">eligible for</span>, <span class="hi-cyan">fit for</span>, <span class="hi-cyan">qualified for</span>, <span class="hi-cyan">suitable for</span>, <span class="hi-cyan">useful for</span>, <span class="hi-cyan">meant for</span>, <span class="hi-cyan">intended for</span></li>
+            <li><span class="hi-green">noted for</span>, <span class="hi-green">famous for</span>, <span class="hi-green">notorious for</span></li>
+            <li><span class="hi-green">responsible for</span>, <span class="hi-green">accountable for</span>, <span class="hi-green">liable for</span> (legally/financially)</li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading">Penalty, Care &amp; Longing</h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">apologize for</span>, <span class="hi-pink">atone for</span>, <span class="hi-pink">compensate for</span>, <span class="hi-pink">pay for</span></li>
+            <li><span class="hi-pink">punished for</span>, <span class="hi-pink">fined for</span>, <span class="hi-pink">blamed for</span></li>
+            <li><span class="hi-yellow">sorry for</span>, <span class="hi-yellow">feel for</span>, <span class="hi-yellow">care for</span></li>
+            <li><span class="hi-yellow">long for</span>, <span class="hi-yellow">yearn for</span>, <span class="hi-yellow">crave for</span>, <span class="hi-yellow">wish for</span>, <span class="hi-yellow">hope for</span></li>
+            <li><span class="hi-yellow">wait for</span>, <span class="hi-yellow">search for</span>, <span class="hi-pink">seek</span> (no preposition)</li>
+            <li><span class="hi-yellow">apply for</span> (a post/leave), <span class="hi-yellow">vouch for</span>, <span class="hi-yellow">substitute for</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 9: INTO / OVER / AGAINST -->
+      <article class="polaroid-card" id="card-into-over-against">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">9. Prepositions: <code>INTO</code> / <code>OVER</code> / <code>AGAINST</code> — Transformation, Authority &amp; Opposition</h3>
+
+        <div class="sub-group">
+          <h4 class="sub-heading"><code>INTO</code></h4>
+          <ul class="note-list">
+            <li><span class="hi-cyan">enter into</span> (an agreement/alliance—NOT a room)</li>
+            <li><span class="hi-cyan">look into</span> (investigate), <span class="hi-cyan">delve into</span>, <span class="hi-cyan">probe into</span>, <span class="hi-cyan">inquire into</span></li>
+            <li><span class="hi-cyan">break into</span>, <span class="hi-cyan">burst into</span>, <span class="hi-cyan">translate into</span>, <span class="hi-cyan">turn into</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading"><code>OVER</code></h4>
+          <ul class="note-list">
+            <li><span class="hi-yellow">preside over</span>, <span class="hi-yellow">reign over</span>, <span class="hi-yellow">rule over</span></li>
+            <li><span class="hi-yellow">triumph over</span>, <span class="hi-yellow">prevail over</span></li>
+            <li><span class="hi-yellow">brood over</span>, <span class="hi-yellow">ponder over</span>, <span class="hi-yellow">muse over</span></li>
+            <li><span class="hi-yellow">control over</span> (noun), <span class="hi-yellow">authority over</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-group">
+          <h4 class="sub-heading"><code>AGAINST</code></h4>
+          <ul class="note-list">
+            <li><span class="hi-pink">guard against</span>, <span class="hi-pink">warn against</span>, <span class="hi-pink">protest against</span>, <span class="hi-pink">rebel against</span></li>
+            <li><span class="hi-pink">lean against</span>, <span class="hi-pink">prejudice against</span>, <span class="hi-pink">biased against</span>, <span class="hi-pink">offend against</span>, <span class="hi-pink">insure against</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CARD 10: ZERO-PREPOSITION VERBS -->
+      <article class="polaroid-card" id="card-zero-prep">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">10. Zero-Preposition Verbs (Never Add One in Active Voice)</h3>
+        <div class="trap-box"><strong>Error-Spotting Alert:</strong> These verbs take a direct object in active voice—adding a preposition is a classic exam trap.</div>
+        <ul class="note-list">
+          <li><span class="hi-yellow">discuss</span> (not <em>discuss about</em>)</li>
+          <li><span class="hi-yellow">describe</span> (not <em>describe about</em>)</li>
+          <li><span class="hi-yellow">order</span> (not <em>order for</em>—noun <em>an order for</em> takes <em>for</em>, verb <em>ordered tea</em> does not)</li>
+          <li><span class="hi-yellow">request</span> (not <em>request to him</em>)</li>
+          <li><span class="hi-yellow">reach</span> (not <em>reach at/to the station</em>)</li>
+          <li><span class="hi-yellow">resemble</span> (not <em>resemble with/to</em>)</li>
+          <li><span class="hi-yellow">emphasize / stress</span> (not <em>emphasize on</em>)</li>
+          <li><span class="hi-yellow">comprise</span> (not <em>comprise of</em> in active voice—<em>consist of</em> takes <em>of</em>, <em>comprise</em> does not)</li>
+          <li><span class="hi-yellow">investigate</span> (not <em>investigate into</em>—<em>look/inquire into</em> takes <em>into</em>)</li>
+          <li><span class="hi-yellow">attack / invade</span> (not <em>attack on</em>)</li>
+          <li><span class="hi-yellow">violate / obey</span> (not <em>violate against / obey to</em>)</li>
+          <li><span class="hi-yellow">await</span> (not <em>await for</em>—<em>wait for</em> takes <em>for</em>, <em>await</em> does not)</li>
+          <li><span class="hi-pink">marry</span> (in active voice: <em>Ram married Sita</em>, never <em>married with/to</em>; in passive: <em>Sita was married to Ram</em>)</li>
+        </ul>
+      </article>
+
+      <!-- CARD 11: FAST COVERAGE PLAN -->
+      <article class="polaroid-card" id="card-study-plan">
+        <span class="pin-dot"></span>
+        <h3 class="card-title">11. How to Cover This Fast Without Burning Out</h3>
+        <ul class="note-list">
+          <li><strong>Day 1:</strong> Read <span class="hi-cyan">to</span> + <span class="hi-cyan">with</span> + <span class="hi-cyan">Zero-Preposition Verbs</span> (these account for roughly half of error-spotting traps).</li>
+          <li><strong>Day 2:</strong> Read <span class="hi-yellow">of</span> + <span class="hi-yellow">from</span> + <span class="hi-yellow">by</span> + <span class="hi-yellow">in</span>.</li>
+          <li><strong>Day 3:</strong> Read <span class="hi-green">on</span> + <span class="hi-green">at</span> + <span class="hi-green">for</span> + <span class="hi-green">into/over/against</span> + <span class="hi-green">Contrasting Pairs Table</span>.</li>
+          <li><strong>Day 4–5:</strong> Cover the prepositions and test yourself down the page; mark only the ones you miss and re-read just those 25–30 marked items before the exam.</li>
+        </ul>
+      </article>
+
+      <!-- FULL-SPAN CARD 12: MASTER CONTRASTING PAIRS TABLE -->
+      <section class="full-span-card" id="card-contrasting-pairs">
+        <h3 class="card-title" style="color: var(--accent-lavender); border-bottom-color: #654c78;">12. Master Table of High-Trap Contrasting Pairs</h3>
+        <div class="table-wrap">
+          <table class="contrast-table" id="contrastingPairsTable">
+            <thead>
+              <tr>
+                <th>Word</th>
+                <th>Usage A</th>
+                <th>Usage B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Agree</strong></td>
+                <td><strong>with</strong> a person</td>
+                <td><strong>to</strong> a proposal / <strong>on</strong> a matter</td>
+              </tr>
+              <tr>
+                <td><strong>Angry / Annoyed / Vexed</strong></td>
+                <td><strong>with</strong> a person</td>
+                <td><strong>at</strong> a thing, remark, or situation</td>
+              </tr>
+              <tr>
+                <td><strong>Appeal</strong></td>
+                <td><strong>to</strong> a person/authority</td>
+                <td><strong>for</strong> mercy/help / <strong>against</strong> a verdict</td>
+              </tr>
+              <tr>
+                <td><strong>Apply</strong></td>
+                <td><strong>to</strong> a person/office</td>
+                <td><strong>for</strong> a job/leave</td>
+              </tr>
+              <tr>
+                <td><strong>Arrive</strong></td>
+                <td><strong>at</strong> a small place/station/decision</td>
+                <td><strong>in</strong> a city/state/country</td>
+              </tr>
+              <tr>
+                <td><strong>Blind</strong></td>
+                <td><strong>in</strong> one/left/right eye (physical)</td>
+                <td><strong>to</strong> faults/consequences (metaphorical)</td>
+              </tr>
+              <tr>
+                <td><strong>Compare</strong></td>
+                <td><strong>with</strong> (similar things—show differences)</td>
+                <td><strong>to</strong> (dissimilar things—show likeness)</td>
+              </tr>
+              <tr>
+                <td><strong>Complain</strong></td>
+                <td><strong>to</strong> a person / <strong>against</strong> someone</td>
+                <td><strong>of</strong> a pain/illness / <strong>about</strong> a matter</td>
+              </tr>
+              <tr>
+                <td><strong>Consist</strong></td>
+                <td><strong>of</strong> (be made up of parts)</td>
+                <td><strong>in</strong> (lie in/reside in a quality)</td>
+              </tr>
+              <tr>
+                <td><strong>Deal</strong></td>
+                <td><strong>in</strong> a commodity/trade</td>
+                <td><strong>with</strong> a person/problem</td>
+              </tr>
+              <tr>
+                <td><strong>Die</strong></td>
+                <td><strong>of</strong> a disease/hunger/thirst</td>
+                <td><strong>from</strong> overwork/wound / <strong>for</strong> country</td>
+              </tr>
+              <tr>
+                <td><strong>Differ</strong></td>
+                <td><strong>from</strong> (be unlike in nature)</td>
+                <td><strong>with</strong> someone (disagree in opinion)</td>
+              </tr>
+              <tr>
+                <td><strong>Enter</strong></td>
+                <td><em>(no preposition)</em> a room/hall</td>
+                <td><strong>into</strong> an agreement/alliance/debate</td>
+              </tr>
+              <tr>
+                <td><strong>Familiar</strong></td>
+                <td><strong>with</strong> a subject/fact</td>
+                <td><strong>to</strong> a person (<em>His face is familiar to me</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Inquire</strong></td>
+                <td><strong>of</strong> a person</td>
+                <td><strong>into</strong> a matter / <strong>after</strong> someone's health</td>
+              </tr>
+              <tr>
+                <td><strong>Interfere</strong></td>
+                <td><strong>in</strong> someone's personal affairs</td>
+                <td><strong>with</strong> a machine/process/work</td>
+              </tr>
+              <tr>
+                <td><strong>Liable</strong></td>
+                <td><strong>to</strong> a penalty/disease/mistake</td>
+                <td><strong>for</strong> damages/debts/actions</td>
+              </tr>
+              <tr>
+                <td><strong>Part</strong></td>
+                <td><strong>from</strong> a person</td>
+                <td><strong>with</strong> money/property/belongings</td>
+              </tr>
+              <tr>
+                <td><strong>Result</strong></td>
+                <td><strong>from</strong> a cause (<em>Loss resulted from neglect</em>)</td>
+                <td><strong>in</strong> an effect (<em>Neglect resulted in loss</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Wait</strong></td>
+                <td><strong>for</strong> a person/bus</td>
+                <td><strong>on</strong> a guest/customer (serve)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'shortnote_fixed_prepositions_ssc_opsc_v1';
+      const STICKY_COLORS = ['#ffe066', '#7afcff', '#ff7eb6', '#b9f6ca', '#ce93d8'];
+
+      const btnAddNote = document.getElementById('btnAddNote');
+      const btnHighlight = document.getElementById('btnHighlight');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnSave = document.getElementById('btnSave');
+      const statusToast = document.getElementById('statusToast');
+
+      let highlighterMode = false;
+      let stickyCounter = 0;
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          statusToast.classList.remove('show');
+        }, 2000);
+      }
+
+      // Compute high-contrast dark or light text color for any hex background
+      function getContrastText(hex) {
+        const clean = hex.replace('#', '');
+        const full = clean.length === 3
+          ? clean.split('').map(c => c + c).join('')
+          : clean;
+        const r = parseInt(full.slice(0, 2), 16) / 255;
+        const g = parseInt(full.slice(2, 4), 16) / 255;
+        const b = parseInt(full.slice(4, 6), 16) / 255;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return lum > 0.45 ? '#121212' : '#ffffff';
+      }
+
+      function bindStickyEvents(noteEl) {
+        const header = noteEl.querySelector('.sticky-header');
+        const textarea = noteEl.querySelector('.sticky-body');
+        const deleteBtn = noteEl.querySelector('.sticky-delete');
+        const dots = noteEl.querySelectorAll('.sticky-color-dot');
+
+        function applyStickyColor(color) {
+          noteEl.style.backgroundColor = color;
+          const fg = getContrastText(color);
+          textarea.style.color = fg;
+          deleteBtn.style.color = fg;
+          noteEl.dataset.color = color;
+        }
+
+        if (!noteEl.dataset.color) {
+          applyStickyColor('#ffe066');
+        } else {
+          applyStickyColor(noteEl.dataset.color);
+        }
+
+        dots.forEach(dot => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applyStickyColor(dot.dataset.color);
+          });
+        });
+
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          noteEl.remove();
+        });
+
+        // Drag logic
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        header.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          isDragging = true;
+          noteEl.style.zIndex = String(Date.now() % 9000 + 1000);
+          const rect = noteEl.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          header.setPointerCapture(e.pointerId);
+        });
+
+        header.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const scrollLeft = window.scrollX || document.documentElement.scrollLeft || 0;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          const nextLeft = Math.max(8, e.clientX - offsetX + scrollLeft);
+          const nextTop = Math.max(64, e.clientY - offsetY + scrollTop);
+          noteEl.style.left = nextLeft + 'px';
+          noteEl.style.top = nextTop + 'px';
+        });
+
+        header.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          try {
+            header.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        });
+      }
+
+      function createStickyNote(opts = {}) {
+        stickyCounter += 1;
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        note.id = opts.id || ('sticky-' + Date.now() + '-' + stickyCounter);
+
+        const scrollX = window.scrollX || document.documentElement.scrollLeft || 0;
+        const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        note.style.left = opts.left || (120 + ((stickyCounter * 32) % 360) + scrollX) + 'px';
+        note.style.top = opts.top || (120 + ((stickyCounter * 28) % 240) + scrollY) + 'px';
+        if (opts.width) note.style.width = opts.width;
+        if (opts.height) note.style.height = opts.height;
+        note.dataset.color = opts.color || '#ffe066';
+
+        const colorDotsHtml = STICKY_COLORS.map(c =>
+          `<button type="button" class="sticky-color-dot" data-color="${c}" style="background:${c}" title="Color ${c}"></button>`
+        ).join('');
+
+        note.innerHTML = `
+          <div class="sticky-header">
+            <div class="sticky-colors">${colorDotsHtml}</div>
+            <button type="button" class="sticky-delete" title="Delete sticky note">×</button>
+          </div>
+          <textarea class="sticky-body" placeholder="Write quick preposition note...">${opts.text || ''}</textarea>
+        `;
+
+        document.body.appendChild(note);
+        bindStickyEvents(note);
+        return note;
+      }
+
+      btnAddNote.addEventListener('click', () => {
+        const n = createStickyNote();
+        n.querySelector('.sticky-body').focus();
+      });
+
+      // Highlighter toggle + undo on click
+      btnHighlight.addEventListener('click', () => {
+        highlighterMode = !highlighterMode;
+        btnHighlight.classList.toggle('active', highlighterMode);
+        document.body.classList.toggle('highlighter-active', highlighterMode);
+        showToast(highlighterMode ? 'Highlighter ON — select text or click highlight to undo' : 'Highlighter OFF');
+      });
+
+      function attachHighlightUndo(span) {
+        span.addEventListener('click', () => {
+          const parent = span.parentNode;
+          if (!parent) return;
+          while (span.firstChild) {
+            parent.insertBefore(span.firstChild, span);
+          }
+          parent.removeChild(span);
+          parent.normalize();
+        });
+      }
+
+      document.querySelectorAll('.sketchnote-highlight').forEach(attachHighlightUndo);
+
+      document.addEventListener('mouseup', () => {
+        if (!highlighterMode) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+        const range = sel.getRangeAt(0);
+
+        const actionBar = document.getElementById('actionBar');
+        if (actionBar && actionBar.contains(range.commonAncestorContainer)) return;
+        if (range.commonAncestorContainer.nodeType === 1 && range.commonAncestorContainer.closest('.sticky-note')) return;
+
+        const chosenBg = '#ffeb3b';
+        const fg = getContrastText(chosenBg);
+
+        try {
+          const span = document.createElement('span');
+          span.className = 'sketchnote-highlight';
+          span.style.backgroundColor = chosenBg;
+          span.style.color = fg;
+          range.surroundContents(span);
+          attachHighlightUndo(span);
+          sel.removeAllRanges();
+        } catch (_) {
+          const frag = range.extractContents();
+          const span = document.createElement('span');
+          span.className = 'sketchnote-highlight';
+          span.style.backgroundColor = chosenBg;
+          span.style.color = fg;
+          span.appendChild(frag);
+          attachHighlightUndo(span);
+          range.insertNode(span);
+          sel.removeAllRanges();
+        }
+      });
+
+      // Extract all shortnotes into AI/Quiz-ready Markdown
+      function buildMarkdownExport() {
+        const lines = [];
+        lines.push('# Fixed Prepositions — SSC CGL & OPSC ASO Shortnotes');
+        lines.push('');
+
+        // Ultra-short revision section
+        const qrSection = document.getElementById('ultraShortRevision');
+        if (qrSection) {
+          lines.push('## Ultra-Short Quick Revision Sheet');
+          lines.push('');
+          qrSection.querySelectorAll('.qr-box').forEach(box => {
+            const labelEl = box.querySelector('.qr-label');
+            const label = labelEl ? labelEl.textContent.trim() : 'Key Point';
+            const cloneBox = box.cloneNode(true);
+            const clLabel = cloneBox.querySelector('.qr-label');
+            if (clLabel) clLabel.remove();
+            const bodyText = cloneBox.textContent.replace(/\s+/g, ' ').trim();
+            lines.push(`- **${label}:** ${bodyText}`);
+          });
+          lines.push('');
+        }
+
+        // Polaroid cards & full-span table card
+        const cards = document.querySelectorAll('.polaroid-card, .full-span-card');
+        cards.forEach(card => {
+          const titleEl = card.querySelector('.card-title');
+          const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : 'Section';
+          lines.push(`## ${title}`);
+          lines.push('');
+
+          // Tip/trap boxes directly under card or sub-groups
+          card.querySelectorAll(':scope > .trap-box, :scope > .tip-box').forEach(box => {
+            lines.push(`> ${box.textContent.replace(/\s+/g, ' ').trim()}`);
+            lines.push('');
+          });
+
+          card.querySelectorAll(':scope > ul.note-list > li').forEach(li => {
+            lines.push(`- ${li.textContent.replace(/\s+/g, ' ').trim()}`);
+          });
+          if (card.querySelector(':scope > ul.note-list')) {
+            lines.push('');
+          }
+
+          card.querySelectorAll('.sub-group').forEach(sg => {
+            const subH = sg.querySelector('.sub-heading');
+            if (subH) {
+              lines.push(`### ${subH.textContent.replace(/\s+/g, ' ').trim()}`);
+              lines.push('');
+            }
+            sg.querySelectorAll('ul.note-list > li').forEach(li => {
+              lines.push(`- ${li.textContent.replace(/\s+/g, ' ').trim()}`);
+            });
+            sg.querySelectorAll('.trap-box, .tip-box').forEach(box => {
+              lines.push(`- ${box.textContent.replace(/\s+/g, ' ').trim()}`);
+            });
+            lines.push('');
+          });
+
+          const table = card.querySelector('table');
+          if (table) {
+            const headers = Array.from(table.querySelectorAll('thead th')).map(th =>
+              th.textContent.replace(/\s+/g, ' ').trim()
+            );
+            if (headers.length) {
+              lines.push('| ' + headers.join(' | ') + ' |');
+              lines.push('| ' + headers.map(() => '---').join(' | ') + ' |');
+            }
+            table.querySelectorAll('tbody tr').forEach(tr => {
+              const cells = Array.from(tr.querySelectorAll('td')).map(td =>
+                td.textContent.replace(/\s+/g, ' ').trim()
+              );
+              if (cells.length) {
+                lines.push('| ' + cells.join(' | ') + ' |');
+              }
+            });
+            lines.push('');
+          }
+        });
+
+        // Sticky notes
+        const stickies = document.querySelectorAll('.sticky-note');
+        if (stickies.length > 0) {
+          lines.push('## User Sticky Notes');
+          lines.push('');
+          stickies.forEach((st, idx) => {
+            const ta = st.querySelector('.sticky-body');
+            const txt = (ta ? ta.value : '').trim();
+            if (txt) {
+              lines.push(`- **Note ${idx + 1}:** ${txt.replace(/\n+/g, ' / ')}`);
+            }
+          });
+          lines.push('');
+        }
+
+        return lines.join('\n').trim();
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fallback below for file:// or restricted contexts
+          }
+        }
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(helper);
+        return ok;
+      }
+
+      btnCopy.addEventListener('click', async () => {
+        const md = buildMarkdownExport();
+        const copied = await copyTextToClipboard(md);
+        if (copied) {
+          const orig = btnCopy.textContent;
+          btnCopy.textContent = '✅ COPIED!';
+          showToast('Copied Markdown shortnotes to clipboard');
+          setTimeout(() => {
+            btnCopy.textContent = orig;
+          }, 2000);
+        } else {
+          showToast('Copy failed — please copy manually');
+        }
+      });
+
+      // Smart Hydration & Clone-Save
+      function collectCurrentState() {
+        const stickies = Array.from(document.querySelectorAll('.sticky-note')).map(st => {
+          const ta = st.querySelector('.sticky-body');
+          return {
+            id: st.id,
+            left: st.style.left,
+            top: st.style.top,
+            width: st.style.width,
+            height: st.style.height,
+            color: st.dataset.color || '#ffe066',
+            text: ta ? ta.value : ''
+          };
+        });
+        const boardHtml = document.getElementById('boardContainer').innerHTML;
+        return { stickies, boardHtml, savedAt: new Date().toISOString() };
+      }
+
+      function hydrateFromState(state) {
+        if (!state) return;
+        if (state.boardHtml) {
+          document.getElementById('boardContainer').innerHTML = state.boardHtml;
+          document.querySelectorAll('.sketchnote-highlight').forEach(attachHighlightUndo);
+        }
+        document.querySelectorAll('.sticky-note').forEach(el => el.remove());
+        if (Array.isArray(state.stickies)) {
+          state.stickies.forEach(s => createStickyNote(s));
+        }
+      }
+
+      function smartHydrate() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && (parsed.boardHtml || (Array.isArray(parsed.stickies) && parsed.stickies.length > 0))) {
+              hydrateFromState(parsed);
+              return;
+            }
+          }
+        } catch (_) {}
+        // If localStorage is empty, keep static DOM notes and re-attach highlight listeners
+        document.querySelectorAll('.sketchnote-highlight').forEach(attachHighlightUndo);
+      }
+
+      function buildCleanCloneHtml() {
+        const docClone = document.documentElement.cloneNode(true);
+        // Sync sticky textarea values into cloned attributes
+        const liveStickies = document.querySelectorAll('.sticky-note');
+        const clonedStickies = docClone.querySelectorAll('.sticky-note');
+        liveStickies.forEach((liveSt, i) => {
+          const liveTa = liveSt.querySelector('.sticky-body');
+          const clonedTa = clonedStickies[i] ? clonedStickies[i].querySelector('.sticky-body') : null;
+          if (liveTa && clonedTa) {
+            clonedTa.textContent = liveTa.value;
+          }
+        });
+        // Remove interactive UI chrome & transient toast from exported clone
+        docClone.querySelectorAll('.action-bar, .status-toast, .sticky-delete').forEach(el => el.remove());
+        return '<!DOCTYPE html>\n' + docClone.outerHTML;
+      }
+
+      btnSave.addEventListener('click', () => {
+        const state = collectCurrentState();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        const cleanHtmlSnapshot = buildCleanCloneHtml();
+        window.__CLEAN_SNAPSHOT_HTML__ = cleanHtmlSnapshot;
+        showToast('☁️ Saved locally & clean snapshot prepared');
+      });
+
+      smartHydrate();
+    })();
+  </script>
+</body>
+</html>
