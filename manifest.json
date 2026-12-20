@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796955325200,
+  "timestamp": 1797786836223,
   "weekly": [
     "05102026-11102026.html",
     "12102026-18102026.html",
@@ -135,6 +135,10 @@
     {
       "subject": "Geography",
       "filename": "images.html"
+    },
+    {
+      "subject": "History",
+      "filename": "Socio_Religious_Reforms.html"
     },
     {
       "subject": "Polity",
