@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Socio-Religious Reform & Caste Movements (OPSC ASO Sketchnote Board)</title>
+  <title>Socio-Religious Reform, Caste, Women & Education — Complete Tables (OPSC ASO)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -12,7 +12,6 @@
       --bg: #1a1a1a;
       --surface: #242424;
       --card: #272727;
-      --card-alt: #2d2926;
       --text: #f0f0f0;
       --muted: #b8b8b8;
       --border: #4a4a4a;
@@ -22,18 +21,15 @@
       --pink: #ff6b9d;
       --orange: #ff9f1c;
       --purple: #c77dff;
-      --red: #ff595e;
       --shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       position: relative;
       margin: 0;
-      padding: 84px 20px 80px;
+      padding: 84px 18px 80px;
       background-color: var(--bg);
       background-image:
         radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -83,18 +79,10 @@
       gap: 5px;
     }
 
-    .action-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-    }
-
+    .action-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
     .btn-note { background: var(--yellow); }
     .btn-highlight { background: var(--pink); }
-    .btn-highlight.active {
-      outline: 3px solid #fff;
-      background: #ff3b7f;
-      color: #fff;
-    }
+    .btn-highlight.active { outline: 3px solid #fff; background: #ff3b7f; color: #fff; }
     .btn-copy { background: var(--cyan); }
     .btn-save { background: var(--green); }
 
@@ -109,24 +97,24 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     /* Header */
     .board-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       padding: 18px 22px;
       border: 2.5px dashed var(--yellow);
       border-radius: 18px;
-      background: rgba(39, 39, 39, 0.9);
+      background: rgba(39, 39, 39, 0.92);
       box-shadow: var(--shadow);
     }
 
     .board-header h1 {
       font-family: 'Kalam', cursive;
-      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+      font-size: clamp(1.6rem, 3.4vw, 2.5rem);
       color: var(--yellow);
       margin: 0 0 6px;
       line-height: 1.2;
@@ -138,15 +126,14 @@
       font-size: 1.05rem;
     }
 
-    /* Ultra-Short Revision Sheet */
+    /* Ultra-Short Quick Revision Sheet */
     .revision-sheet {
       background: linear-gradient(145deg, #222831, #1e2228);
       border: 2.5px solid var(--cyan);
       border-radius: 16px;
       padding: 18px 22px;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
       box-shadow: var(--shadow);
-      position: relative;
     }
 
     .revision-sheet h2 {
@@ -154,9 +141,6 @@
       color: var(--cyan);
       margin: 0 0 12px;
       font-size: 1.45rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .rev-grid {
@@ -170,13 +154,10 @@
       border-left: 4px solid var(--yellow);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    .rev-box strong {
-      color: var(--yellow);
-    }
-
+    .rev-box strong { color: var(--yellow); }
     .rev-box.pink { border-left-color: var(--pink); }
     .rev-box.pink strong { color: var(--pink); }
     .rev-box.green { border-left-color: var(--green); }
@@ -184,229 +165,142 @@
     .rev-box.orange { border-left-color: var(--orange); }
     .rev-box.orange strong { color: var(--orange); }
 
-    /* Section Divider Titles */
-    .phase-banner {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 36px 0 20px;
+    /* Category Cards holding Tables */
+    .table-card {
+      background: var(--card);
+      border: 2px solid #525252;
+      border-bottom: 10px solid #383838;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
     }
 
-    .phase-banner h2 {
+    .table-card h2 {
       font-family: 'Kalam', cursive;
-      font-size: 1.65rem;
-      margin: 0;
-      padding: 6px 16px;
-      border-radius: 10px;
-      background: #2f2f2f;
-      border: 2px solid var(--orange);
-      color: var(--orange);
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .table-card.yellow h2 { color: var(--yellow); }
+    .table-card.green h2 { color: var(--green); }
+    .table-card.pink h2 { color: var(--pink); }
+    .table-card.purple h2 { color: var(--purple); }
+    .table-card.cyan h2 { color: var(--cyan); }
+    .table-card.orange h2 { color: var(--orange); }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    thead th {
+      font-family: 'Kalam', cursive;
+      text-align: left;
+      padding: 10px 12px;
+      background: #1f1f1f;
+      color: var(--yellow);
+      border: 1.5px solid #555;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .table-card.green thead th { color: var(--green); }
+    .table-card.pink thead th { color: var(--pink); }
+    .table-card.purple thead th { color: var(--purple); }
+    .table-card.cyan thead th { color: var(--cyan); }
+    .table-card.orange thead th { color: var(--orange); }
+
+    tbody td {
+      padding: 10px 12px;
+      border: 1px solid #444;
+      vertical-align: top;
+      color: #ededed;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    tbody tr:hover td {
+      background: rgba(255, 209, 102, 0.07);
+    }
+
+    .col-when {
+      width: 16%;
+      font-weight: 700;
+      color: var(--yellow);
       white-space: nowrap;
     }
 
-    .phase-banner.post h2 {
-      border-color: var(--green);
-      color: var(--green);
+    .table-card.green .col-when { color: var(--green); }
+    .table-card.pink .col-when { color: var(--pink); }
+    .table-card.purple .col-when { color: var(--purple); }
+    .table-card.cyan .col-when { color: var(--cyan); }
+    .table-card.orange .col-when { color: var(--orange); }
+
+    .col-who {
+      width: 24%;
     }
 
-    .phase-banner.odisha h2 {
-      border-color: var(--purple);
-      color: var(--purple);
+    .col-imp {
+      width: 60%;
     }
 
-    .phase-line {
-      flex: 1;
-      height: 3px;
-      background: repeating-linear-gradient(90deg, var(--border) 0 10px, transparent 10px 18px);
+    /* Extra Facts Grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
     }
 
-    /* Timeline Layout */
-    .timeline {
-      position: relative;
-      max-width: 1120px;
-      margin: 0 auto 30px;
-      padding: 10px 0;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      margin-left: -2px;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--yellow) 0 14px,
-        transparent 14px 22px
-      );
-      border-radius: 2px;
-    }
-
-    .timeline.post::before {
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--green) 0 14px,
-        transparent 14px 22px
-      );
-    }
-
-    .tl-item {
-      position: relative;
-      width: 50%;
-      padding: 12px 30px;
-    }
-
-    .tl-item.left {
-      left: 0;
-      text-align: left;
-    }
-
-    .tl-item.right {
-      left: 50%;
-      text-align: left;
-    }
-
-    .tl-dot {
-      position: absolute;
-      top: 26px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--yellow);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--yellow);
-      z-index: 2;
-    }
-
-    .timeline.post .tl-dot {
-      background: var(--green);
-      box-shadow: 0 0 0 2px var(--green);
-    }
-
-    .tl-item.left .tl-dot { right: -9px; }
-    .tl-item.right .tl-dot { left: -9px; }
-
-    /* Polaroid-Style Card */
-    .polaroid {
-      background: var(--card);
-      border: 2px solid #525252;
-      border-bottom: 12px solid #383838;
+    .fact-box {
+      background: #23202a;
+      border: 2px solid var(--purple);
       border-radius: 12px;
-      padding: 14px 16px 16px;
-      box-shadow: var(--shadow);
-      position: relative;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      padding: 14px 16px;
     }
 
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.015) !important;
-      border-color: var(--yellow);
-      z-index: 3;
-    }
-
-    .tl-item.left .polaroid { transform: rotate(-0.45deg); }
-    .tl-item.right .polaroid { transform: rotate(0.45deg); }
-
-    .year-badge {
-      display: inline-block;
+    .fact-box h3 {
       font-family: 'Kalam', cursive;
-      font-weight: 700;
-      font-size: 0.95rem;
-      background: var(--yellow);
-      color: #111;
-      padding: 2px 10px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      border: 1.5px solid #111;
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: 1.2rem;
     }
 
-    .timeline.post .year-badge {
-      background: var(--green);
-    }
-
-    .place-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      color: var(--cyan);
-      margin-left: 8px;
-      border: 1px dashed var(--cyan);
-      border-radius: 6px;
-      padding: 1px 7px;
-    }
-
-    .polaroid h3 {
-      font-family: 'Kalam', cursive;
-      font-size: 1.25rem;
-      margin: 4px 0 8px;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    .polaroid ul {
+    .fact-box ul {
       margin: 0;
       padding-left: 18px;
     }
 
-    .polaroid li {
-      margin-bottom: 4px;
-      color: #e6e6e6;
+    .fact-box li {
+      margin-bottom: 5px;
     }
 
-    .polaroid li strong {
+    .fact-box strong {
       color: var(--yellow);
     }
 
-    .hl-pink { color: var(--pink); font-weight: 700; }
-    .hl-cyan { color: var(--cyan); font-weight: 700; }
-    .hl-green { color: var(--green); font-weight: 700; }
-    .hl-orange { color: var(--orange); font-weight: 700; }
-
-    /* Highlighted text span */
+    /* Highlight span */
     .user-highlight {
       border-radius: 4px;
       padding: 0 3px;
       cursor: pointer;
-      transition: opacity 0.15s;
     }
     .user-highlight:hover {
       opacity: 0.8;
       text-decoration: line-through;
-    }
-
-    /* Exam Tip / Trap Box & Summary Cards */
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-
-    .tip-card {
-      background: #25202d;
-      border: 2px solid var(--purple);
-      border-bottom: 10px solid #3a2e4d;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .tip-card.correction {
-      background: #2b211e;
-      border-color: var(--orange);
-      border-bottom-color: #4f3224;
-    }
-
-    .tip-card h3 {
-      font-family: 'Kalam', cursive;
-      margin: 0 0 8px;
-      color: var(--purple);
-      font-size: 1.25rem;
-    }
-
-    .tip-card.correction h3 {
-      color: var(--orange);
     }
 
     /* Sticky Notes */
@@ -419,7 +313,7 @@
       color: #111;
       border: 2px solid #111;
       border-radius: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
       z-index: 5000;
       resize: both;
       overflow: auto;
@@ -433,16 +327,13 @@
       align-items: center;
       justify-content: space-between;
       padding: 5px 8px;
-      background: rgba(0, 0, 0, 0.14);
+      background: rgba(0,0,0,0.14);
       cursor: move;
       user-select: none;
       gap: 6px;
     }
 
-    .sticky-colors {
-      display: flex;
-      gap: 4px;
-    }
+    .sticky-colors { display: flex; gap: 4px; }
 
     .color-dot {
       width: 14px;
@@ -470,45 +361,22 @@
       line-height: 1.35;
       color: #111;
     }
-
-    /* Mobile Responsive Timeline */
-    @media (max-width: 820px) {
-      .timeline::before {
-        left: 20px;
-      }
-      .tl-item {
-        width: 100%;
-        padding-left: 48px;
-        padding-right: 10px;
-      }
-      .tl-item.left, .tl-item.right {
-        left: 0;
-      }
-      .tl-item.left .tl-dot, .tl-item.right .tl-dot {
-        left: 11px;
-        right: auto;
-      }
-      .tl-item.left .polaroid, .tl-item.right .polaroid {
-        transform: rotate(0deg);
-      }
-    }
   </style>
 </head>
 <body>
   <!-- Floating Interactive Action Bar -->
   <div class="action-bar no-export" id="actionBar">
-    <button class="action-btn btn-note" id="addNoteBtn" title="Add draggable sticky note">📝 ADD NOTES</button>
-    <button class="action-btn btn-highlight" id="highlightBtn" title="Toggle highlighter mode (click existing highlight to remove)">🖍️ HIGHLIGHT</button>
+    <button class="action-btn btn-note" id="addNoteBtn">📝 ADD NOTES</button>
+    <button class="action-btn btn-highlight" id="highlightBtn">🖍️ HIGHLIGHT</button>
     <input type="color" id="highlightColor" class="hl-color-picker" value="#ffd166" title="Choose highlight color" />
-    <button class="action-btn btn-copy" id="copyBtn" title="Copy clean Markdown notes for AI/quiz generation">📋 COPY</button>
-    <button class="action-btn btn-save" id="saveBtn" title="Save clean HTML snapshot (Clone-Save)">☁️ SAVE</button>
+    <button class="action-btn btn-copy" id="copyBtn">📋 COPY</button>
+    <button class="action-btn btn-save" id="saveBtn">☁️ SAVE</button>
   </div>
 
   <div class="container" id="boardRoot">
-    <!-- Board Header -->
     <header class="board-header">
-      <h1>📜 Socio-Religious Reform &amp; Caste Movements</h1>
-      <p>Chronological Master Visual Board • Pre-1857 &amp; Post-1857 • OPSC ASO Exam Special</p>
+      <h1>📚 Socio-Religious Reform, Caste, Women &amp; Education</h1>
+      <p>Complete Verified Category-Wise Tables • Zero-Omission Revision Board (OPSC ASO)</p>
     </header>
 
     <!-- Ultra-Short Quick Revision Sheet -->
@@ -516,687 +384,465 @@
       <h2>⚡ Ultra-Short Quick Revision Sheet</h2>
       <div class="rev-grid">
         <div class="rev-box">
-          <strong>Key Correction (Trap!):</strong><br />
-          Brahmo Samaj was officially founded as <strong>Brahmo Sabha in 1828</strong> (NOT 1820). In <strong>1820</strong>, R.R.M. Roy published <em>Precepts of Jesus</em>.
+          <strong>Brahmo Samaj Splits:</strong><br />
+          1828: Brahmo Sabha (R.R.M. Roy) • 1865: <strong>Adi</strong> (Debendranath) vs <strong>Brahmo Samaj of India</strong> (Keshab Sen) • 1878: <strong>Sadharan</strong> (Anand Mohan Bose).
         </div>
         <div class="rev-box pink">
-          <strong>Brahmo Samaj Splits:</strong><br />
-          <strong>1866 (1st Split):</strong> Adi (Debendranath) vs. Brahmo Samaj of India (Keshab Chandra Sen).<br />
-          <strong>1878 (2nd Split):</strong> Sadharan Brahmo Samaj (Ananda Mohan Bose).
+          <strong>High-Yield Books &amp; Papers:</strong><br />
+          <em>Mirat-ul-Akhbar</em> &amp; <em>Sambad Kaumudi</em> (Roy) • <em>Shome Prakash</em> (Vidyasagar) • <em>Satyarth Prakash</em> (Dayanand) • <em>Ghulamgiri</em> (Phule).
         </div>
         <div class="rev-box green">
-          <strong>Must-Know Anti-Caste Trio:</strong><br />
-          1873: <strong>Satyashodhak</strong> (Phule) • 1902: <strong>SNDP</strong> (Narayana Guru) • 1924: <strong>Bahishkrit Hitakarini</strong> (Ambedkar) • 1925: <strong>Self-Respect</strong> (Periyar).
+          <strong>Key Education Acts:</strong><br />
+          1813: ₹1 Lakh grant • 1835: Macaulay's Minute • 1854: Wood's Dispatch (Magna Carta) • 1882: Hunter • 1904: Univ. Act • 1917–19: Saddler • 1929: Hartog • 1944: Sargent.
         </div>
         <div class="rev-box orange">
-          <strong>Odisha Exam Special:</strong><br />
-          <strong>Mahima Dharma (Alekh Dharma), 1860s:</strong> Founded by Mahima Goswami (Joranda, Dhenkanal). Popularized by <strong>Bhima Bhoi</strong>.
+          <strong>Titles &amp; Quotes Trap:</strong><br />
+          <strong>Vivekananda</strong> name by Ajit Singh of Khetri • <strong>Periyar</strong> = "Socrates of South India" (UNESCO 1970) • <strong>Thakkar Bappa</strong> coined <em>'Adivasi'</em>.
         </div>
       </div>
     </section>
 
-    <!-- PART 1: PRE-1857 -->
-    <div class="phase-banner">
-      <h2>⏳ Part 1: Pre-1857 Movements (Verified &amp; Updated)</h2>
-      <div class="phase-line"></div>
-    </div>
-
-    <section class="timeline" id="pre1857Timeline">
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1815</span><span class="place-tag">Calcutta</span>
-          <h3>Atmiya Sabha</h3>
-          <ul>
-            <li><strong>Founder:</strong> Raja Ram Mohan Roy</li>
-            <li><strong>Core Motive / Key Point:</strong> Monotheism; opposed idolatry, caste rigidities, and meaningless rituals.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1820s</span><span class="place-tag">Patna (Center)</span>
-          <h3>Wahabi Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Syed Ahmad of Rae Bareli</li>
-            <li><strong>Core Motive / Key Point:</strong> Islamic revivalist movement; aimed to replace <em>Dar-ul-Harb</em> with <em>Dar-ul-Islam</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1826</span><span class="place-tag">Calcutta</span>
-          <h3>Young Bengal Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Henry Vivian Derozio</li>
-            <li><strong>Core Motive / Key Point:</strong> Radical rationalist movement at Hindu College; questioned orthodox traditions.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1827–31</span><span class="place-tag">Bengal</span>
-          <h3>Titu Mir's Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Mir Nithar Ali (Titu Mir)</li>
-            <li><strong>Core Motive / Key Point:</strong> Peasant/Islamic movement against Hindu landlords and British indigo planters.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1828</span><span class="place-tag">Calcutta</span>
-          <h3>Brahmo Samaj (Brahmo Sabha)</h3>
-          <ul>
-            <li><strong>Founder:</strong> Raja Ram Mohan Roy</li>
-            <li><strong>Core Motive / Key Point:</strong> Monotheism; opposed Sati, idol worship, caste system, and priesthood.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1829</span><span class="place-tag">Calcutta</span>
-          <h3>Abolition of Sati (Reg. XVII)</h3>
-          <ul>
-            <li><strong>Leader / Governor-General:</strong> Lord William Bentinck <em>(with R.R.M. Roy)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Declared Sati illegal and punishable.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1830</span><span class="place-tag">Calcutta</span>
-          <h3>Dharma Sabha</h3>
-          <ul>
-            <li><strong>Founder:</strong> Radhakanta Deb</li>
-            <li><strong>Core Motive / Key Point:</strong> Orthodox counter-movement defending Sati and opposing Brahmo Samaj.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1830s</span><span class="place-tag">East Bengal</span>
-          <h3>Faraizi Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Haji Shariatullah <em>(later Dudu Mian)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Islamic purification; fought against oppressive zamindars and British rule.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1839</span><span class="place-tag">Calcutta</span>
-          <h3>Tattvabodhini Sabha</h3>
-          <ul>
-            <li><strong>Founder:</strong> Debendranath Tagore</li>
-            <li><strong>Core Motive / Key Point:</strong> Study of Vedanta and India's past; published <em>Tattvabodhini Patrika</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1840</span><span class="place-tag">Punjab</span>
-          <h3>Kuka (Namdhari) Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Bhagat Jawahar Mal <em>(later Baba Ram Singh)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Sikh purification (anti-caste, anti-liquor); later turned anti-British.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1843</span><span class="place-tag">India</span>
-          <h3>Indian Slavery Act V</h3>
-          <ul>
-            <li><strong>Governor-General:</strong> Lord Ellenborough</li>
-            <li><strong>Core Motive / Key Point:</strong> Abolished slavery across British India.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1844</span><span class="place-tag">Surat</span>
-          <h3>Manav Dharma Sabha</h3>
-          <ul>
-            <li><strong>Founders:</strong> Durgaram Manchharam &amp; Dadoba Pandurang</li>
-            <li><strong>Core Motive / Key Point:</strong> Opposed caste restrictions; universal brotherhood.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1848</span><span class="place-tag">Pune</span>
-          <h3>First Girls' School</h3>
-          <ul>
-            <li><strong>Founders:</strong> Jyotirao &amp; Savitribai Phule</li>
-            <li><strong>Core Motive / Key Point:</strong> Opened at Bhide Wada for women and lower-caste education.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1849</span><span class="place-tag">Bombay</span>
-          <h3>Paramahansa Mandali</h3>
-          <ul>
-            <li><strong>Founders:</strong> Dadoba Pandurang &amp; Mehtaji Durgaram</li>
-            <li><strong>Core Motive / Key Point:</strong> Secret society aimed at breaking caste rules.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1849</span><span class="place-tag">Calcutta</span>
-          <h3>Bethune School</h3>
-          <ul>
-            <li><strong>Founder:</strong> J.E.D. Bethune <em>(Secy: I.C. Vidyasagar)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Secular education for women.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1850</span><span class="place-tag">India</span>
-          <h3>Caste Disabilities Removal Act</h3>
-          <ul>
-            <li><strong>Governor-General:</strong> Lord Dalhousie</li>
-            <li><strong>Core Motive / Key Point:</strong> Protected inheritance rights of religious converts (<em>Lex Loci Act</em>).</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1851</span><span class="place-tag">Bombay</span>
-          <h3>Rahnumai Mazdayasnan Sabha</h3>
-          <ul>
-            <li><strong>Founders:</strong> Naoroji Furdonji, Dadabhai Naoroji, S.S. Bengalee</li>
-            <li><strong>Core Motive / Key Point:</strong> <span class="hl-pink">Parsi reform</span>; purified Zoroastrianism, uplifted women. Journal: <em>Rast Goftar</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1856</span><span class="place-tag">Calcutta</span>
-          <h3>Hindu Widows' Remarriage Act</h3>
-          <ul>
-            <li><strong>Leader / Governor-General:</strong> Lord Canning <em>(led by I.C. Vidyasagar)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Legalized widow remarriage (Act XV of 1856).</li>
-          </ul>
-        </article>
+    <!-- TABLE 1: SOCIO-RELIGIOUS -->
+    <section class="table-card yellow">
+      <h2>1. Socio-Religious Reform Movements (Hindu, Parsi, Sikh &amp; General)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1815</td>
+              <td class="col-who"><strong>Raja Ram Mohan Roy</strong></td>
+              <td class="col-imp"><strong>Atmiya Sabha</strong> (Calcutta) — precursor to the Brahmo Samaj.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1825</td>
+              <td class="col-who"><strong>Raja Ram Mohan Roy</strong></td>
+              <td class="col-imp"><strong>Vedanta College</strong> (Calcutta) — taught both Indian and Western social/physical sciences.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1827</td>
+              <td class="col-who"><strong>Raja Ram Mohan Roy</strong></td>
+              <td class="col-imp">Petition against the <strong>Jury Act of 1827</strong> (which exempted Christians from trial by non-Christian jurors).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1828</td>
+              <td class="col-who"><strong>Raja Ram Mohan Roy</strong></td>
+              <td class="col-imp"><strong>Brahmo Samaj</strong> <em>(originally Brahmo Sabha)</em> — criticized Sati, casteism, and advocated widow remarriage. Assisted <strong>David Hare &amp; Alexander Duff</strong> in founding Hindu College, Calcutta. Books: <em>Precepts of Jesus</em>, <em>A Gift of Monotheists</em>. Papers: <em>Mirat-ul-Akhbar</em> (1st Persian newspaper), <em>Sambad Kaumudi</em> (Bengali). Travelled to UK in <strong>1830</strong> as ambassador of Mughal Emperor <strong>Akbar Shah II</strong>; visited France. Title: <em>"Father of the Indian Renaissance"</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">Late 1820s–Early 1830s</td>
+              <td class="col-who"><strong>Henry Louis Vivian Derozio</strong></td>
+              <td class="col-imp"><strong>Young Bengal Movement</strong> (Hindu College, Calcutta) — radical rationalist youth movement. Papers: <em>Hesperus</em>, <em>Calcutta Literary Gazette</em>, <em>India Gazette</em>. Poem: <em>To India - My Native Land</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1830</td>
+              <td class="col-who"><strong>Radhakant Deb</strong></td>
+              <td class="col-imp"><strong>Dharma Sabha</strong> — orthodox counter-movement opposing the abolition of Sati, yet actively promoted Western education even for girls.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1839</td>
+              <td class="col-who"><strong>Debendranath Tagore</strong></td>
+              <td class="col-imp"><strong>Tattvabodhini Sabha</strong> (Calcutta) — encouraged religious inquiries; started Bengali monthly <em>Tattvabodhini Patrika</em> (1843). After Roy's death (Bristol, 1833), <strong>Dwarka Nath Tagore</strong> and <strong>Pandit Rama Chandra Vidyavagish</strong> managed Brahmo Samaj until Debendranath joined in <strong>1841</strong>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1857</td>
+              <td class="col-who"><strong>Keshab Chandra Sen</strong></td>
+              <td class="col-imp"><strong>Sangat Sabha</strong> — formed within Brahmo Samaj to discuss spiritual and social problems.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1858</td>
+              <td class="col-who"><strong>Ishwar Chandra Vidyasagar</strong></td>
+              <td class="col-imp">Started Bengali newspaper <em><strong>Shome Prakash</strong></em>; key campaigner for widow remarriage, Secretary of Bethune School, and organized 35 girls' schools.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1861</td>
+              <td class="col-who"><strong>Tulsi Ram</strong> <em>(Shiv Dayal Saheb / Swami Maharaj)</em></td>
+              <td class="col-imp"><strong>Radhaswami Movement</strong> (Agra) — name given by Rai Saligram; preached one supreme being and the Guru's supreme position.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1861</td>
+              <td class="col-who"><strong>Manmohan Ghosh &amp; Debendranath Tagore</strong></td>
+              <td class="col-imp"><em><strong>Indian Mirror</strong></em> (fortnightly newspaper from Calcutta); Keshab Chandra Sen later converted it into a daily.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1864</td>
+              <td class="col-who"><strong>Sridharalu Naidu &amp; Keshab Chandra Sen</strong></td>
+              <td class="col-imp"><strong>Veda Samaj</strong> (Madras) — called <em>"Brahmo Samaj of South"</em>; translated Brahmo Dharma books into Tamil and Telugu.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1865 <em>(1st split)</em></td>
+              <td class="col-who"><strong>Debendranath Tagore / Keshab Chandra Sen</strong></td>
+              <td class="col-imp"><strong>Brahmo Samaj Split</strong> — divided into <strong>Adi Brahmo Samaj</strong> (Debendranath) and <strong>Brahmo Samaj of India</strong> (Keshab Chandra Sen). In <strong>1868</strong>, Keshab laid foundation of <strong>Tabernacle of New Dispensation</strong> (consecrated Aug 22, 1869).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1867</td>
+              <td class="col-who"><strong>Atmaram Panduranga</strong></td>
+              <td class="col-imp"><strong>Prarthana Samaj</strong> (Bombay) — monotheism; influenced by Maratha saints (Namdev, Tukaram, Ramdas). <strong>M.G. Ranade</strong> (famous spokesperson; <em>Political Guru of A.O. Hume</em> &amp; <em>Father of Indian Renaissance in Western India</em>); <strong>R.G. Bhandarkar</strong> and <strong>N.G. Chandavarkar</strong> spread it widely.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1870</td>
+              <td class="col-who"><strong>Keshab Chandra Sen</strong></td>
+              <td class="col-imp"><strong>Indian Reform Association</strong> — secular side of Brahmo Samaj.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1870</td>
+              <td class="col-who"><strong>S.H. Chiplunkar, G.V. Joshi, M.G. Ranade</strong></td>
+              <td class="col-imp"><strong>Poona Sarvajanik Sabha</strong> — mediating body between government and people; popularized peasants' legal rights.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1874–1908</td>
+              <td class="col-who"><strong>Kandukuri Veeresalingam Pantulu</strong></td>
+              <td class="col-imp"><em>"Father of Renaissance Movement in Telugu"</em> / <em>"Raja Rammohan Roy of Andhra."</em> School in <strong>Dowlaishwaram (1874)</strong>, <strong>Rajahmundri Social Reform Association (1878)</strong>, <strong>Brahmo Mandir (1887)</strong>, <strong>Hithakarini School (1908)</strong>. Novel: <em>Rajasekhara Charitramu</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1875 <em>(April)</em></td>
+              <td class="col-who"><strong>Swami Dayanand Saraswati</strong> <em>(Moolshankar)</em></td>
+              <td class="col-imp"><strong>Arya Samaj</strong> (Bombay) — <em>"Go back to the Vedas"</em>, <strong>'Swarajya' (1876)</strong> / <em>"India for the Indians"</em>, advocated <strong>Hindi</strong> as national language, <strong>Shuddhi movement</strong>. Books: <em>Satyarth Prakash</em>, <em>Veda Bhashya Bhumika</em>. <em>"Martin Luther of India."</em> Key leaders: <strong>Lala Hansraj</strong> &amp; <strong>Gurudatta Vidyarthi</strong> (DAV Lahore, 1886), <strong>Swami Shraddhanand</strong> (Gurukul Kangri, 1902), <strong>Pandit Lekh Ram</strong>, <strong>Lala Lajpat Rai</strong>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1875 <em>(Sept)</em></td>
+              <td class="col-who"><strong>Madam H.P. Blavatsky &amp; Col. H.S. Olcott</strong></td>
+              <td class="col-imp"><strong>Theosophical Society</strong> (US; shifted to <strong>Adyar, Madras in 1882</strong>). <strong>Annie Besant</strong> (President 1907) founded Central Hindu College (1898), which became BHU (1916).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1877</td>
+              <td class="col-who"><strong>Gopal Hari Deshmukh</strong> <em>(Lokahitawadi)</em></td>
+              <td class="col-imp">Attended the <strong>Delhi Durbar in 1877</strong> wearing handspun khadi cloth as a votary of national self-reliance.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1878</td>
+              <td class="col-who"><strong>Anand Mohan Bose</strong> <em>(1st President)</em></td>
+              <td class="col-imp"><strong>Sadharan Brahmo Samaj</strong> — formed after 2nd split (Keshab's daughter's child marriage). Supporters: <strong>Shivnath Shastri, Bipin Chandra Pal, Dwarikanath Ganguli, Surendra Nath Banerji</strong>. Keshab then started <strong>Naba Bidhan / New Dispensation</strong>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1887</td>
+              <td class="col-who"><strong>M.G. Ranade &amp; Raghunath Rao</strong></td>
+              <td class="col-imp"><strong>Indian (National) Social Conference</strong> — social reform cell of INC; opposed polygamy, kulinism, and child marriage; encouraged intercaste marriage.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1887</td>
+              <td class="col-who"><strong>Shiv Narain Agnihotri</strong></td>
+              <td class="col-imp"><strong>Deva Samaj</strong> — preached high moral/social conduct; book <em>Deva Shastra</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1897</td>
+              <td class="col-who"><strong>Swami Vivekananda</strong> <em>(Narendranath Dutta)</em></td>
+              <td class="col-imp"><strong>Ramakrishna Mission</strong> — neo-Hinduism, <em>"Yatra jiv, tatra shiv."</em> Guru: Ramakrishna Paramhans (<em>Gadadhar Chattopadhyay</em>, married to <em>Sarada Devi</em>). Name <strong>"Vivekananda"</strong> suggested by <strong>Ajit Singh of Khetri</strong>. Left for Chicago May 31, 1893. Met <strong>Margaret Elizabeth Noble (Sister Nivedita)</strong> in 1895. Books: <em>Raja Yoga</em> (1896), <em>Lectures from Colombo to Almora</em>. Papers: <em>Prabuddha Bharat</em>, <em>Udbodhana</em>. Jan 12 = National Youth Day.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1905</td>
+              <td class="col-who"><strong>Gopal Krishna Gokhale</strong></td>
+              <td class="col-imp"><strong>Servants of India Society</strong> (Poona) — famine relief and tribal welfare; members: <strong>M.C. Setalvad, B.N. Rao, Alladi Krishnaswami Ayyar</strong>, and <strong>Thakkar Bappa</strong> (coined the word <strong>'Adivasi'</strong>).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1911</td>
+              <td class="col-who"><strong>N.M. Joshi</strong></td>
+              <td class="col-imp"><strong>Social Service League</strong> (Bombay) — also founded <strong>AITUC (1920)</strong> and <strong>Indian Trades Union Federation</strong>. <em>(Note: <strong>N.M. Lokhande</strong> is considered a pioneer in organizing the Labour Movement in British India.)</em></td>
+            </tr>
+            <tr>
+              <td class="col-when">1914</td>
+              <td class="col-who"><strong>Hridayanath Kunzru</strong></td>
+              <td class="col-imp"><strong>Seva Samiti</strong> (Allahabad) — improve status of suffering classes and reform criminals.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1914</td>
+              <td class="col-who"><strong>Shri Ram Bajpai</strong></td>
+              <td class="col-imp"><strong>Seva Samiti Boys' Scouts Association</strong> — complete Indianization of Boys Scouts Movement.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- PART 2: POST-1857 -->
-    <div class="phase-banner post">
-      <h2>🚀 Part 2: Post-1857 Movements (Complete List)</h2>
-      <div class="phase-line"></div>
-    </div>
-
-    <section class="timeline post" id="post1857Timeline">
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1861</span><span class="place-tag">Agra</span>
-          <h3>Radha Soami Satsang</h3>
-          <ul>
-            <li><strong>Founder:</strong> Shiv Dayal Saheb <em>(Swamiji Maharaj)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> One Supreme Being, importance of Guru, simple living.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1866</span><span class="place-tag">Calcutta</span>
-          <h3>Brahmo Samaj of India (Split)</h3>
-          <ul>
-            <li><strong>Founder:</strong> Keshab Chandra Sen</li>
-            <li><strong>Core Motive / Key Point:</strong> Progressive split from Debendranath Tagore's <strong>Adi Brahmo Samaj</strong>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1866</span><span class="place-tag">Deoband (UP)</span>
-          <h3>Deoband Movement</h3>
-          <ul>
-            <li><strong>Founders:</strong> Mohammad Qasim Nanotavi &amp; Rashid Ahmad Gangohi</li>
-            <li><strong>Core Motive / Key Point:</strong> Orthodox Islamic revivalist; opposed Westernization and Sir Syed's Aligarh movement.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1867</span><span class="place-tag">Bombay</span>
-          <h3>Prarthana Samaj</h3>
-          <ul>
-            <li><strong>Founders:</strong> Atmaram Pandurang <em>(later M.G. Ranade)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Monotheism, widow remarriage, women's education, abolition of caste.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1873</span><span class="place-tag">Pune</span>
-          <h3>Satyashodhak Samaj</h3>
-          <ul>
-            <li><strong>Founder:</strong> Jyotirao Phule</li>
-            <li><strong>Core Motive / Key Point:</strong> <span class="hl-pink">Anti-caste</span>; fought Brahmanical supremacy, educated Shudras/women. Book: <em>Gulamgiri</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1873</span><span class="place-tag">Amritsar</span>
-          <h3>Singh Sabha Movement</h3>
-          <ul>
-            <li><strong>Founders:</strong> Thakur Singh Sandhanwalia &amp; Giani Gian Singh</li>
-            <li><strong>Core Motive / Key Point:</strong> Sikh revival; modern Western education + countering Christian missionaries.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1875</span><span class="place-tag">Bombay</span>
-          <h3>Arya Samaj</h3>
-          <ul>
-            <li><strong>Founder:</strong> Swami Dayananda Saraswati</li>
-            <li><strong>Core Motive / Key Point:</strong> <em>"Go back to the Vedas"</em>; opposed idolatry, child marriage, untouchability; <strong>Shuddhi movement</strong>. Book: <em>Satyarth Prakash</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1875</span><span class="place-tag">New York (HQ: Adyar, Madras, 1882)</span>
-          <h3>Theosophical Society</h3>
-          <ul>
-            <li><strong>Founders:</strong> H.P. Blavatsky &amp; Henry Olcott</li>
-            <li><strong>Core Motive / Key Point:</strong> Universal brotherhood, study of ancient religions/karma. Later led by <strong>Annie Besant</strong>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1875</span><span class="place-tag">Aligarh</span>
-          <h3>Aligarh Movement (MAO College)</h3>
-          <ul>
-            <li><strong>Founder:</strong> Sir Syed Ahmad Khan</li>
-            <li><strong>Core Motive / Key Point:</strong> Modern Western education and social reform among Indian Muslims.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1878</span><span class="place-tag">Calcutta</span>
-          <h3>Sadharan Brahmo Samaj</h3>
-          <ul>
-            <li><strong>Founders:</strong> Ananda Mohan Bose, Shivnath Shastri</li>
-            <li><strong>Core Motive / Key Point:</strong> Formed after 2nd split in Brahmo Samaj over child marriage of Keshab Sen's daughter.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1884</span><span class="place-tag">Pune</span>
-          <h3>Deccan Education Society</h3>
-          <ul>
-            <li><strong>Founders:</strong> G.G. Agarkar, Bal Gangadhar Tilak, V.S. Chiplunkar</li>
-            <li><strong>Core Motive / Key Point:</strong> Spread nationalistic and modern education (founded Fergusson College, 1885).</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1887</span><span class="place-tag">Madras</span>
-          <h3>Indian Social Conference</h3>
-          <ul>
-            <li><strong>Founders:</strong> M.G. Ranade &amp; Raghunath Rao</li>
-            <li><strong>Core Motive / Key Point:</strong> Social reform wing of INC; opposed child marriage and polygamy (<em>Pledge Movement</em>).</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1887</span><span class="place-tag">Lahore</span>
-          <h3>Dev Samaj</h3>
-          <ul>
-            <li><strong>Founder:</strong> Shiv Narayan Agnihotri</li>
-            <li><strong>Core Motive / Key Point:</strong> Emphasized eternity of the soul, ideal social behavior, anti-caste.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1889</span><span class="place-tag">Qadian (Punjab)</span>
-          <h3>Ahmadiyya Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> Mirza Ghulam Ahmad</li>
-            <li><strong>Core Motive / Key Point:</strong> Liberal Islamic reform; opposed Jihad, promoted Western education and peace.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1891</span><span class="place-tag">India</span>
-          <h3>Age of Consent Act</h3>
-          <ul>
-            <li><strong>Passed by:</strong> Lansdowne <em>(pushed by B.M. Malabari)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Raised minimum age of consent for girls from <strong>10 to 12 years</strong>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1894</span><span class="place-tag">Lucknow</span>
-          <h3>Nadwatul Ulama</h3>
-          <ul>
-            <li><strong>Founder:</strong> Shibli Numani</li>
-            <li><strong>Core Motive / Key Point:</strong> Balanced traditional Islamic studies with modern education.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1897</span><span class="place-tag">Belur (Calcutta)</span>
-          <h3>Ramakrishna Mission</h3>
-          <ul>
-            <li><strong>Founder:</strong> Swami Vivekananda</li>
-            <li><strong>Core Motive / Key Point:</strong> <em>"Service to man is service to God"</em>; neo-Vedanta, charity, education, social upliftment.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1902</span><span class="place-tag">Kerala</span>
-          <h3>SNDP Movement (Sri Narayana Dharma Paripalana)</h3>
-          <ul>
-            <li><strong>Founder:</strong> Sri Narayana Guru</li>
-            <li><strong>Core Motive / Key Point:</strong> Upliftment of <strong>Ezhava</strong> community; <em>"One Caste, One Religion, One God for Mankind."</em></li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1905</span><span class="place-tag">Pune</span>
-          <h3>Servants of India Society</h3>
-          <ul>
-            <li><strong>Founder:</strong> Gopal Krishna Gokhale</li>
-            <li><strong>Core Motive / Key Point:</strong> Trained national missionaries for selfless service and social upliftment.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1906</span><span class="place-tag">Bombay</span>
-          <h3>Depressed Classes Mission</h3>
-          <ul>
-            <li><strong>Founder:</strong> V.R. Shinde</li>
-            <li><strong>Core Motive / Key Point:</strong> Abolition of untouchability and education of depressed classes.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1909</span><span class="place-tag">Pune</span>
-          <h3>Poona Seva Sadan</h3>
-          <ul>
-            <li><strong>Founders:</strong> Ramabai Ranade &amp; G.K. Devadhar</li>
-            <li><strong>Core Motive / Key Point:</strong> Upliftment and vocational education of women.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1910</span><span class="place-tag">Allahabad</span>
-          <h3>Bharat Stree Mahamandal</h3>
-          <ul>
-            <li><strong>Founder:</strong> Sarala Devi Chaudhurani</li>
-            <li><strong>Core Motive / Key Point:</strong> <span class="hl-cyan">First major all-India women's organization</span>; female education and abolition of purdah.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1911</span><span class="place-tag">Bombay</span>
-          <h3>Social Service League</h3>
-          <ul>
-            <li><strong>Founder:</strong> N.M. Joshi</li>
-            <li><strong>Core Motive / Key Point:</strong> Improved living and working conditions of the poor and laborers.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1914</span><span class="place-tag">Allahabad</span>
-          <h3>Seva Samiti</h3>
-          <ul>
-            <li><strong>Founder:</strong> Hriday Nath Kunzru</li>
-            <li><strong>Core Motive / Key Point:</strong> Social welfare, education, and relief work.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1916</span><span class="place-tag">Madras</span>
-          <h3>Justice Party (South Indian Liberal Federation)</h3>
-          <ul>
-            <li><strong>Founders:</strong> C.N. Mudaliar, T.M. Nair, P. Tyagaraya</li>
-            <li><strong>Core Motive / Key Point:</strong> <span class="hl-pink">Non-Brahmin movement</span> demanding political/job representation for non-Brahmins.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1920</span><span class="place-tag">Punjab</span>
-          <h3>Akali Movement (Gurudwara Reform)</h3>
-          <ul>
-            <li><strong>Founders:</strong> Sikh reformers <em>(SGPC formed)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Freed Sikh Gurudwaras from corrupt British-backed <em>Mahants</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1924</span><span class="place-tag">Travancore (Kerala)</span>
-          <h3>Vaikom Satyagraha</h3>
-          <ul>
-            <li><strong>Leaders:</strong> T.K. Madhavan, K. Kelappan, E.V. Ramasamy</li>
-            <li><strong>Core Motive / Key Point:</strong> First major temple-entry/road-access satyagraha for untouchables.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1924</span><span class="place-tag">Bombay</span>
-          <h3>Bahishkrit Hitakarini Sabha</h3>
-          <ul>
-            <li><strong>Founder:</strong> Dr. B.R. Ambedkar</li>
-            <li><strong>Core Motive / Key Point:</strong> <em>"Educate, Agitate, Organize"</em>; upliftment of Dalits.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1925</span><span class="place-tag">Tamil Nadu</span>
-          <h3>Self-Respect Movement</h3>
-          <ul>
-            <li><strong>Founder:</strong> E.V. Ramasamy Naicker (<em>Periyar</em>)</li>
-            <li><strong>Core Motive / Key Point:</strong> Radical <span class="hl-pink">anti-Brahmin</span> and rationalist movement; rejected caste and Hindu rituals.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1927</span><span class="place-tag">Mahad (Maharashtra)</span>
-          <h3>Mahad Satyagraha</h3>
-          <ul>
-            <li><strong>Founder:</strong> Dr. B.R. Ambedkar</li>
-            <li><strong>Core Motive / Key Point:</strong> Asserted Dalits' right to drink water from public Chavdar Tank; burned <em>Manusmriti</em>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1929</span><span class="place-tag">India</span>
-          <h3>Sarda Act (Child Marriage Restraint Act)</h3>
-          <ul>
-            <li><strong>Proposer:</strong> Harbilas Sarda</li>
-            <li><strong>Core Motive / Key Point:</strong> Raised minimum marriage age to <strong>14 (girls)</strong> and <strong>18 (boys)</strong>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item right">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1931</span><span class="place-tag">Kerala</span>
-          <h3>Guruvayur Satyagraha</h3>
-          <ul>
-            <li><strong>Leaders:</strong> K. Kelappan <em>(with A.K. Gopalan)</em></li>
-            <li><strong>Core Motive / Key Point:</strong> Temple entry movement for untouchables.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="tl-item left">
-        <div class="tl-dot"></div>
-        <article class="polaroid">
-          <span class="year-badge">1932</span><span class="place-tag">Pune / Delhi</span>
-          <h3>Harijan Sevak Sangh</h3>
-          <ul>
-            <li><strong>Founder:</strong> Mahatma Gandhi</li>
-            <li><strong>Core Motive / Key Point:</strong> Eradication of untouchability; published weekly <em>Harijan</em>.</li>
-          </ul>
-        </article>
+    <!-- TABLE 2: ISLAMIC REFORMS -->
+    <section class="table-card green">
+      <h2>2. Islamic Socio-Religious Reform Movements</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1818</td>
+              <td class="col-who"><strong>Haji Shariatullah</strong></td>
+              <td class="col-imp"><strong>Faraizi Movement</strong> (East Bengal) — urged Muslims to give up un-Islamic practices; leader called <em>Ustad</em>, disciples called <em>Shagird</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1866</td>
+              <td class="col-who"><strong>Muhammad Qasim Nanautavi &amp; Rashid Ahmed Gangohi</strong></td>
+              <td class="col-imp"><strong>Deoband Movement</strong> (<em>Dar-ul-Ulum</em>, Deoband) — classical Islamic revivalism; opposed Western education and culture.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1875</td>
+              <td class="col-who"><strong>Sir Syed Ahmad Khan</strong></td>
+              <td class="col-imp"><strong>Aligarh Movement</strong> — Scientific Society (1864), <em>Tahzib-al-akhlaq</em> (1870), Aligarh school (1875) &rarr; <strong>Muhammadan Anglo-Oriental College (1877)</strong> (1st Principal: Theodore Beck) &rarr; Aligarh Muslim University.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1889</td>
+              <td class="col-who"><strong>Mirza Ghulam Ahmad</strong></td>
+              <td class="col-imp"><strong>The Ahmediya Movement</strong> (Gurdaspur) — opposed sacred wars, promoted universal religion and fraternal relations.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- EXAM TIPS & ODISHA SPECIAL -->
-    <div class="phase-banner odisha">
-      <h2>🎯 Exam-Tip Summary &amp; Odisha Connection (OPSC ASO)</h2>
-      <div class="phase-line"></div>
-    </div>
-
-    <section class="tips-grid" id="examTips">
-      <div class="tip-card correction">
-        <h3>⚠️ Brahmo Samaj Splits to Remember</h3>
-        <ul>
-          <li><strong>1828:</strong> Founded as Brahmo Sabha by Raja Ram Mohan Roy.</li>
-          <li><strong>1866 (1st Split):</strong> <em>Adi Brahmo Samaj</em> (Debendranath Tagore) vs. <em>Brahmo Samaj of India</em> (Keshab Chandra Sen).</li>
-          <li><strong>1878 (2nd Split):</strong> <em>Sadharan Brahmo Samaj</em> (Ananda Mohan Bose &amp; Shivnath Shastri).</li>
-        </ul>
+    <!-- TABLE 3: CASTE & ANTI-UNTOUCHABILITY -->
+    <section class="table-card pink">
+      <h2>3. Caste &amp; Anti-Untouchability Movements</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1873</td>
+              <td class="col-who"><strong>Jyotirao Phule</strong></td>
+              <td class="col-imp"><strong>Satya Shodhak Samaj</strong> — fought Brahmanic domination and educated lower castes. Books: <em>Ghulamgiri</em>, <em>Sarvajanik Satyadharma Pustak</em>. Opened a <strong>home for widows (1854)</strong>. Given title <em>Mahatma</em> (1888) by V.K. Vandekar.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1888</td>
+              <td class="col-who"><strong>Sree Narayana Guru Swamy</strong></td>
+              <td class="col-imp"><strong>SNDP Movement</strong> (Kerala) — upliftment of <strong>Ezhavas</strong>; installed stone from river Neyyar at Aruvippuram as idol on Shivratri.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1916</td>
+              <td class="col-who"><strong>Dr. T.M. Nair, Sir Pitti Theagaraya Chettiar, Raja of Panagal</strong></td>
+              <td class="col-imp"><strong>Justice Party Movement (SILF)</strong> — protested Brahmin dominance in government, education, and politics. Newspaper: <em>Justice</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1924</td>
+              <td class="col-who"><strong>Dr. B.R. Ambedkar</strong></td>
+              <td class="col-imp"><strong>Depressed Classes Institute (<em>Bahishkrit Hitakarini Sabha</em>)</strong> (Bombay) — followed by Marathi fortnightly <em>Bahishkrit Bharat</em> (<strong>1927</strong>) and <em>Samaj Samata Sangha</em> (<strong>1927</strong>).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1924–25</td>
+              <td class="col-who"><strong>K. Kelappan, T.K. Madhavan, E.V. Ramasami</strong></td>
+              <td class="col-imp"><strong>Vaikom Satyagraha</strong> (Travancore, Kerala) — temple entry / public road access to Sri Mahadeva Temple <em>(supported by Gandhiji)</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1925</td>
+              <td class="col-who"><strong>E.V. Ramasami Periyar</strong></td>
+              <td class="col-imp"><strong>Self Respect Movement</strong> (Tamil Nadu) — radical anti-Brahmin movement; titled <strong>"Socrates of South India"</strong> by UNESCO (1970); journals <em>Kudi Arasu</em>, <em>Viduthalai</em>; weddings without Brahmins; burnt <em>Manusmriti</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1927 <em>(March)</em></td>
+              <td class="col-who"><strong>Dr. B.R. Ambedkar</strong></td>
+              <td class="col-imp"><strong>Mahad Satyagraha</strong> (Raigad) — led 2,500 untouchables to drink from Chawdar tank; burnt <em>Manusmriti</em> in Dec 1927.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1936</td>
+              <td class="col-who"><strong>Dr. B.R. Ambedkar</strong></td>
+              <td class="col-imp"><strong>Independent Labour Party</strong> — later transformed into the <strong>All-India Scheduled Castes Federation</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
-      <div class="tip-card">
-        <h3>🏛️ Key Odisha Connection</h3>
-        <ul>
-          <li><strong>Mahima Dharma (Alekh Dharma):</strong> Founded by <strong>Mahima Goswami</strong> in the <strong>1860s</strong> (Joranda, Dhenkanal).</li>
-          <li>Strongly opposed idol worship and caste discrimination.</li>
-          <li>Popularized by <strong>Bhima Bhoi</strong>: <em>"Mo jivana pachhe narke padithau, jagata uddhara heu."</em></li>
-        </ul>
+    <!-- TABLE 4: WOMEN & SOCIAL LEGISLATIONS -->
+    <section class="table-card purple">
+      <h2>4. Women's Organizations &amp; Social Legislations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1795 &amp; 1804</td>
+              <td class="col-who"><strong>British Government</strong></td>
+              <td class="col-imp"><strong>Bengal Regulations</strong> — declared female infanticide illegal and equivalent to murder <em>(followed by the <strong>1870 Act</strong> making birth registration compulsory)</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1848</td>
+              <td class="col-who"><strong>Jyotirao Phule &amp; Savitribai Phule</strong></td>
+              <td class="col-imp"><strong>India's First Girls' School</strong> (Bhide Wada, Poona) — Savitribai remembered as India's first female teacher.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1854</td>
+              <td class="col-who"><strong>Jyotirao Phule</strong></td>
+              <td class="col-imp">Opened a <strong>home for widows</strong> in Maharashtra (alongside the orphanage for widows).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1872</td>
+              <td class="col-who"><strong>British Government</strong></td>
+              <td class="col-imp"><strong>Native Marriage Act (Civil Marriage Act)</strong> — aimed to prohibit child marriage <em>(limited impact)</em>; <strong>Indian Christian Marriage Act (1872)</strong> set minimum age at 21 (groom) and 18 (bride).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1880s <em>(after 1878)</em></td>
+              <td class="col-who"><strong>Pandita Ramabai Saraswati</strong></td>
+              <td class="col-imp"><strong>Arya Mahila Samaj</strong> — worked for women's education; pleaded before the English Education Commission (leading to medical education at <strong>Lady Dufferin College, Calcutta</strong>). First woman given titles <em>Pandita</em> and <em>Saraswati</em> (Calcutta Univ., 1878); 1 of 10 women delegates at <strong>1889 INC session</strong>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1891</td>
+              <td class="col-who"><strong>Behramji M. Malabari</strong> <em>(Parsi reformer)</em></td>
+              <td class="col-imp"><strong>Age of Consent Act</strong> — raised minimum age of consent for girls from <strong>10 to 12 years</strong>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1904</td>
+              <td class="col-who"><strong>Ramabai Ranade</strong></td>
+              <td class="col-imp"><strong>Ladies' Social Conference (Bharat Mahila Parishad)</strong> (Bombay) — under parent organization National Social Conference.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1910</td>
+              <td class="col-who"><strong>Sarla Devi Chaudhurani</strong></td>
+              <td class="col-imp"><strong>Bharat Stree Mahamandal</strong> (Allahabad) — first major Indian women's organization set up by a woman; female education and abolition of purdah.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1916</td>
+              <td class="col-who"><strong>D.K. Karve</strong></td>
+              <td class="col-imp"><strong>SNDT Women's University</strong> (Bombay) — India's first women's university.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1925</td>
+              <td class="col-who"><strong>Mehribai Tata</strong></td>
+              <td class="col-imp"><strong>National Council of Women in India</strong> — national branch of International Council of Women.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1927</td>
+              <td class="col-who"><strong>Margaret Cousins</strong></td>
+              <td class="col-imp"><strong>All India Women's Conference (AIWC)</strong> — women's organization with an egalitarian approach.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1930</td>
+              <td class="col-who"><strong>British Government</strong></td>
+              <td class="col-imp"><strong>Sarda Act (Child Marriage Restraint Act)</strong> — raised minimum marriage age to <strong>18 (boys)</strong> and <strong>14 (girls)</strong> <em>(later amended in 1978 to 21 and 18)</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TABLE 5: EDUCATION -->
+    <section class="table-card cyan">
+      <h2>5. Education Policies, Commissions &amp; Institutions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1781</td>
+              <td class="col-who"><strong>Warren Hastings</strong></td>
+              <td class="col-imp"><strong>Calcutta Madrasa</strong> — set up for the study of Persian and Arabic.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1784</td>
+              <td class="col-who"><strong>William Jones</strong></td>
+              <td class="col-imp"><strong>Asiatic Society of Bengal</strong> — collected old manuscripts of India.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1791</td>
+              <td class="col-who"><strong>Jonathan Duncan</strong></td>
+              <td class="col-imp"><strong>Banaras Sanskrit College</strong> — for cultivating Hindu laws, literature, and religion.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1813</td>
+              <td class="col-who"><strong>British Parliament</strong></td>
+              <td class="col-imp"><strong>Charter Act of 1813</strong> — provided a yearly fund of <strong>₹1,00,000</strong> for promoting literature and sciences among Indian subjects.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1823</td>
+              <td class="col-who"><strong>British Government</strong></td>
+              <td class="col-imp"><strong>General Committee of Public Instruction (GCPI)</strong> — 10-member committee split between <strong>Orientalists</strong> (H.T. Prinsep, H.T. Colebrooke) and <strong>Anglicists</strong> (Charles Grant, James Mill, T.B. Macaulay).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1835</td>
+              <td class="col-who"><strong>T.B. Macaulay</strong> <em>(accepted by Bentinck)</em></td>
+              <td class="col-imp"><strong>Macaulay's Minute</strong> (Feb 2, 1835; accepted Mar 7, 1835) — promoted Western learning in English medium for upper classes (<em>Downward Filtration Theory</em>).</td>
+            </tr>
+            <tr>
+              <td class="col-when">1854</td>
+              <td class="col-who"><strong>Charles Wood</strong></td>
+              <td class="col-imp"><strong>Wood's Education Dispatch</strong> — <em>"Magna Carta of English Education in India."</em> Repudiated Downward Filtration; recommended primary (vernacular), high school (Anglo-vernacular), college (English); universities at Calcutta, Bombay, and Madras (<strong>1857</strong>); grants-in-aid. In <strong>1858</strong>, <strong>Joddu Nath Bose</strong> and <strong>Bankim Chandra Chatterjee</strong> became the first graduates of Calcutta University.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1882</td>
+              <td class="col-who"><strong>William Hunter</strong></td>
+              <td class="col-imp"><strong>William Hunter Commission</strong> — primary education in vernacular, transfer to district/municipal boards, separate rural/urban funds, emphasis on female education.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1884</td>
+              <td class="col-who"><strong>Vishnushastri Chiplunkar, B.G. Tilak, G.G. Agarkar</strong></td>
+              <td class="col-imp"><strong>Deccan Education Society</strong> (Pune) — founded <strong>Fergusson College (1884)</strong> <em>(also New English School, 1880)</em>.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1902 / 1904</td>
+              <td class="col-who"><strong>Thomas Raleigh / British Govt</strong></td>
+              <td class="col-imp"><strong>Raleigh Commission (1902) &amp; Indian Universities Act (1904)</strong> — strict affiliation of private colleges; government veto over senate regulations; ₹5 lakh/year grant for 5 years.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1917–19</td>
+              <td class="col-who"><strong>Michael Sadler</strong></td>
+              <td class="col-imp"><strong>Saddler University Commission</strong> — studied Calcutta University; stated secondary education improvement is a precondition for university education.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1929</td>
+              <td class="col-who"><strong>Philip Hartog</strong></td>
+              <td class="col-imp"><strong>Hartog Committee</strong> — primary education emphasis without hasty expansion; only deserving students for high school/intermediate.</td>
+            </tr>
+            <tr>
+              <td class="col-when">1944</td>
+              <td class="col-who"><strong>John Sargent</strong></td>
+              <td class="col-imp"><strong>Sergeant Plan of Education</strong> — pre-primary (3–6 yrs), free/universal elementary (6–11 yrs), high school (11–17 yrs).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TABLE 6: PEASANT MOVEMENT -->
+    <section class="table-card orange">
+      <h2>6. Peasant Movement (Included in Your Notes)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>When it came</th><th>Who brought it</th><th>Importance &amp; Major Points</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-when">1946–47</td>
+              <td class="col-who"><strong>Kisan Sabha</strong> <em>(CPI peasant front)</em></td>
+              <td class="col-imp"><strong>Tebhaga Movement</strong> (Bengal) — peasant demand to reduce landlord's crop share from half to <strong>one-third</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Extra Quotes & One-Liners -->
+    <section class="table-card purple">
+      <h2>💡 High-Yield Quote &amp; Extra One-Liners</h2>
+      <div class="facts-grid">
+        <div class="fact-box">
+          <h3>Famous Quote</h3>
+          <ul>
+            <li><strong>B.G. Tilak (Home Rule Movement):</strong> <em>"If a God were to tolerate untouchability, I wouldn't recognize him as God at all."</em></li>
+          </ul>
+        </div>
+        <div class="fact-box">
+          <h3>Labour Pioneer</h3>
+          <ul>
+            <li><strong>N.M. Lokhande:</strong> Considered a pioneer in organizing the <strong>Labour Movement</strong> in British India.</li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>
 
-  <!-- Container for dynamically created sticky notes -->
+  <!-- Container for Sticky Notes -->
   <div id="stickyLayer"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY_NOTES = 'opsc_socio_religious_notes_v1';
-      const STORAGE_KEY_HIGHLIGHTS = 'opsc_socio_religious_hl_v1';
+      const STORAGE_KEY_NOTES = 'opsc_socio_tables_notes_v1';
+      const STORAGE_KEY_HIGHLIGHTS = 'opsc_socio_tables_hl_v1';
 
       let highlightMode = false;
       const addNoteBtn = document.getElementById('addNoteBtn');
@@ -1211,8 +857,7 @@
         const r = parseInt(hex.substr(0, 2), 16);
         const g = parseInt(hex.substr(2, 2), 16);
         const b = parseInt(hex.substr(4, 2), 16);
-        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        return yiq >= 128 ? '#111111' : '#ffffff';
+        return (r * 299 + g * 587 + b * 114) / 1000 >= 128 ? '#111111' : '#ffffff';
       }
 
       /* ---------------- STICKY NOTES ---------------- */
@@ -1231,22 +876,18 @@
             text: el.querySelector('.sticky-body').innerHTML
           });
         });
-        try {
-          localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes)); } catch (e) {}
       }
 
       function createStickyNote(data = {}) {
-        const id = data.id || 'note_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
         const note = document.createElement('div');
         note.className = 'sticky-note';
-        note.dataset.id = id;
+        note.dataset.id = data.id || 'note_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
         note.style.left = data.left || Math.max(40, window.scrollX + 60) + 'px';
         note.style.top = data.top || Math.max(100, window.scrollY + 110) + 'px';
         if (data.width) note.style.width = data.width;
         if (data.height) note.style.height = data.height;
-        const bgColor = data.color || '#ffd166';
-        note.style.backgroundColor = bgColor;
+        note.style.backgroundColor = data.color || '#ffd166';
 
         const header = document.createElement('div');
         header.className = 'sticky-header';
@@ -1257,7 +898,6 @@
           const dot = document.createElement('div');
           dot.className = 'color-dot';
           dot.style.backgroundColor = c;
-          dot.title = 'Change note color';
           dot.addEventListener('click', (e) => {
             e.stopPropagation();
             note.style.backgroundColor = c;
@@ -1269,11 +909,7 @@
         const delBtn = document.createElement('button');
         delBtn.className = 'sticky-del';
         delBtn.textContent = '×';
-        delBtn.title = 'Delete note';
-        delBtn.addEventListener('click', () => {
-          note.remove();
-          saveNotesToStorage();
-        });
+        delBtn.addEventListener('click', () => { note.remove(); saveNotesToStorage(); });
 
         header.appendChild(colorsWrap);
         header.appendChild(delBtn);
@@ -1288,11 +924,7 @@
         note.appendChild(body);
         stickyLayer.appendChild(note);
 
-        // Dragging logic
-        let isDragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
-
+        let isDragging = false, offsetX = 0, offsetY = 0;
         header.addEventListener('mousedown', (e) => {
           if (e.target.classList.contains('color-dot') || e.target.classList.contains('sticky-del')) return;
           isDragging = true;
@@ -1315,10 +947,7 @@
           }
         });
 
-        // Save resize
-        const ro = new ResizeObserver(() => saveNotesToStorage());
-        ro.observe(note);
-
+        new ResizeObserver(() => saveNotesToStorage()).observe(note);
         return note;
       }
 
@@ -1336,9 +965,7 @@
       });
 
       function saveHighlightsState() {
-        try {
-          localStorage.setItem(STORAGE_KEY_HIGHLIGHTS, document.getElementById('boardRoot').innerHTML);
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY_HIGHLIGHTS, document.getElementById('boardRoot').innerHTML); } catch (e) {}
       }
 
       function attachHighlightUndoListeners() {
@@ -1370,29 +997,23 @@
 
         try {
           range.surroundContents(span);
-          sel.removeAllRanges();
-          attachHighlightUndoListeners();
-          saveHighlightsState();
         } catch (err) {
-          // Cross-node selection fallback
-          const frag = range.extractContents();
-          span.appendChild(frag);
+          span.appendChild(range.extractContents());
           range.insertNode(span);
-          sel.removeAllRanges();
-          attachHighlightUndoListeners();
-          saveHighlightsState();
         }
+        sel.removeAllRanges();
+        attachHighlightUndoListeners();
+        saveHighlightsState();
       });
 
       /* ---------------- COPY TO MARKDOWN ---------------- */
       function buildMarkdownExport() {
         let md = '';
-        const headerTitle = document.querySelector('.board-header h1')?.innerText?.trim();
-        const headerSub = document.querySelector('.board-header p')?.innerText?.trim();
-        if (headerTitle) md += `# ${headerTitle}\n`;
-        if (headerSub) md += `_${headerSub}_\n\n`;
+        const h1 = document.querySelector('.board-header h1')?.innerText?.trim();
+        const sub = document.querySelector('.board-header p')?.innerText?.trim();
+        if (h1) md += `# ${h1}\n`;
+        if (sub) md += `_${sub}_\n\n`;
 
-        // Ultra-short revision sheet
         const revSec = document.getElementById('quickRevision');
         if (revSec) {
           md += `## ${revSec.querySelector('h2')?.innerText?.trim() || 'Quick Revision'}\n`;
@@ -1402,57 +1023,39 @@
           md += '\n';
         }
 
-        // Pre-1857 Timeline
-        md += `## Part 1: Pre-1857 Movements\n\n`;
-        md += `| Year | Movement / Organization | Place | Details |\n`;
-        md += `| :--- | :--- | :--- | :--- |\n`;
-        document.querySelectorAll('#pre1857Timeline .polaroid').forEach((card) => {
-          const year = card.querySelector('.year-badge')?.innerText?.trim() || '';
-          const place = card.querySelector('.place-tag')?.innerText?.trim() || '';
-          const title = card.querySelector('h3')?.innerText?.trim() || '';
-          const details = Array.from(card.querySelectorAll('li'))
-            .map((li) => li.innerText.trim())
-            .join(' | ');
-          md += `| ${year} | ${title} | ${place} | ${details} |\n`;
-        });
-        md += '\n';
+        document.querySelectorAll('.table-card').forEach((card) => {
+          const title = card.querySelector('h2')?.innerText?.trim();
+          if (title) md += `## ${title}\n\n`;
 
-        // Post-1857 Timeline
-        md += `## Part 2: Post-1857 Movements\n\n`;
-        md += `| Year | Movement / Organization | Place | Details |\n`;
-        md += `| :--- | :--- | :--- | :--- |\n`;
-        document.querySelectorAll('#post1857Timeline .polaroid').forEach((card) => {
-          const year = card.querySelector('.year-badge')?.innerText?.trim() || '';
-          const place = card.querySelector('.place-tag')?.innerText?.trim() || '';
-          const title = card.querySelector('h3')?.innerText?.trim() || '';
-          const details = Array.from(card.querySelectorAll('li'))
-            .map((li) => li.innerText.trim())
-            .join(' | ');
-          md += `| ${year} | ${title} | ${place} | ${details} |\n`;
-        });
-        md += '\n';
+          const tbl = card.querySelector('table');
+          if (tbl) {
+            const headers = Array.from(tbl.querySelectorAll('thead th')).map((th) => th.innerText.trim());
+            md += `| ${headers.join(' | ')} |\n`;
+            md += `| ${headers.map(() => ':---').join(' | ')} |\n`;
+            tbl.querySelectorAll('tbody tr').forEach((tr) => {
+              const cells = Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.replace(/\n+/g, ' ').trim());
+              md += `| ${cells.join(' | ')} |\n`;
+            });
+            md += '\n';
+          }
 
-        // Exam Tips & Odisha
-        md += `## Exam Tips & Odisha Connection\n\n`;
-        document.querySelectorAll('#examTips .tip-card').forEach((card) => {
-          const title = card.querySelector('h3')?.innerText?.trim() || '';
-          md += `### ${title}\n`;
-          card.querySelectorAll('li').forEach((li) => {
-            md += `- ${li.innerText.trim()}\n`;
+          card.querySelectorAll('.fact-box').forEach((fb) => {
+            md += `### ${fb.querySelector('h3')?.innerText?.trim() || ''}\n`;
+            fb.querySelectorAll('li').forEach((li) => {
+              md += `- ${li.innerText.trim()}\n`;
+            });
+            md += '\n';
           });
-          md += '\n';
         });
 
-        // Sticky Notes
         const stickyNotes = document.querySelectorAll('.sticky-note');
         if (stickyNotes.length > 0) {
           md += `## My Added Sticky Notes\n\n`;
-          stickyNotes.forEach((note, idx) => {
-            const text = note.querySelector('.sticky-body')?.innerText?.trim();
-            if (text) md += `${idx + 1}. ${text.replace(/\n+/g, ' ')}\n`;
+          stickyNotes.forEach((n, idx) => {
+            const t = n.querySelector('.sticky-body')?.innerText?.trim();
+            if (t) md += `${idx + 1}. ${t.replace(/\n+/g, ' ')}\n`;
           });
         }
-
         return md.trim();
       }
 
@@ -1463,7 +1066,6 @@
           copyBtn.innerHTML = '✅ COPIED!';
           setTimeout(() => (copyBtn.innerHTML = orig), 2000);
         };
-
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(mdText).then(showCopied).catch(() => fallbackCopy(mdText, showCopied));
         } else {
@@ -1478,17 +1080,13 @@
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand('copy');
-          cb();
-        } catch (e) {}
+        try { document.execCommand('copy'); cb(); } catch (e) {}
         document.body.removeChild(ta);
       }
 
       /* ---------------- CLONE-SAVE ---------------- */
       saveBtn.addEventListener('click', () => {
         const cloneDoc = document.documentElement.cloneNode(true);
-        // Strip transient UI chrome safely on the clone without breaking active listeners
         const bar = cloneDoc.querySelector('#actionBar');
         if (bar) bar.remove();
 
@@ -1497,7 +1095,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'socio-religious-reforms-opsc-aso.html';
+        a.download = 'socio-religious-reforms-tables-opsc-aso.html';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1512,9 +1110,7 @@
       (function hydrate() {
         try {
           const savedHL = localStorage.getItem(STORAGE_KEY_HIGHLIGHTS);
-          if (savedHL) {
-            document.getElementById('boardRoot').innerHTML = savedHL;
-          }
+          if (savedHL) document.getElementById('boardRoot').innerHTML = savedHL;
           attachHighlightUndoListeners();
 
           const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
