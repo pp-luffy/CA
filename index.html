@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UPSC Hub - Sketchnote Edition</title>
+    <title>UPSC Hub - Shortnotes Edition</title>
     
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
@@ -98,12 +98,6 @@
         .streak-badge { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); font-family: 'Inter', sans-serif; text-shadow: none; }
         .toolbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         
-        .view-switch-bar { display: none; justify-content: center; margin-bottom: 20px; }
-        .switch-container { padding: 6px; display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-        .switch-btn { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 10px 20px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--text-muted); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 1px; }
-        .switch-btn.active { background: rgba(0, 240, 255, 0.1); color: var(--primary-blue); border-color: var(--primary-blue); box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.2), 0 0 10px rgba(0, 240, 255, 0.2); }
-        .switch-btn:hover:not(.active) { color: var(--primary-blue); border-color: var(--border-color); }
-
         .control-hub { display: none; padding: 16px 20px; margin-bottom: 22px; gap: 16px; flex-direction: column; width: 100%; }
         .search-row { display: flex; gap: 10px; align-items: center; width: 100%; }
         .search-input { width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: var(--text-dark); font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; transition: all 0.3s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
@@ -134,7 +128,7 @@
         .list-container { display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px; width: 100%; }
 
         .edition-box { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
-        .edition-box::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary-blue); box-shadow: 0 0 10px var(--primary-blue); transform: scaleY(0); transition: transform 0.3s ease; origin: top; }
+        .edition-box::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary-blue); box-shadow: 0 0 10px var(--primary-blue); transform: scaleY(0); transition: transform 0.3s ease; transform-origin: top; }
         .edition-box:hover::before { transform: scaleY(1); }
         .edition-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--primary-blue); background: rgba(0, 240, 255, 0.03); }
 
@@ -164,7 +158,7 @@
 
         mark { background-color: rgba(0, 240, 255, 0.2); padding: 2px 4px; border-radius: 4px; font-weight: bold; color: var(--primary-blue); box-shadow: 0 0 5px var(--neon-glow); }
 
-        #monthly-page, #reader-page, #shortnotes-page { display: none; width: 100%; }
+        #reader-page, #shortnotes-page { display: none; width: 100%; }
         
         @media (max-width: 768px) {
             body { padding: 12px 8px; }
@@ -175,7 +169,6 @@
             .filter-group { width: 100%; justify-content: space-between; }
             .filter-dropdown { width: 100%; }
             .edition-box { flex-direction: column; align-items: flex-start; }
-            .switch-btn { flex: 1; justify-content: center; font-size: 0.75rem; padding: 10px 4px; }
         }
     </style>
 </head>
@@ -183,7 +176,7 @@
 <div class="container">
     <div class="top-toolbar glass-panel">
         <div class="brand-title">
-            <span style="font-size: 1.4rem;">⎔</span> UPSC DATA HUB
+            <span style="font-size: 1.4rem;">⎔</span> SHORTNOTES HUB
             <div class="streak-badge" id="streak-counter">⚡ 0</div>
         </div>
         <div class="toolbar-actions">
@@ -192,14 +185,6 @@
             <button class="btn btn-amber" id="random-card-btn" style="display: none;">🎲 RANDOM</button>
             <button class="btn btn-success" id="master-export-btn" style="display: none;">📥 EXPORT</button>
             <button class="btn btn-outline" id="theme-btn" style="padding: 10px 14px;">☀️</button>
-        </div>
-    </div>
-
-    <div class="view-switch-bar" id="view-switch-bar">
-        <div class="switch-container glass-panel">
-            <button class="switch-btn active" id="switch-weekly-btn">📂 WEEKLY LOGS</button>
-            <button class="switch-btn" id="switch-monthly-btn">📅 MONTHLY LOGS</button>
-            <button class="switch-btn" id="switch-shortnotes-btn">📝 SHORTNOTES</button>
         </div>
     </div>
 
@@ -214,12 +199,7 @@
             <input type="text" class="search-input" id="global-search-input" placeholder="🔍 Query database nodes...">
         </div>
         <div class="filters-row">
-            <div class="filter-group" id="month-filter-group">
-                <span class="filter-label">CYCLE:</span>
-                <select id="month-dropdown" class="filter-dropdown"><option value="ALL">All Cycles</option></select>
-            </div>
-            
-            <div class="filter-group" id="subject-filter-group" style="display: none;">
+            <div class="filter-group" id="subject-filter-group">
                 <span class="filter-label">NODE:</span>
                 <select id="subject-dropdown" class="filter-dropdown"><option value="ALL">All Nodes</option></select>
             </div>
@@ -232,8 +212,6 @@
         </div>
     </div>
 
-    <div class="list-container" id="weeks-list"></div>
-    <div id="monthly-page"><div class="list-container" id="monthly-results"></div></div>
     <div id="shortnotes-page"><div class="list-container" id="shortnotes-results"></div></div>
 
     <div id="reader-page">
@@ -249,7 +227,7 @@
 <!-- Upload Modal -->
 <div id="upload-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; padding: 16px; backdrop-filter: blur(8px); align-items: center; justify-content: center;">
     <div class="glass-panel" style="padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--primary-blue); box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);">
-        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-blue); margin: 0; font-size: 1.4rem; text-shadow: 0 0 10px var(--neon-glow); text-transform: uppercase;">📤 UPLOAD DATA</h3>
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-blue); margin: 0; font-size: 1.4rem; text-shadow: 0 0 10px var(--neon-glow); text-transform: uppercase;">📤 UPLOAD SHORTNOTE</h3>
         
         <div>
             <label class="filter-label" style="display: block; margin-bottom: 6px;">AUTH TOKEN</label>
@@ -258,14 +236,6 @@
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <div style="flex: 1; min-width: 120px;">
-                <label class="filter-label" style="display: block; margin-bottom: 6px;">DIRECTORY</label>
-                <select id="upload-folder" class="search-input" style="padding: 10px 14px;">
-                    <option value="html/weekly">Weekly</option>
-                    <option value="html/monthly">Monthly</option>
-                    <option value="html/Shortnotes">Shortnotes</option>
-                </select>
-            </div>
-            <div style="flex: 1; min-width: 120px; display: none;" id="upload-subject-container">
                 <label class="filter-label" style="display: block; margin-bottom: 6px;">NODE (SUBJECT)</label>
                 <input type="text" id="upload-subject" class="search-input" placeholder="e.g. Polity" style="padding: 10px 14px;">
             </div>
@@ -299,37 +269,26 @@
     const refreshBtn = document.getElementById('refresh-btn');
     const masterExportBtn = document.getElementById('master-export-btn');
     const randomCardBtn = document.getElementById('random-card-btn');
-    const viewSwitchBar = document.getElementById('view-switch-bar');
     
-    const switchWeeklyBtn = document.getElementById('switch-weekly-btn');
-    const switchMonthlyBtn = document.getElementById('switch-monthly-btn');
-    const switchShortnotesBtn = document.getElementById('switch-shortnotes-btn');
-    
-    const monthlyPage = document.getElementById('monthly-page');
     const readerPage = document.getElementById('reader-page');
-    const weeksList = document.getElementById('weeks-list');
     const shortnotesPage = document.getElementById('shortnotes-page');
     
     const controlHub = document.getElementById('control-hub');
     const loadingBox = document.getElementById('loading-box');
     const loadingSubtext = document.getElementById('loading-subtext');
-    const monthlyResults = document.getElementById('monthly-results');
     const shortnotesResults = document.getElementById('shortnotes-results');
     
-    const monthDropdown = document.getElementById('month-dropdown');
     const subjectDropdown = document.getElementById('subject-dropdown');
-    const monthFilterGroup = document.getElementById('month-filter-group');
-    const subjectFilterGroup = document.getElementById('subject-filter-group');
     const globalSearchInput = document.getElementById('global-search-input');
     const streakCounter = document.getElementById('streak-counter');
     const backToHubBtn = document.getElementById('back-to-hub-btn');
     const readerTitle = document.getElementById('reader-title');
     const readerCardsContainer = document.getElementById('reader-cards-container');
 
-    let allFilesData = [], allMonthlyFilesData = [], allShortnotesFilesData = [];
-    let allExtractedCards = [], allMonthlyCards = [], allShortnotesCards = [];
-    let currentFilterMonth = 'ALL', currentFilterSubject = 'ALL', currentFilterTag = 'ALL', searchQuery = '', currentActiveTab = 'weekly';
-    let activeShortnoteSubject = null; // New state variable for subject grouping
+    let allShortnotesFilesData = [];
+    let allShortnotesCards = [];
+    let currentFilterSubject = 'ALL', currentFilterTag = 'ALL', searchQuery = '';
+    let activeShortnoteSubject = null;
     let bookmarkedCards = JSON.parse(localStorage.getItem('upsc_bookmarks') || '{}');
 
     // Theme Management
@@ -396,11 +355,12 @@
     }
 
     refreshBtn.addEventListener('click', () => {
-        weeksList.style.display = 'none'; monthlyPage.style.display = 'none'; shortnotesPage.style.display = 'none';
+        shortnotesPage.style.display = 'none';
         controlHub.style.display = 'none'; readerPage.style.display = 'none';
         loadingBox.style.display = 'block'; loadingSubtext.innerText = 'Refreshing Data Nodes...';
-        allFilesData = []; allMonthlyFilesData = []; allShortnotesFilesData = [];
-        allExtractedCards = []; allMonthlyCards = []; allShortnotesCards = [];
+        allShortnotesFilesData = [];
+        allShortnotesCards = [];
+        activeShortnoteSubject = null;
         initializeApp();
     });
 
@@ -420,9 +380,6 @@
         streakCounter.innerText = `⚡ ${streak}`;
     }
     updateStreak();
-
-    function getMonthName(monthNum) { const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; return months[parseInt(monthNum, 10) - 1] || monthNum; }
-    function getMonthFullName(monthNum) { const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; return months[parseInt(monthNum, 10) - 1] || monthNum; }
 
     function getGithubRepoDetails() {
         let owner = CONFIG.githubOwner, repo = CONFIG.githubRepo;
@@ -446,41 +403,20 @@
             
             repoVersion = manifest.timestamp || Date.now();
 
-            const filesList = (manifest.weekly || []).map(f => {
-                const match = f.match(/(\d{2})(\d{2})(\d{4})-(\d{2})(\d{2})(\d{4})/);
-                let startMonthYear = "Unknown", endMonthYear = "Unknown", formattedRange = f.replace('.html', '');
-                if (match) {
-                    const [_, d1, m1, y1, d2, m2, y2] = match;
-                    startMonthYear = `${getMonthFullName(m1)} ${y1}`;
-                    endMonthYear = `${getMonthFullName(m2)} ${y2}`;
-                    formattedRange = `${d1} ${getMonthName(m1)} - ${d2} ${getMonthName(m2)}, ${y2}`;
-                }
-                return { filename: f, startMonthYear, endMonthYear, formattedRange, cards: [], loaded: false };
-            });
-
-            const monthlyList = (manifest.monthly || []).map(f => {
-                const mMatch = f.match(/^(\d{2})(\d{4})\.html$/);
-                let displayTitle = f.replace('.html', ''), monthYearStr = displayTitle;
-                if (mMatch) { displayTitle = `${getMonthFullName(mMatch[1])} ${mMatch[2]}`; monthYearStr = displayTitle; }
-                return { filename: f, displayTitle, monthYearStr, cards: [], loaded: false };
-            });
-
             const snList = (manifest.shortnotes || []).map(sn => {
                 return { subject: sn.subject, filename: sn.filename, displayTitle: sn.filename.replace('.html', '').replace(/_/g, ' '), cards: [], loaded: false };
             });
 
-            allFilesData = filesList; allMonthlyFilesData = monthlyList; allShortnotesFilesData = snList;
+            allShortnotesFilesData = snList;
             
-            buildMonthDropdown(filesList, monthlyList);
             buildSubjectDropdown(snList);
             applyFiltersAndRender(); 
 
             loadingBox.style.display = 'none';
             masterExportBtn.style.display = 'inline-flex';
             randomCardBtn.style.display = 'inline-flex';
-            viewSwitchBar.style.display = 'flex';
             controlHub.style.display = 'flex';
-            triggerTabSwitch(currentActiveTab);
+            shortnotesPage.style.display = 'block';
 
             backgroundHydrateFiles();
 
@@ -505,7 +441,7 @@
                     const cObj = { 
                         id: cardId, filename: fileObj.filename, 
                         cardHTML: cardEl.outerHTML, cardText: cardEl.innerText.toLowerCase(),
-                        formattedRange: fileObj.formattedRange, displayTitle: fileObj.displayTitle, subject: fileObj.subject
+                        displayTitle: fileObj.displayTitle, subject: fileObj.subject
                     };
                     fileObj.cards.push(cObj);
                     listRef.push(cObj);
@@ -515,18 +451,7 @@
             } catch(e) { console.error("Hydration failed for", fileObj.filename); }
         }
 
-        for (let f of allFilesData) await hydrate(f, 'html/weekly', allExtractedCards, 'weekly');
-        for (let m of allMonthlyFilesData) await hydrate(m, 'html/monthly', allMonthlyCards, 'monthly');
         for (let sn of allShortnotesFilesData) await hydrate(sn, `html/Shortnotes/${sn.subject}`, allShortnotesCards, 'sn');
-    }
-
-    function buildMonthDropdown(files, monthlyFiles) {
-        const monthSet = new Set();
-        files.forEach(f => { monthSet.add(f.startMonthYear); monthSet.add(f.endMonthYear); });
-        monthlyFiles.forEach(m => { if (m.monthYearStr) monthSet.add(m.monthYearStr); });
-        let optionsHTML = `<option value="ALL">All Cycles</option>`;
-        Array.from(monthSet).forEach(m => { optionsHTML += `<option value="${m}">${m}</option>`; });
-        monthDropdown.innerHTML = optionsHTML;
     }
 
     function buildSubjectDropdown(snFiles) {
@@ -537,33 +462,12 @@
         subjectDropdown.innerHTML = optionsHTML;
     }
 
-    monthDropdown.addEventListener('change', (e) => { currentFilterMonth = e.target.value; applyFiltersAndRender(); });
-    subjectDropdown.addEventListener('change', (e) => { currentFilterSubject = e.target.value; applyFiltersAndRender(); });
+    subjectDropdown.addEventListener('change', (e) => { 
+        currentFilterSubject = e.target.value; 
+        activeShortnoteSubject = null; 
+        applyFiltersAndRender(); 
+    });
 
-    function triggerTabSwitch(tabName) {
-        currentActiveTab = tabName;
-        activeShortnoteSubject = null; // Reset shortnote folder view
-        switchWeeklyBtn.classList.remove('active'); switchMonthlyBtn.classList.remove('active'); switchShortnotesBtn.classList.remove('active');
-        weeksList.style.display = 'none'; monthlyPage.style.display = 'none'; shortnotesPage.style.display = 'none';
-        
-        if (tabName === 'weekly') {
-            switchWeeklyBtn.classList.add('active'); weeksList.style.display = 'flex';
-            monthFilterGroup.style.display = 'flex'; subjectFilterGroup.style.display = 'none';
-        } else if (tabName === 'monthly') {
-            switchMonthlyBtn.classList.add('active'); monthlyPage.style.display = 'block';
-            monthFilterGroup.style.display = 'flex'; subjectFilterGroup.style.display = 'none';
-        } else if (tabName === 'shortnotes') {
-            switchShortnotesBtn.classList.add('active'); shortnotesPage.style.display = 'block';
-            monthFilterGroup.style.display = 'none'; subjectFilterGroup.style.display = 'flex';
-        }
-        applyFiltersAndRender();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    switchWeeklyBtn.addEventListener('click', () => triggerTabSwitch('weekly'));
-    switchMonthlyBtn.addEventListener('click', () => triggerTabSwitch('monthly'));
-    switchShortnotesBtn.addEventListener('click', () => triggerTabSwitch('shortnotes'));
-    
     document.querySelectorAll('#tag-filters-container .filter-pill').forEach(pill => {
         pill.addEventListener('click', (e) => {
             document.querySelectorAll('#tag-filters-container .filter-pill').forEach(p => p.classList.remove('active'));
@@ -606,37 +510,27 @@
         cardsArray.forEach(c => {
             const wrapper = document.createElement('div'); wrapper.innerHTML = c.cardHTML;
             const cardEl = wrapper.firstElementChild;
-            injectCardFeatures(cardEl, c.id, c.formattedRange || c.displayTitle);
+            injectCardFeatures(cardEl, c.id, c.displayTitle);
             readerCardsContainer.appendChild(cardEl);
         });
-        controlHub.style.display = 'none'; weeksList.style.display = 'none'; monthlyPage.style.display = 'none'; shortnotesPage.style.display = 'none'; viewSwitchBar.style.display = 'none'; readerPage.style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+        controlHub.style.display = 'none'; shortnotesPage.style.display = 'none'; readerPage.style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     backToHubBtn.addEventListener('click', () => {
         window.speechSynthesis.cancel();
-        readerPage.style.display = 'none'; controlHub.style.display = 'flex'; viewSwitchBar.style.display = 'flex';
-        if (currentActiveTab === 'weekly') weeksList.style.display = 'flex'; 
-        else if (currentActiveTab === 'monthly') monthlyPage.style.display = 'block';
-        else shortnotesPage.style.display = 'block';
+        readerPage.style.display = 'none'; controlHub.style.display = 'flex';
+        shortnotesPage.style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     function applyFiltersAndRender() {
-        const isWeekly = currentActiveTab === 'weekly';
-        const isMonthly = currentActiveTab === 'monthly';
-        const isShortnotes = currentActiveTab === 'shortnotes';
         const isSearchMode = searchQuery !== ''; 
-        
-        const container = isWeekly ? weeksList : (isMonthly ? monthlyResults : shortnotesResults);
+        const container = shortnotesResults;
         container.innerHTML = '';
         
-        let filteredFiles = isWeekly ? allFilesData : (isMonthly ? allMonthlyFilesData : allShortnotesFilesData);
+        let filteredFiles = allShortnotesFilesData;
 
-        if (!isShortnotes && currentFilterMonth !== 'ALL') {
-            filteredFiles = filteredFiles.filter(f => isWeekly ? (f.startMonthYear === currentFilterMonth || f.endMonthYear === currentFilterMonth) : (f.monthYearStr === currentFilterMonth) );
-        }
-        
-        if (isShortnotes && currentFilterSubject !== 'ALL') {
+        if (currentFilterSubject !== 'ALL') {
             filteredFiles = filteredFiles.filter(f => f.subject === currentFilterSubject);
         }
 
@@ -645,8 +539,8 @@
             return; 
         }
 
-        // --- NEW FUTURISTIC SUBJECT GROUPING LOGIC FOR SHORTNOTES ---
-        if (isShortnotes && !activeShortnoteSubject && !isSearchMode) {
+        // --- SUBJECT GROUPING LOGIC FOR SHORTNOTES ---
+        if (!activeShortnoteSubject && !isSearchMode) {
             const subjects = [...new Set(filteredFiles.map(f => f.subject))];
             if (subjects.length === 0) return;
             
@@ -676,10 +570,10 @@
                 };
                 container.appendChild(folderBox);
             });
-            return; // Stop here, wait for folder click to render files
+            return;
         }
 
-        if (isShortnotes && activeShortnoteSubject && !isSearchMode) {
+        if (activeShortnoteSubject && !isSearchMode) {
             filteredFiles = filteredFiles.filter(f => f.subject === activeShortnoteSubject);
             
             const headerRow = document.createElement('div');
@@ -696,7 +590,6 @@
                 applyFiltersAndRender();
             };
         }
-        // ------------------------------------------------------------
 
         let totalRendered = 0; 
 
@@ -712,28 +605,16 @@
                 matchedCards.forEach(c => {
                     const wrapper = document.createElement('div'); wrapper.innerHTML = c.cardHTML;
                     const cardEl = wrapper.firstElementChild;
-                    injectCardFeatures(cardEl, c.id, c.formattedRange || c.displayTitle);
+                    injectCardFeatures(cardEl, c.id, c.displayTitle);
                     highlightSearchTerm(cardEl, searchQuery);
                     container.appendChild(cardEl);
                     totalRendered++;
                 });
             } else {
                 const editionBox = document.createElement('div'); editionBox.className = 'edition-box glass-panel';
-                let titleText = '', subText = '', fileUrl = '';
-                
-                if (isWeekly) {
-                    titleText = `LOG: ${fileItem.formattedRange}`;
-                    subText = `html/weekly/${fileItem.filename}`;
-                    fileUrl = `html/weekly/${fileItem.filename}`;
-                } else if (isMonthly) {
-                    titleText = `MONTHLY: ${fileItem.displayTitle}`;
-                    subText = `html/monthly/${fileItem.filename}`;
-                    fileUrl = `html/monthly/${fileItem.filename}`;
-                } else {
-                    titleText = `FILE: ${fileItem.displayTitle}`;
-                    subText = `html/Shortnotes/${fileItem.subject}/${fileItem.filename}`;
-                    fileUrl = `html/Shortnotes/${fileItem.subject}/${fileItem.filename}`;
-                }
+                const titleText = `FILE: ${fileItem.displayTitle}`;
+                const subText = `html/Shortnotes/${fileItem.subject}/${fileItem.filename}`;
+                const fileUrl = `html/Shortnotes/${fileItem.subject}/${fileItem.filename}`;
                 
                 editionBox.innerHTML = `
                     <div style="flex: 1;">
@@ -756,9 +637,7 @@
             }
         });
 
-        if (totalRendered === 0 && !isShortnotes) {
-            container.innerHTML = `<div class="glass-panel" style="text-align:center; padding: 30px; color: var(--text-muted);">No records match current parameters.</div>`;
-        } else if (totalRendered === 0 && isShortnotes && isSearchMode) {
+        if (totalRendered === 0 && isSearchMode) {
             container.innerHTML = `<div class="glass-panel" style="text-align:center; padding: 30px; color: var(--text-muted);">No records match current parameters.</div>`;
         }
     }
@@ -771,30 +650,8 @@
         modalContent.className = 'glass-panel';
         modalContent.style.cssText = "padding: 24px; max-width: 440px; width: 100%; border: 1px solid var(--primary-blue);";
 
-        const monthSet = new Set();
-        allExtractedCards.forEach(c => { monthSet.add(c.startMonthYear); monthSet.add(c.endMonthYear); });
-        allMonthlyCards.forEach(c => { if (c.monthYearStr) monthSet.add(c.monthYearStr); });
-
-        let monthOptions = '<option value="ALL">All Cycles</option>';
-        Array.from(monthSet).forEach(m => { monthOptions += `<option value="${m}">${m}</option>`; });
-
         modalContent.innerHTML = `
             <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-blue); margin-top: 0; font-size: 1.4rem; text-transform: uppercase;">📥 EXPORT PROTOCOL</h3>
-            <div style="margin-bottom: 16px;">
-                <label class="filter-label" style="display: block; margin-bottom: 6px;">SOURCE NODE:</label>
-                <select id="export-source" class="search-input" style="padding: 10px; width: 100%;">
-                    <option value="all">Global Matrix</option>
-                    <option value="weekly">Weekly Core Only</option>
-                    <option value="monthly">Monthly Core Only</option>
-                    <option value="shortnotes">Shortnotes Core Only</option>
-                </select>
-            </div>
-            <div style="margin-bottom: 16px;">
-                <label class="filter-label" style="display: block; margin-bottom: 6px;">CYCLE (Weekly/Monthly):</label>
-                <select id="export-month" class="search-input" style="padding: 10px; width: 100%;">
-                    ${monthOptions}
-                </select>
-            </div>
             <div style="margin-bottom: 24px;">
                 <label class="filter-label" style="display: block; margin-bottom: 6px;">PARAM FILTER:</label>
                 <select id="export-tag" class="search-input" style="padding: 10px; width: 100%;">
@@ -815,51 +672,41 @@
         modalOverlay.onclick = (e) => { if (e.target === modalOverlay) document.body.removeChild(modalOverlay); };
 
         modalOverlay.querySelector('#confirm-export-btn').onclick = () => {
-            const sourceType = document.getElementById('export-source').value;
-            const targetMonth = document.getElementById('export-month').value;
             const targetTag = document.getElementById('export-tag').value;
-
-            let pool = [];
-            if (sourceType === 'all' || sourceType === 'weekly') pool = pool.concat(allExtractedCards);
-            if (sourceType === 'all' || sourceType === 'monthly') pool = pool.concat(allMonthlyCards);
-            if (sourceType === 'all' || sourceType === 'shortnotes') pool = pool.concat(allShortnotesCards);
-
-            if (targetMonth !== 'ALL' && sourceType !== 'shortnotes') {
-                pool = pool.filter(c => c.startMonthYear === targetMonth || c.endMonthYear === targetMonth || c.monthYearStr === targetMonth || c.id.startsWith('sn_'));
-            }
+            let pool = allShortnotesCards;
 
             if (targetTag === 'Starred') pool = pool.filter(c => bookmarkedCards[c.id]);
 
             if (pool.length === 0) { alert('Extraction failed: 0 records.'); return; }
 
-            let exportText = `UPSC DATA EXTRACTION (${sourceType.toUpperCase()})\n==================================================\n\n`;
+            let exportText = `UPSC SHORTNOTES EXTRACTION\n==================================================\n\n`;
             pool.forEach((item, idx) => {
                 const tempDiv = document.createElement('div');
                 tempDiv.innerHTML = item.cardHTML;
                 const title = tempDiv.querySelector('.handwritten') ? tempDiv.querySelector('.handwritten').innerText : 'Topic Node';
                 const bullets = Array.from(tempDiv.querySelectorAll('li')).map(li => `- ${li.innerText}`).join('\n');
 
-                exportText += `[${idx + 1}] ${title}\nSource Node: ${item.formattedRange || item.displayTitle || item.subject}\n${bullets}\n`;
+                exportText += `[${idx + 1}] ${title}\nSource Node: ${item.displayTitle || item.subject}\n${bullets}\n`;
                 exportText += `--------------------------------------------------\n\n`;
             });
 
             const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `Data_Extraction_${Date.now()}.txt`;
+            a.href = url; a.download = `Shortnotes_Extraction_${Date.now()}.txt`;
             document.body.appendChild(a); a.click(); document.body.removeChild(a); document.body.removeChild(modalOverlay);
         };
     });
 
     randomCardBtn.addEventListener('click', () => {
-        const pool = currentActiveTab === 'weekly' ? allExtractedCards : (currentActiveTab === 'monthly' ? allMonthlyCards : allShortnotesCards);
+        const pool = allShortnotesCards;
         if (pool.length === 0) return;
         const randomCard = pool[Math.floor(Math.random() * pool.length)];
         
         const wrapper = document.createElement('div');
         wrapper.innerHTML = randomCard.cardHTML;
         const cardEl = wrapper.firstElementChild;
-        injectCardFeatures(cardEl, randomCard.id, randomCard.formattedRange || randomCard.displayTitle);
+        injectCardFeatures(cardEl, randomCard.id, randomCard.displayTitle);
 
         const modalOverlay = document.createElement('div');
         modalOverlay.style.cssText = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(8px);";
@@ -884,35 +731,21 @@
     const submitUploadBtn = document.getElementById('submit-upload-btn');
     const uploadStatus = document.getElementById('upload-status');
     const ghTokenInput = document.getElementById('gh-token');
-    const uploadFolderSelect = document.getElementById('upload-folder');
-    const uploadSubjectContainer = document.getElementById('upload-subject-container');
 
     ghTokenInput.value = localStorage.getItem('upsc_gh_token') || '';
 
     uploadBtn.addEventListener('click', () => { uploadModal.style.display = 'flex'; uploadStatus.style.display = 'none'; });
     closeUploadBtn.addEventListener('click', () => { uploadModal.style.display = 'none'; });
 
-    uploadFolderSelect.addEventListener('change', (e) => {
-        if (e.target.value === 'html/Shortnotes') {
-            uploadSubjectContainer.style.display = 'block';
-        } else {
-            uploadSubjectContainer.style.display = 'none';
-        }
-    });
-
     submitUploadBtn.addEventListener('click', async () => {
         const token = ghTokenInput.value.trim();
-        let folder = uploadFolderSelect.value;
+        const subject = document.getElementById('upload-subject').value.trim();
         let filename = document.getElementById('upload-filename').value.trim();
         const content = document.getElementById('upload-content').value;
 
-        if (folder === 'html/Shortnotes') {
-            const subject = document.getElementById('upload-subject').value.trim();
-            if (!subject) {
-                uploadStatus.style.display = 'block'; uploadStatus.style.color = '#ef4444';
-                uploadStatus.innerText = '⚠️ Subject is required for Shortnotes.'; return;
-            }
-            folder = `${folder}/${subject}`;
+        if (!subject) {
+            uploadStatus.style.display = 'block'; uploadStatus.style.color = '#ef4444';
+            uploadStatus.innerText = '⚠️ Subject is required for Shortnotes.'; return;
         }
 
         if (!token || !filename || !content) {
@@ -922,6 +755,8 @@
 
         if (!filename.endsWith('.html')) filename += '.html';
         localStorage.setItem('upsc_gh_token', token);
+
+        const folder = `html/Shortnotes/${subject}`;
 
         submitUploadBtn.innerText = '⏳ TRANSMITTING...'; submitUploadBtn.disabled = true;
         uploadStatus.style.display = 'block'; uploadStatus.style.color = 'var(--primary-blue)';
