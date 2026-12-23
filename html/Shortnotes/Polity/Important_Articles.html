@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Constitution: Key Articles Sketchnote</title>
+    <title>Indian Constitution: High-Yield Articles (Part V+)</title>
     <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -39,16 +39,17 @@
         }
 
         .header h1 {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             color: var(--highlight);
             text-shadow: 3px 3px 0px rgba(0,0,0,0.7);
-            transform: rotate(-2deg);
+            transform: rotate(-1.5deg);
         }
         
         .header p {
             color: var(--accent-blue);
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             transform: rotate(1deg);
+            margin-top: 5px;
         }
 
         /* Revision Sheet */
@@ -60,15 +61,15 @@
             max-width: 1200px;
             margin: 0 auto 40px auto;
             box-shadow: 8px 8px 15px rgba(0,0,0,0.5);
-            transform: rotate(0.5deg);
+            transform: rotate(0.4deg);
         }
 
         .revision-sheet h2 {
             color: var(--accent-yellow);
-            font-size: 2rem;
+            font-size: 1.9rem;
             border-bottom: 2px solid var(--accent-yellow);
             padding-bottom: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             text-align: center;
         }
 
@@ -81,7 +82,7 @@
 
         .rev-item {
             background: rgba(255, 255, 255, 0.08);
-            padding: 8px 15px;
+            padding: 7px 14px;
             border-radius: 8px;
             border-left: 5px solid var(--accent-purple);
             font-size: 1.1rem;
@@ -90,15 +91,15 @@
         /* Masonry Grid */
         .board-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 28px;
             max-width: 1400px;
             margin: 0 auto;
         }
 
         .category-card {
             background: var(--card-bg);
-            padding: 20px;
+            padding: 22px;
             border-radius: 12px;
             border: 2px solid #555;
             box-shadow: 6px 6px 0px rgba(0,0,0,0.6);
@@ -107,36 +108,79 @@
         }
 
         .category-card:hover {
-            transform: rotate(-1.5deg) scale(1.02);
+            transform: rotate(-1deg) scale(1.015);
             box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
             z-index: 10;
         }
 
-        /* Card Variations */
-        .card-part-1 { border-color: var(--accent-green); }
-        .card-part-3 { border-color: var(--accent-orange); grid-row: span 2; }
-        .card-part-4 { border-color: var(--accent-blue); }
-        .card-part-5 { border-color: var(--accent-yellow); grid-row: span 2; }
-        .card-part-6 { border-color: var(--accent-purple); }
-        .card-part-8 { border-color: var(--accent-green); }
-        .card-part-14 { border-color: var(--accent-orange); }
-        .card-part-18 { border-color: var(--accent-blue); }
-
-        .category-title {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            border-bottom: 2px dashed rgba(255,255,255,0.3);
-            padding-bottom: 10px;
+        .wide-card {
+            grid-column: span 1;
         }
 
-        .card-part-1 .category-title { color: var(--accent-green); }
-        .card-part-3 .category-title { color: var(--accent-orange); }
-        .card-part-4 .category-title { color: var(--accent-blue); }
-        .card-part-5 .category-title { color: var(--accent-yellow); }
-        .card-part-6 .category-title { color: var(--accent-purple); }
-        .card-part-8 .category-title { color: var(--accent-green); }
-        .card-part-14 .category-title { color: var(--accent-orange); }
-        .card-part-18 .category-title { color: var(--accent-blue); }
+        @media (min-width: 900px) {
+            .wide-card {
+                grid-column: span 2;
+            }
+        }
+
+        /* Card Variations */
+        .card-exec { border-color: var(--accent-yellow); }
+        .card-leg { border-color: var(--accent-blue); }
+        .card-jud { border-color: var(--accent-purple); }
+        .card-fin { border-color: var(--accent-green); }
+        .card-serv { border-color: var(--accent-orange); }
+        .card-emerg { border-color: var(--accent-blue); }
+
+        .category-title {
+            font-size: 1.75rem;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed rgba(255,255,255,0.25);
+            padding-bottom: 8px;
+        }
+
+        .card-exec .category-title { color: var(--accent-yellow); }
+        .card-leg .category-title { color: var(--accent-blue); }
+        .card-jud .category-title { color: var(--accent-purple); }
+        .card-fin .category-title { color: var(--accent-green); }
+        .card-serv .category-title { color: var(--accent-orange); }
+        .card-emerg .category-title { color: var(--accent-blue); }
+
+        /* Paired Table Styles */
+        .pair-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 1.05rem;
+        }
+
+        .pair-table th {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.25);
+            color: var(--highlight);
+            font-family: 'Kalam', cursive;
+            font-size: 1.2rem;
+        }
+
+        .pair-table td {
+            padding: 9px 10px;
+            border-bottom: 1px dashed rgba(255,255,255,0.12);
+            vertical-align: top;
+        }
+
+        .pair-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pair-table tr:hover td {
+            background: rgba(255,255,255,0.04);
+        }
+
+        .feature-col {
+            font-weight: bold;
+            color: #ccc;
+            width: 24%;
+        }
 
         .article-list {
             list-style: none;
@@ -163,11 +207,17 @@
             color: var(--highlight);
             font-weight: bold;
             font-family: 'Kalam', cursive;
-            font-size: 1.25rem;
-            background: rgba(0,0,0,0.3);
-            padding: 2px 6px;
+            font-size: 1.15rem;
+            background: rgba(0,0,0,0.35);
+            padding: 1px 6px;
             border-radius: 4px;
-            margin-right: 5px;
+            margin-right: 4px;
+            white-space: nowrap;
+        }
+
+        .dash {
+            color: #666;
+            font-style: italic;
         }
 
         .pin {
@@ -187,164 +237,245 @@
 <body>
 
     <div class="header">
-        <h1>🇮🇳 Indian Constitution Master-Board</h1>
-        <p>Line-by-Line Article Breakdown</p>
+        <h1>🇮🇳 Constitution High-Yield Board (Part V+)</h1>
+        <p>Centre vs. State Paired Side-by-Side for Instant Recall</p>
     </div>
 
     <!-- Ultra-Short Revision Sheet -->
     <div class="revision-sheet">
-        <h2>⚡ Super-Quick Glance (The Heavyweights)</h2>
+        <h2>⚡ Quick Pair-Recall (The Shortcuts)</h2>
         <div class="revision-grid">
-            <div class="rev-item"><span class="art-num">Art 14-18</span> Equality</div>
-            <div class="rev-item"><span class="art-num">Art 19</span> 6 Freedoms</div>
-            <div class="rev-item"><span class="art-num">Art 21</span> Life & Liberty</div>
-            <div class="rev-item"><span class="art-num">Art 32/226</span> SC & HC Writs</div>
-            <div class="rev-item"><span class="art-num">Art 44</span> Uniform Civil Code</div>
-            <div class="rev-item"><span class="art-num">Art 51A</span> Fundamental Duties</div>
-            <div class="rev-item"><span class="art-num">Art 72</span> Prez Pardon</div>
-            <div class="rev-item"><span class="art-num">Art 110</span> Money Bill</div>
-            <div class="rev-item"><span class="art-num">Art 112</span> Budget (AFS)</div>
-            <div class="rev-item"><span class="art-num">Art 123/213</span> Ordinances</div>
-            <div class="rev-item"><span class="art-num">Art 124/214</span> SC & HC Setup</div>
-            <div class="rev-item"><span class="art-num">Art 352/356/360</span> Emergencies</div>
-            <div class="rev-item"><span class="art-num">Art 368</span> Constitution Amendment</div>
+            <div class="rev-item"><span class="art-num">52 / 153</span> Prez &amp; Gov</div>
+            <div class="rev-item"><span class="art-num">72 / 161</span> Pardon</div>
+            <div class="rev-item"><span class="art-num">74 / 163</span> CoM Advice</div>
+            <div class="rev-item"><span class="art-num">76 / 165</span> AG &amp; Adv Gen</div>
+            <div class="rev-item"><span class="art-num">110 / 199</span> Money Bill</div>
+            <div class="rev-item"><span class="art-num">112 / 202</span> Budget (AFS)</div>
+            <div class="rev-item"><span class="art-num">123 / 213</span> Ordinance</div>
+            <div class="rev-item"><span class="art-num">124 / 214</span> SC &amp; HC</div>
+            <div class="rev-item"><span class="art-num">129 / 215</span> Court of Record</div>
+            <div class="rev-item"><span class="art-num">280</span> Finance Comm</div>
+            <div class="rev-item"><span class="art-num">324</span> Election Comm</div>
+            <div class="rev-item"><span class="art-num">352 / 356 / 360</span> Emergencies</div>
+            <div class="rev-item"><span class="art-num">368</span> Amendment</div>
         </div>
     </div>
 
     <!-- Masonry Board -->
     <div class="board-container">
 
-        <!-- Part I -->
-        <div class="category-card card-part-1" style="transform: rotate(1deg);">
+        <!-- 1. Executive & Law Officers (Paired) -->
+        <div class="category-card card-exec wide-card" style="transform: rotate(-0.3deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Part I: Union & Territory</h3>
-            <ul class="article-list">
-                <li><span class="art-num">Art 1:</span> Name & territory ("India, that is Bharat").</li>
-                <li><span class="art-num">Art 3:</span> Formation of new states & alteration of boundaries/names.</li>
-            </ul>
+            <h3 class="category-title">1. Executive &amp; Law Officers (Union vs. State)</h3>
+            <table class="pair-table">
+                <thead>
+                    <tr>
+                        <th>Office / Power</th>
+                        <th>Union (Part V)</th>
+                        <th>State (Part VI)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-col">Head of Executive</td>
+                        <td><span class="art-num">Art 52</span> President of India</td>
+                        <td><span class="art-num">Art 153</span> Governors of States</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Impeachment</td>
+                        <td><span class="art-num">Art 61</span> Impeachment of President</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Vice-President</td>
+                        <td><span class="art-num">Art 63</span> Vice-President of India</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Pardoning Power</td>
+                        <td><span class="art-num">Art 72</span> President's pardoning power</td>
+                        <td><span class="art-num">Art 161</span> Governor's pardoning power</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Council of Ministers</td>
+                        <td><span class="art-num">Art 74</span> CoM to aid &amp; advise President</td>
+                        <td><span class="art-num">Art 163</span> CoM to aid &amp; advise Governor</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">PM / CM &amp; Ministers</td>
+                        <td><span class="art-num">Art 75</span> Appointment &amp; collective responsibility</td>
+                        <td><span class="art-num">Art 164</span> Appointment &amp; collective responsibility</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Top Law Officer</td>
+                        <td><span class="art-num">Art 76</span> Attorney General of India</td>
+                        <td><span class="art-num">Art 165</span> Advocate General for the State</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Duties to Inform Head</td>
+                        <td><span class="art-num">Art 78</span> Duties of PM towards President</td>
+                        <td><span class="art-num">Art 167</span> Duties of CM towards Governor</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
-        <!-- Part III -->
-        <div class="category-card card-part-3" style="transform: rotate(-1deg);">
+        <!-- 2. Legislature (Paired) -->
+        <div class="category-card card-leg wide-card" style="transform: rotate(0.4deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Part III: Fundamental Rights</h3>
-            <ul class="article-list">
-                <li><span class="art-num">Art 14:</span> Equality before the law.</li>
-                <li><span class="art-num">Art 15:</span> Prohibition of discrimination (religion, race, caste, sex, birth place).</li>
-                <li><span class="art-num">Art 16:</span> Equality of opportunity in public employment.</li>
-                <li><span class="art-num">Art 17:</span> Abolition of Untouchability.</li>
-                <li><span class="art-num">Art 19:</span> 6 Freedoms (Speech, assembly, association, movement, residence, profession).</li>
-                <li><span class="art-num">Art 21:</span> Protection of life & personal liberty.</li>
-                <li><span class="art-num">Art 21A:</span> Right to Education (6-14 yrs).</li>
-                <li><span class="art-num">Art 22:</span> Protection against arrest & preventive detention.</li>
-                <li><span class="art-num">Art 23:</span> Prohibition of human trafficking & forced labor.</li>
-                <li><span class="art-num">Art 24:</span> Prohibition of child labor in factories.</li>
-                <li><span class="art-num">Art 25:</span> Freedom of conscience & practice of religion.</li>
-                <li><span class="art-num">Art 29 & 30:</span> Protection of minorities (Cultural, educational rights, minority institutions).</li>
-                <li><span class="art-num">Art 32:</span> Right to Constitutional Remedies (SC Writs).</li>
-            </ul>
+            <h3 class="category-title">2. Legislature: Parliament vs. State Legislature</h3>
+            <table class="pair-table">
+                <thead>
+                    <tr>
+                        <th>Procedure / Power</th>
+                        <th>Parliament (Part V)</th>
+                        <th>State Legislature (Part VI)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-col">Constitution</td>
+                        <td><span class="art-num">Art 79</span> Parliament (Prez + RS + LS)</td>
+                        <td><span class="art-num">Art 168</span> State Legislature</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Legislative Council</td>
+                        <td class="dash">—</td>
+                        <td><span class="art-num">Art 169</span> Abolition / creation of Legislative Council</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Joint Sitting</td>
+                        <td><span class="art-num">Art 108</span> Joint sitting of both Houses</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Money Bill</td>
+                        <td><span class="art-num">Art 110</span> Definition of Money Bill</td>
+                        <td><span class="art-num">Art 199</span> Definition of Money Bill</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Assent to Bills (Veto)</td>
+                        <td><span class="art-num">Art 111</span> President's assent to Bills</td>
+                        <td><span class="art-num">Art 200</span> Governor's assent (<span class="art-num">Art 201</span> Reserved for Prez)</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Budget (AFS)</td>
+                        <td><span class="art-num">Art 112</span> Annual Financial Statement</td>
+                        <td><span class="art-num">Art 202</span> Annual Financial Statement</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Ordinance Power</td>
+                        <td><span class="art-num">Art 123</span> President's Ordinance power</td>
+                        <td><span class="art-num">Art 213</span> Governor's Ordinance power</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
-        <!-- Part IV & IVA -->
-        <div class="category-card card-part-4" style="transform: rotate(1.5deg);">
+        <!-- 3. Judiciary (Paired) -->
+        <div class="category-card card-jud wide-card" style="transform: rotate(-0.4deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Part IV & IVA: DPSP & Duties</h3>
-            <ul class="article-list">
-                <li><span class="art-num">Art 39A:</span> Equal justice & free legal aid.</li>
-                <li><span class="art-num">Art 40:</span> Organization of Village Panchayats.</li>
-                <li><span class="art-num">Art 44:</span> Uniform Civil Code.</li>
-                <li><span class="art-num">Art 45:</span> Early childhood care & education (&lt; 6 yrs).</li>
-                <li><span class="art-num">Art 48A:</span> Protection of environment, forests, wildlife.</li>
-                <li><span class="art-num">Art 50:</span> Separation of judiciary from executive.</li>
-                <li><span class="art-num">Art 51:</span> Promote international peace & security.</li>
-                <li><span class="art-num">Art 51A:</span> Fundamental Duties (11 duties).</li>
-            </ul>
+            <h3 class="category-title">3. Judiciary: Supreme Court vs. High Courts</h3>
+            <table class="pair-table">
+                <thead>
+                    <tr>
+                        <th>Feature / Power</th>
+                        <th>Supreme Court (Part V)</th>
+                        <th>High Court (Part VI)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="feature-col">Establishment</td>
+                        <td><span class="art-num">Art 124</span> Establishment of SC</td>
+                        <td><span class="art-num">Art 214</span> High Courts for States</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Court of Record</td>
+                        <td><span class="art-num">Art 129</span> SC as Court of Record</td>
+                        <td><span class="art-num">Art 215</span> HC as Court of Record</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Original Jurisdiction</td>
+                        <td><span class="art-num">Art 131</span> Centre-State / Inter-State disputes</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Special Leave (SLP)</td>
+                        <td><span class="art-num">Art 136</span> Special Leave to Appeal</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Review Power</td>
+                        <td><span class="art-num">Art 137</span> Review of own judgments</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Binding Law</td>
+                        <td><span class="art-num">Art 141</span> SC law binding on all courts</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Advisory Jurisdiction</td>
+                        <td><span class="art-num">Art 143</span> President consults SC</td>
+                        <td class="dash">—</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Writs</td>
+                        <td class="dash">(Art 32 — memorized)</td>
+                        <td><span class="art-num">Art 226</span> High Court's power to issue Writs</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-col">Common High Court</td>
+                        <td class="dash">—</td>
+                        <td><span class="art-num">Art 231</span> Common HC for 2+ States</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
-        <!-- Part V -->
-        <div class="category-card card-part-5" style="transform: rotate(-0.5deg);">
+        <!-- 4. CAG & Centre-State Finance -->
+        <div class="category-card card-fin" style="transform: rotate(0.8deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Part V: Union Exec, Parl & SC</h3>
+            <h3 class="category-title">4. CAG &amp; Centre-State Finance</h3>
             <ul class="article-list">
-                <li><span class="art-num">Art 52:</span> President of India.</li>
-                <li><span class="art-num">Art 61:</span> Procedure for President's impeachment.</li>
-                <li><span class="art-num">Art 63:</span> Vice-President of India.</li>
-                <li><span class="art-num">Art 72:</span> Pardoning powers of President.</li>
-                <li><span class="art-num">Art 74:</span> Council of Ministers to advise President.</li>
-                <li><span class="art-num">Art 76:</span> Attorney General of India.</li>
-                <li><span class="art-num">Art 108:</span> Joint sitting of both Houses.</li>
-                <li><span class="art-num">Art 110:</span> Definition of "Money Bills".</li>
-                <li><span class="art-num">Art 112:</span> Annual Financial Statement (Budget).</li>
-                <li><span class="art-num">Art 123:</span> Prez power to promulgate Ordinances.</li>
-                <li><span class="art-num">Art 124:</span> Establishment & constitution of Supreme Court.</li>
-                <li><span class="art-num">Art 129:</span> Supreme Court as a Court of Record.</li>
-                <li><span class="art-num">Art 131:</span> Original Jurisdiction of SC (Centre-State / Inter-State disputes).</li>
-                <li><span class="art-num">Art 136:</span> Special Leave to Appeal (SLP) by SC.</li>
-                <li><span class="art-num">Art 137:</span> Review of judgments or orders by SC.</li>
-                <li><span class="art-num">Art 141:</span> Law declared by SC binding on all courts.</li>
-                <li><span class="art-num">Art 143:</span> Prez power to consult Supreme Court (Advisory Jurisdiction).</li>
-                <li><span class="art-num">Art 148:</span> CAG of India.</li>
-            </ul>
-        </div>
-
-        <!-- Part VI -->
-        <div class="category-card card-part-6" style="transform: rotate(1deg);">
-            <div class="pin"></div>
-            <h3 class="category-title">Part VI: State Exec & HC</h3>
-            <ul class="article-list">
-                <li><span class="art-num">Art 153:</span> Governors of States.</li>
-                <li><span class="art-num">Art 161:</span> Pardoning powers of Governor.</li>
-                <li><span class="art-num">Art 165:</span> Advocate General for State.</li>
-                <li><span class="art-num">Art 213:</span> Gov's power to promulgate Ordinances.</li>
-                <li><span class="art-num">Art 214:</span> High Courts for States.</li>
-                <li><span class="art-num">Art 215:</span> High Courts as Courts of Record.</li>
-                <li><span class="art-num">Art 222:</span> Transfer of a Judge from one High Court to another.</li>
-                <li><span class="art-num">Art 226:</span> Power of High Courts to issue Writs.</li>
-                <li><span class="art-num">Art 227:</span> Power of superintendence over all subordinate courts.</li>
-                <li><span class="art-num">Art 231:</span> Common High Court for two or more States.</li>
-            </ul>
-        </div>
-
-        <!-- Parts VIII, XI, XII -->
-        <div class="category-card card-part-8" style="transform: rotate(-1.5deg);">
-            <div class="pin"></div>
-            <h3 class="category-title">UTs, Center-State, Finance</h3>
-            <ul class="article-list">
-                <li><span class="art-num">Art 239AA:</span> Special provisions for Delhi (NCT).</li>
-                <li><span class="art-num">Art 249:</span> Parl's power to legislate State List in national interest.</li>
+                <li><span class="art-num">Art 148:</span> Comptroller &amp; Auditor General (CAG) of India.</li>
+                <li><span class="art-num">Art 249:</span> Parliament's power to legislate on State List in national interest.</li>
                 <li><span class="art-num">Art 262:</span> Inter-state river water disputes.</li>
                 <li><span class="art-num">Art 263:</span> Inter-State Council.</li>
+                <li><span class="art-num">Art 266:</span> Consolidated Fund &amp; Public Account.</li>
+                <li><span class="art-num">Art 267:</span> Contingency Fund.</li>
                 <li><span class="art-num">Art 279A:</span> GST Council.</li>
                 <li><span class="art-num">Art 280:</span> Finance Commission.</li>
                 <li><span class="art-num">Art 300A:</span> Right to Property (Legal right).</li>
             </ul>
         </div>
 
-        <!-- Parts XIV, XV, XVI -->
-        <div class="category-card card-part-14" style="transform: rotate(0.5deg);">
+        <!-- 5. Services, Elections, Language & Commissions -->
+        <div class="category-card card-serv" style="transform: rotate(-0.7deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Services, Elections & SC/ST</h3>
+            <h3 class="category-title">5. Services, Elections &amp; Commissions</h3>
             <ul class="article-list">
-                <li><span class="art-num">Art 312:</span> Creation of All-India Services.</li>
-                <li><span class="art-num">Art 315:</span> Public Service Commissions (UPSC/SPSC).</li>
+                <li><span class="art-num">Art 312:</span> All-India Services.</li>
+                <li><span class="art-num">Art 315:</span> Public Service Commissions (UPSC / SPSC).</li>
                 <li><span class="art-num">Art 324:</span> Election Commission of India.</li>
-                <li><span class="art-num">Art 330 & 332:</span> Reservation for SC/ST in Lok Sabha & State Assemblies.</li>
-                <li><span class="art-num">Art 338:</span> NC for Scheduled Castes (SCs).</li>
-                <li><span class="art-num">Art 338A:</span> NC for Scheduled Tribes (STs).</li>
-                <li><span class="art-num">Art 338B:</span> NC for Backward Classes (NCBC).</li>
+                <li><span class="art-num">Art 326:</span> Universal Adult Suffrage (Voting right).</li>
+                <li><span class="art-num">Art 330 &amp; 332:</span> SC/ST reservation in Lok Sabha &amp; State Assemblies.</li>
+                <li><span class="art-num">Art 338 / 338A / 338B:</span> National Commissions for SCs / STs / BCs.</li>
+                <li><span class="art-num">Art 343:</span> Official Language of the Union (Hindi in Devanagari).</li>
             </ul>
         </div>
 
-        <!-- Parts XVIII, XX, XXI -->
-        <div class="category-card card-part-18" style="transform: rotate(-1deg);">
+        <!-- 6. Emergency & Amendments -->
+        <div class="category-card card-emerg" style="transform: rotate(0.6deg);">
             <div class="pin"></div>
-            <h3 class="category-title">Emergency, Temp, & Amend</h3>
+            <h3 class="category-title">6. Emergency &amp; Amendments</h3>
             <ul class="article-list">
-                <li><span class="art-num">Art 352:</span> National Emergency (War, aggression, armed rebellion).</li>
+                <li><span class="art-num">Art 352:</span> National Emergency.</li>
                 <li><span class="art-num">Art 356:</span> State Emergency (President's Rule).</li>
                 <li><span class="art-num">Art 360:</span> Financial Emergency.</li>
-                <li><span class="art-num">Art 370:</span> Temp provisions for J&K (largely abrogated '19).</li>
-                <li><span class="art-num">Art 368:</span> Power of Parliament to amend the Constitution.</li>
+                <li><span class="art-num">Art 368:</span> Constitutional Amendment.</li>
             </ul>
         </div>
 
