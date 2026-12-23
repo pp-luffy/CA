@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Geography — OPSC ASO Visual Shortnotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --card-bg: #242424;
+    --card-border: #3a3a3a;
+    --text: #f0f0f0;
+    --muted: #b8b8b8;
+    --accent-yellow: #ffd166;
+    --accent-cyan: #4cc9f0;
+    --accent-pink: #ff6b9d;
+    --accent-green: #06d6a0;
+    --accent-orange: #ff9f43;
+    --accent-purple: #b388ff;
+    --font-head: 'Kalam', cursive;
+    --font-body: 'Patrick Hand', cursive;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    position: relative;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 86px 24px 80px;
+    min-height: 100vh;
+  }
+
+  /* Floating Action Bar */
+  .action-bar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(28, 28, 28, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    border-radius: 50px;
+    border: 2px solid #444;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+  }
+
+  .action-btn {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: #2f2f2f;
+    color: #f0f0f0;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-yellow);
+  }
+
+  .action-btn.active {
+    background: var(--accent-yellow);
+    color: #111;
+    border-color: #fff;
+  }
+
+  /* Color picker popover for Highlighter */
+  .hl-palette {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding-left: 6px;
+    border-left: 1px solid #555;
+  }
+  .hl-palette.show {
+    display: flex;
+  }
+  .hl-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .hl-swatch:hover { transform: scale(1.2); }
+  .hl-swatch.selected { box-shadow: 0 0 0 2px #111, 0 0 0 4px #fff; }
+
+  /* Header */
+  .board-header {
+    max-width: 1440px;
+    margin: 0 auto 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .board-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--accent-yellow);
+    text-shadow: 3px 3px 0 #000;
+    letter-spacing: 1px;
+  }
+
+  .board-subtitle {
+    color: var(--accent-cyan);
+    font-size: 1.15rem;
+    margin-top: 4px;
+  }
+
+  /* Ultra-Short Quick Revision Sheet */
+  .quick-rev-sheet {
+    max-width: 1440px;
+    margin: 0 auto 36px;
+    background: linear-gradient(135deg, #272219 0%, #1f262a 100%);
+    border: 3px dashed var(--accent-yellow);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    position: relative;
+  }
+
+  .quick-rev-title {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    color: var(--accent-yellow);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quick-rev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .qr-pill {
+    background: rgba(0, 0, 0, 0.35);
+    border-left: 4px solid var(--accent-cyan);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+
+  .qr-pill strong {
+    color: var(--accent-yellow);
+  }
+
+  /* Masonry Grid (Polaroid Scatter) */
+  .masonry-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    column-count: 3;
+    column-gap: 24px;
+  }
+
+  @media (max-width: 1120px) {
+    .masonry-grid { column-count: 2; }
+  }
+  @media (max-width: 720px) {
+    .masonry-grid { column-count: 1; }
+  }
+
+  /* Polaroid Card */
+  .card {
+    break-inside: avoid;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 10px;
+    padding: 18px 20px 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.72);
+    transform: rotate(0deg) translateY(-3px) !important;
+  }
+
+  /* Tape Effect */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 90px;
+    height: 22px;
+    background: rgba(255, 209, 102, 0.28);
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .card.tilt-l { transform: rotate(-0.8deg); }
+  .card.tilt-r { transform: rotate(0.8deg); }
+  .card.tilt-0 { transform: rotate(0deg); }
+
+  .card-heading {
+    font-family: var(--font-head);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px dashed #4a4a4a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .c-cyan .card-heading { color: var(--accent-cyan); border-bottom-color: rgba(76, 201, 240, 0.4); }
+  .c-yellow .card-heading { color: var(--accent-yellow); border-bottom-color: rgba(255, 209, 102, 0.4); }
+  .c-green .card-heading { color: var(--accent-green); border-bottom-color: rgba(6, 214, 160, 0.4); }
+  .c-pink .card-heading { color: var(--accent-pink); border-bottom-color: rgba(255, 107, 157, 0.4); }
+  .c-orange .card-heading { color: var(--accent-orange); border-bottom-color: rgba(255, 159, 67, 0.4); }
+  .c-purple .card-heading { color: var(--accent-purple); border-bottom-color: rgba(179, 136, 255, 0.4); }
+
+  .card ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .card li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 1.03rem;
+  }
+
+  .card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent-yellow);
+    font-weight: bold;
+  }
+
+  .card li strong {
+    color: #fff;
+  }
+
+  .hl-y { color: var(--accent-yellow); font-weight: 700; }
+  .hl-c { color: var(--accent-cyan); font-weight: 700; }
+  .hl-g { color: var(--accent-green); font-weight: 700; }
+  .hl-p { color: var(--accent-pink); font-weight: 700; }
+  .hl-o { color: var(--accent-orange); font-weight: 700; }
+
+  .sub-head {
+    font-family: var(--font-head);
+    font-size: 1.12rem;
+    color: var(--accent-yellow);
+    margin: 12px 0 6px;
+    text-decoration: underline wavy rgba(255, 209, 102, 0.45);
+    text-underline-offset: 4px;
+  }
+
+  /* Tables inside Cards */
+  .sketch-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 0.94rem;
+  }
+
+  .sketch-table th, .sketch-table td {
+    border: 1px solid #484848;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .sketch-table th {
+    background: #303030;
+    color: var(--accent-yellow);
+    font-family: var(--font-head);
+    font-weight: 700;
+  }
+
+  .sketch-table tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Tip / Trap Box */
+  .trap-box {
+    margin-top: 10px;
+    background: rgba(255, 107, 157, 0.12);
+    border-left: 4px solid var(--accent-pink);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+
+  /* User Highlight Marks */
+  mark.user-hl {
+    padding: 0 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  mark.user-hl:hover {
+    outline: 1px dashed #fff;
+  }
+
+  /* Sticky Notes */
+  .sticky-note {
+    position: absolute;
+    z-index: 5000;
+    width: 220px;
+    min-height: 150px;
+    background: #fff3b0;
+    color: #1f1f1f;
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: hidden;
+    font-family: var(--font-body);
+  }
+
+  .sticky-header {
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.12);
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  .sticky-colors {
+    display: flex;
+    gap: 4px;
+  }
+
+  .sticky-color-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.35);
+    cursor: pointer;
+  }
+
+  .sticky-del {
+    background: transparent;
+    border: none;
+    color: #1f1f1f;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+  }
+
+  .sticky-body {
+    flex: 1;
+    padding: 8px 10px;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-y: auto;
+  }
+
+  .sticky-body:empty::before {
+    content: "Write a quick note...";
+    color: rgba(0,0,0,0.45);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Floating Interactive Action Bar -->
+  <div class="action-bar ui-ignore">
+    <button class="action-btn" id="btnAddNote" title="Add Sticky Note">📝 ADD NOTES</button>
+    <button class="action-btn" id="btnHighlight" title="Toggle Highlighter Mode">🖍️ HIGHLIGHT</button>
+    <div class="hl-palette" id="hlPalette">
+      <div class="hl-swatch selected" data-color="#ffd166" style="background:#ffd166;" title="Yellow"></div>
+      <div class="hl-swatch" data-color="#4cc9f0" style="background:#4cc9f0;" title="Cyan"></div>
+      <div class="hl-swatch" data-color="#06d6a0" style="background:#06d6a0;" title="Green"></div>
+      <div class="hl-swatch" data-color="#ff6b9d" style="background:#ff6b9d;" title="Pink"></div>
+      <div class="hl-swatch" data-color="#b388ff" style="background:#b388ff;" title="Purple"></div>
+    </div>
+    <button class="action-btn" id="btnCopy" title="Copy Notes as Markdown">📋 COPY</button>
+    <button class="action-btn" id="btnSave" title="Save/Export Clean HTML Snapshot">☁️ SAVE</button>
+  </div>
+
+  <!-- Board Title -->
+  <header class="board-header">
+    <h1 class="board-title">🌍 World Geography — OPSC ASO Visual Board</h1>
+    <p class="board-subtitle">High-Yield One-Liners • Superlatives • Zero-Omission Revision Sheet</p>
+  </header>
+
+  <!-- Ultra-Short Quick Revision Sheet -->
+  <section class="quick-rev-sheet" id="quickRev">
+    <h2 class="quick-rev-title">⚡ ULTRA-SHORT QUICK REVISION (AT-A-GLANCE)</h2>
+    <div class="quick-rev-grid">
+      <div class="qr-pill"><strong>Longest / Largest River:</strong> Nile (Longest) • Amazon (Largest Vol.)</div>
+      <div class="qr-pill"><strong>Twice Crossings:</strong> Congo (Equator) • Limpopo (Capricorn) • Mahi (Cancer)</div>
+      <div class="qr-pill"><strong>Longest Range / Highest Peak:</strong> Andes (7,000 km) • Mt. Everest (8,848.86 m)</div>
+      <div class="qr-pill"><strong>Roof of the World:</strong> Tibetan Plateau • Junction: Pamir Knot</div>
+      <div class="qr-pill"><strong>Busiest Strait / Widest Strait:</strong> Malacca (Busiest) • Davis (Widest)</div>
+      <div class="qr-pill"><strong>Highest Waterfall:</strong> Angel Falls (Venezuela, Churún/Orinoco)</div>
+      <div class="qr-pill"><strong>Lighthouse of Med.:</strong> Mt. Stromboli (Italy)</div>
+      <div class="qr-pill"><strong>Lakes Superlatives:</strong> Caspian (Largest) • Superior (Fresh Area) • Baikal (Deepest)</div>
+      <div class="qr-pill"><strong>Great Lakes (W → E):</strong> <strong>S-M-H-E-O</strong> (Superior, Michigan, Huron, Erie, Ontario)</div>
+      <div class="qr-pill"><strong>3 Lines Continent:</strong> <strong>Africa</strong> (Equator + Cancer + Capricorn)</div>
+    </div>
+  </section>
+
+  <!-- Main Masonry Visual Cards -->
+  <main class="masonry-grid" id="boardContent">
+
+    <!-- 1. Major Rivers -->
+    <article class="card c-cyan tilt-l">
+      <h2 class="card-heading">🌊 1. Major Rivers</h2>
+      <ul>
+        <li><strong>Nile (Africa):</strong> <span class="hl-y">Longest river</span> in the world; flows north into the Mediterranean Sea. (<strong>Aswan High Dam</strong> is on it).</li>
+        <li><strong>Amazon (South America):</strong> <span class="hl-c">Largest river</span> by water volume/discharge; flows into the Atlantic Ocean.</li>
+        <li><strong>Yangtze (China):</strong> Longest river in Asia (3rd longest in the world); flows into the East China Sea. (<strong>Three Gorges Dam</strong>).</li>
+        <li><strong>Mississippi–Missouri (North America):</strong> Largest river system in North America; forms a famous <strong>Bird's Foot Delta</strong> in the Gulf of Mexico.</li>
+        <li><strong>Danube (Europe):</strong> Flows through the <span class="hl-g">maximum number of countries (10)</span> in the world (and 4 capitals: Vienna, Bratislava, Budapest, Belgrade).</li>
+        <li><strong>Volga (Europe):</strong> Longest river in Europe; empties into the Caspian Sea.</li>
+        <li><strong>Congo / Zaire (Africa):</strong> Only major river to cross the <span class="hl-p">Equator twice</span>.</li>
+        <li><strong>Limpopo (Africa):</strong> Crosses the <span class="hl-p">Tropic of Capricorn twice</span>.</li>
+        <li><strong>Mahi (India - bonus comparison):</strong> Crosses the <span class="hl-p">Tropic of Cancer twice</span>.</li>
+        <li><strong>Mekong (Southeast Asia):</strong> Longest river in SE Asia; known as the "Danube of the East."</li>
+        <li><strong>Murray–Darling (Australia):</strong> Longest river system in Australia.</li>
+        <li><strong>Rhine (Europe):</strong> <span class="hl-y">Busiest inland waterway</span> in the world; flows through a rift valley into the North Sea.</li>
+      </ul>
+    </article>
+
+    <!-- 2. Major Mountain Ranges & Highest Peaks -->
+    <article class="card c-orange tilt-r">
+      <h2 class="card-heading">⛰️ 2. Major Mountain Ranges & Peaks</h2>
+      <table class="sketch-table">
+        <thead>
+          <tr>
+            <th>Continent</th>
+            <th>Major Range</th>
+            <th>Highest Peak</th>
+            <th>Key Fact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Asia</strong></td>
+            <td>Himalayas</td>
+            <td><strong>Mt. Everest</strong> (8,848.86 m)</td>
+            <td>Young fold mountain; highest peak in the world</td>
+          </tr>
+          <tr>
+            <td><strong>South America</strong></td>
+            <td><strong>Andes</strong></td>
+            <td><strong>Mt. Aconcagua</strong> (6,961 m)</td>
+            <td><strong>Longest</strong> mountain range in the world (7,000 km)</td>
+          </tr>
+          <tr>
+            <td><strong>North America</strong></td>
+            <td>Rockies</td>
+            <td><strong>Mt. Denali</strong> (Mt. McKinley)</td>
+            <td>Highest peak in North America (Alaska)</td>
+          </tr>
+          <tr>
+            <td><strong>Africa</strong></td>
+            <td>Atlas (NW)</td>
+            <td><strong>Mt. Kilimanjaro</strong> (Tanzania)</td>
+            <td>Free-standing volcanic peak; highest in Africa</td>
+          </tr>
+          <tr>
+            <td><strong>Europe</strong></td>
+            <td><strong>Alps</strong></td>
+            <td><strong>Mt. Elbrus</strong> (Caucasus Mts.)</td>
+            <td>Highest peak of Europe (Russia); Mont Blanc is highest in the Alps</td>
+          </tr>
+          <tr>
+            <td><strong>Antarctica</strong></td>
+            <td>Transantarctic</td>
+            <td><strong>Vinson Massif</strong></td>
+            <td>Highest peak in Antarctica</td>
+          </tr>
+          <tr>
+            <td><strong>Australia</strong></td>
+            <td><strong>Great Dividing Range</strong></td>
+            <td><strong>Mt. Kosciuszko</strong></td>
+            <td>Old fold mountain along the eastern coast</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Important Block Mountains:</strong> Vosges (France), Black Forest (Germany), Sierra Nevada (USA).</li>
+        <li><strong>Important Old Fold Mountains:</strong> Ural (separates Europe & Asia), Appalachians (USA), Aravallis (India).</li>
+      </ul>
+    </article>
+
+    <!-- 3. Major Grasslands -->
+    <article class="card c-green tilt-l">
+      <h2 class="card-heading">🌾 3. Major Grasslands</h2>
+      <div class="sub-head">Temperate Grasslands ("Granaries of the World")</div>
+      <ul>
+        <li><strong>Prairies:</strong> North America (USA & Canada)</li>
+        <li><strong>Pampas:</strong> South America (Argentina)</li>
+        <li><strong>Steppes:</strong> Eurasia (Ukraine, Russia, Central Asia)</li>
+        <li><strong>Velds:</strong> South Africa</li>
+        <li><strong>Downs:</strong> Australia</li>
+        <li><strong>Canterbury:</strong> New Zealand</li>
+        <li><strong>Pustaz:</strong> Hungary</li>
+      </ul>
+      <div class="sub-head">Tropical Grasslands</div>
+      <ul>
+        <li><strong>Savanna:</strong> Africa (and northern Australia) — <em>Parkland landscape / Big Game Country</em></li>
+        <li><strong>Llanos:</strong> Venezuela / Colombia (Orinoco basin)</li>
+        <li><strong>Campos:</strong> Brazil</li>
+      </ul>
+    </article>
+
+    <!-- 4. Major Plateaus -->
+    <article class="card c-yellow tilt-r">
+      <h2 class="card-heading">Plateau 4. Major Plateaus</h2>
+      <ul>
+        <li><strong>Tibetan Plateau:</strong> Highest and largest plateau in the world (<span class="hl-y">"Roof of the World"</span>).</li>
+        <li><strong>Pamir Knot:</strong> Junction of major Asian mountain ranges (Hindu Kush, Karakoram, Kunlun, Tian Shan).</li>
+        <li><strong>Deccan Plateau (India):</strong> Volcanic (basalt) plateau.</li>
+        <li><strong>Kimberley Plateau (Australia):</strong> Famous for diamonds and iron ore.</li>
+        <li><strong>Katanga Plateau (DR Congo):</strong> Famous for <strong>copper</strong> and uranium.</li>
+        <li><strong>Brazilian Highlands:</strong> Famous for coffee plantations (<strong>Fazendas</strong>).</li>
+        <li><strong>Patagonian Plateau (Argentina):</strong> Rain-shadow cold desert plateau.</li>
+        <li><strong>Colorado Plateau (USA):</strong> Contains the <strong>Grand Canyon</strong>.</li>
+        <li><strong>Anatolian Plateau (Turkey):</strong> Surrounded by Pontic and Taurus mountains.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Major Straits & Channels -->
+    <article class="card c-cyan tilt-0">
+      <h2 class="card-heading">⚓ 5. Major Straits & Channels</h2>
+      <ul>
+        <li><strong>Strait of Malacca:</strong> Connects Andaman Sea (Indian Ocean) & South China Sea; separates Malay Peninsula & Sumatra (Indonesia). <em>(Busiest shipping lane)</em>.</li>
+        <li><strong>Strait of Hormuz:</strong> Connects Persian Gulf & Gulf of Oman. <em>(Major oil chokepoint)</em>.</li>
+        <li><strong>Bab-el-Mandeb:</strong> Connects Red Sea & Gulf of Aden.</li>
+        <li><strong>Strait of Gibraltar:</strong> Connects Atlantic Ocean & Mediterranean Sea; separates Spain & Morocco. <em>(<span class="hl-c">"Key to the Mediterranean"</span>)</em>.</li>
+        <li><strong>Bering Strait:</strong> Connects Arctic Ocean & Pacific Ocean (Bering Sea); separates Russia & USA (Alaska). <em>(International Date Line passes through it)</em>.</li>
+        <li><strong>Palk Strait:</strong> Separates India & Sri Lanka.</li>
+        <li><strong>Sunda Strait:</strong> Separates Java & Sumatra (Indonesia).</li>
+        <li><strong>Bosporus Strait:</strong> Connects Black Sea & Sea of Marmara; separates European & Asian Turkey.</li>
+        <li><strong>English Channel:</strong> Separates UK (England) & France.</li>
+        <li><strong>Mozambique Channel:</strong> Separates Madagascar & mainland Africa (Mozambique).</li>
+        <li><strong>Davis Strait:</strong> <span class="hl-y">Widest strait</span> in the world (between Greenland & Canada).</li>
+      </ul>
+    </article>
+
+    <!-- 6. Major Waterfalls -->
+    <article class="card c-purple tilt-l">
+      <h2 class="card-heading">💧 6. Major Waterfalls</h2>
+      <ul>
+        <li><strong>Angel Falls (Venezuela):</strong> <span class="hl-y">Highest waterfall</span> in the world (on Churún River, a tributary of Orinoco).</li>
+        <li><strong>Victoria Falls (Zambia–Zimbabwe border):</strong> On the <strong>Zambezi River</strong>; locally known as <em>Mosi-oa-Tunya</em> ("The Smoke that Thunders").</li>
+        <li><strong>Niagara Falls (USA–Canada border):</strong> Located between Lake Erie and Lake Ontario.</li>
+        <li><strong>Iguazu Falls (Brazil–Argentina border):</strong> Largest waterfall system in the world.</li>
+        <li><strong>Tugela Falls (South Africa):</strong> Second highest in the world.</li>
+      </ul>
+    </article>
+
+    <!-- 7. Major Volcanoes -->
+    <article class="card c-pink tilt-r">
+      <h2 class="card-heading">🌋 7. Major Volcanoes</h2>
+      <ul>
+        <li><strong>Ojos del Salado (Argentina–Chile):</strong> <span class="hl-p">Highest active volcano</span> in the world.</li>
+        <li><strong>Mt. Cotopaxi (Ecuador):</strong> One of the highest active volcanoes.</li>
+        <li><strong>Mt. Stromboli (Italy):</strong> Known as the <span class="hl-y">"Lighthouse of the Mediterranean."</span></li>
+        <li><strong>Mt. Etna (Italy):</strong> Highest active volcano in Europe (Sicily).</li>
+        <li><strong>Mt. Vesuvius (Italy):</strong> Destroyed Pompeii in 79 AD.</li>
+        <li><strong>Mt. Fuji (Japan):</strong> Dormant/active stratovolcano; highest peak in Japan.</li>
+        <li><strong>Krakatoa (Indonesia):</strong> Famous for its catastrophic 1883 eruption (Sunda Strait).</li>
+        <li><strong>Mauna Loa & Kilauea (Hawaii, USA):</strong> Shield volcanoes (non-explosive lava).</li>
+        <li><strong>Mt. Erebus (Antarctica):</strong> Southernmost active volcano.</li>
+        <li><strong>Barren Island (India):</strong> Only active volcano in South Asia (Andaman & Nicobar).</li>
+      </ul>
+    </article>
+
+    <!-- 8. Major Lakes -->
+    <article class="card c-cyan tilt-l">
+      <h2 class="card-heading">🏞️ 8. Major Lakes</h2>
+      <ul>
+        <li><strong>Caspian Sea (Asia/Europe):</strong> <span class="hl-y">Largest lake</span> in the world (saline).</li>
+        <li><strong>Lake Superior (USA–Canada):</strong> <span class="hl-c">Largest freshwater lake</span> in the world by surface area.</li>
+        <li><strong>Lake Baikal (Russia/Siberia):</strong> <span class="hl-g">Deepest lake</span> in the world (also largest freshwater by volume).</li>
+        <li><strong>Lake Tanganyika (Africa):</strong> Longest freshwater lake in the world (2nd deepest).</li>
+        <li><strong>Lake Victoria (Africa):</strong> Largest lake in Africa; <strong>Equator passes through it</strong> (source of White Nile).</li>
+        <li><strong>Lake Titicaca (Peru–Bolivia):</strong> Highest commercially navigable lake in the world.</li>
+        <li><strong>Dead Sea (Jordan–Israel):</strong> One of the saltiest water bodies; lowest land elevation on Earth.</li>
+        <li><strong>Lake Van (Turkey):</strong> <span class="hl-p">Highest salinity</span> lake in the world (often paired with Don Juan Pond, Antarctica in newer lists).</li>
+        <li><strong>Aral Sea (Kazakhstan–Uzbekistan):</strong> Famous for severe shrinking due to irrigation diversion.</li>
+        <li><strong>The 5 Great Lakes of North America (West to East):</strong> <strong>S</strong>uperior, <strong>M</strong>ichigan <em>(only one completely in the USA)</em>, <strong>H</strong>uron, <strong>E</strong>rie, <strong>O</strong>ntario (<strong>S-M-H-E-O</strong>).</li>
+      </ul>
+    </article>
+
+    <!-- 9. Other Very Important One-Liners -->
+    <article class="card c-orange tilt-r">
+      <h2 class="card-heading">⭐ 9. OPSC Favorites: Extra High-Yield</h2>
+      <div class="sub-head">Major Deserts</div>
+      <ul>
+        <li><strong>Sahara (Africa):</strong> Largest hot desert in the world.</li>
+        <li><strong>Atacama (Chile/South America):</strong> <span class="hl-y">Driest</span> non-polar desert in the world.</li>
+        <li><strong>Gobi (Mongolia/China):</strong> Cold desert (rain shadow of Himalayas).</li>
+        <li><strong>Kalahari (Botswana/Namibia):</strong> Home to the <strong>Bushmen</strong> (San) tribe.</li>
+        <li><strong>Rub' al Khali (Arabian Peninsula):</strong> Largest continuous sand desert.</li>
+        <li><strong>Taklamakan (China):</strong> Major cold desert in Xinjiang.</li>
+      </ul>
+
+      <div class="sub-head">Major Canals</div>
+      <ul>
+        <li><strong>Suez Canal (Egypt):</strong> Connects Mediterranean Sea & Red Sea <em>(opened 1869)</em>.</li>
+        <li><strong>Panama Canal (Panama):</strong> Connects Atlantic Ocean & Pacific Ocean <em>(uses a lock system)</em>.</li>
+        <li><strong>Kiel Canal (Germany):</strong> Connects North Sea & Baltic Sea.</li>
+      </ul>
+
+      <div class="sub-head">Famous Local Winds</div>
+      <ul>
+        <li><strong>Chinook (USA/Canada):</strong> Warm, dry wind ("Snow Eater").</li>
+        <li><strong>Foehn (Alps/Europe):</strong> Warm, dry wind.</li>
+        <li><strong>Harmattan (West Africa):</strong> Dry, dusty wind ("The Doctor Wind").</li>
+        <li><strong>Sirocco (Sahara to Italy):</strong> Hot, dusty wind (causes "Blood Rain").</li>
+        <li><strong>Mistral (France):</strong> Cold wind flowing down the Rhône Valley.</li>
+        <li><strong>Loo (North India):</strong> Hot, dry summer wind.</li>
+      </ul>
+
+      <div class="sub-head">Important Ocean Currents</div>
+      <ul>
+        <li><strong>Warm Currents:</strong> Gulf Stream (Atlantic), Kuroshio (Pacific), Agulhas (Indian), Brazilian (Atlantic).</li>
+        <li><strong>Cold Currents:</strong> Humboldt/Peruvian (Pacific), Labrador (Atlantic), Benguela (Atlantic), Canary (Atlantic), Oyashio (Pacific).</li>
+      </ul>
+      <div class="trap-box">
+        <strong>💡 Exam Trap / Tip:</strong> Major hot deserts lie on the <strong>western margins</strong> of continents in the subtropics because of <strong>cold ocean currents</strong> offshore (e.g., Atacama–Humboldt, Namib–Benguela, Sahara–Canary).
+      </div>
+
+      <div class="sub-head">Major Imaginary Lines & Sea</div>
+      <ul>
+        <li><strong>Equator passes through:</strong> 3 continents (South America, Africa, Asia).</li>
+        <li><strong>Africa is the ONLY continent</strong> through which all three pass: <strong>Equator, Tropic of Cancer, and Tropic of Capricorn</strong>.</li>
+        <li><strong>Sargasso Sea (North Atlantic):</strong> Only sea in the world with <strong>no land boundary</strong> (surrounded by ocean currents).</li>
+      </ul>
+    </article>
+
+  </main>
+
+  <script>
+    (function() {
+      const STORAGE_NOTES_KEY = 'wg_opsc_aso_notes_v1';
+      let isHighlightMode = false;
+      let activeHlColor = '#ffd166';
+
+      const btnAddNote = document.getElementById('btnAddNote');
+      const btnHighlight = document.getElementById('btnHighlight');
+      const hlPalette = document.getElementById('hlPalette');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnSave = document.getElementById('btnSave');
+
+      // Utility: auto-contrast text color for any hex background
+      function getContrastYIQ(hexcolor) {
+        hexcolor = hexcolor.replace('#', '');
+        const r = parseInt(hexcolor.substr(0, 2), 16);
+        const g = parseInt(hexcolor.substr(2, 2), 16);
+        const b = parseInt(hexcolor.substr(4, 2), 16);
+        const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        return (yiq >= 128) ? '#111111' : '#ffffff';
+      }
+
+      // 1. Sticky Notes System
+      const NOTE_COLORS = ['#fff3b0', '#ffcfd2', '#cfbaf0', '#a3c4f3', '#b9fbc0'];
+
+      function createStickyNote(data = {}) {
+        const note = document.createElement('div');
+        note.className = 'sticky-note';
+        const id = data.id || 'note_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        note.dataset.id = id;
+        note.style.left = data.left || (window.scrollX + 60 + Math.random() * 120) + 'px';
+        note.style.top = data.top || (window.scrollY + 110 + Math.random() * 80) + 'px';
+        note.style.width = data.width || '230px';
+        note.style.height = data.height || '160px';
+        const bg = data.bg || NOTE_COLORS[0];
+        note.style.background = bg;
+        note.style.color = getContrastYIQ(bg);
+
+        const colorDots = NOTE_COLORS.map(c =>
+          `<span class="sticky-color-dot" data-color="${c}" style="background:${c}"></span>`
+        ).join('');
+
+        note.innerHTML = `
+          <div class="sticky-header">
+            <div class="sticky-colors">${colorDots}</div>
+            <button class="sticky-del" title="Delete note">&times;</button>
+          </div>
+          <div class="sticky-body" contenteditable="true">${data.text || ''}</div>
+        `;
+
+        // Color change
+        note.querySelectorAll('.sticky-color-dot').forEach(dot => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const c = dot.dataset.color;
+            note.style.background = c;
+            note.style.color = getContrastYIQ(c);
+            saveNotes();
+          });
+        });
+
+        // Delete
+        note.querySelector('.sticky-del').addEventListener('click', () => {
+          note.remove();
+          saveNotes();
+        });
+
+        // Content edit save
+        note.querySelector('.sticky-body').addEventListener('input', saveNotes);
+        note.addEventListener('mouseup', saveNotes);
+
+        // Dragging
+        const header = note.querySelector('.sticky-header');
+        let isDragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+
+        header.addEventListener('mousedown', (e) => {
+          if (e.target.classList.contains('sticky-color-dot') || e.target.classList.contains('sticky-del')) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = note.offsetLeft;
+          origY = note.offsetTop;
+          note.style.zIndex = 6000;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          note.style.left = (origX + e.clientX - startX) + 'px';
+          note.style.top = (origY + e.clientY - startY) + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isDragging) {
+            isDragging = false;
+            note.style.zIndex = 5000;
+            saveNotes();
+          }
+        });
+
+        document.body.appendChild(note);
+        return note;
+      }
+
+      function saveNotes() {
+        const notes = Array.from(document.querySelectorAll('.sticky-note')).map(n => ({
+          id: n.dataset.id,
+          left: n.style.left,
+          top: n.style.top,
+          width: n.style.width,
+          height: n.style.height,
+          bg: n.style.background,
+          text: n.querySelector('.sticky-body').innerHTML
+        }));
+        try {
+          localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+        } catch (err) {}
+      }
+
+      // Smart Hydration from localStorage or existing DOM
+      function hydrateNotes() {
+        const domNotes = document.querySelectorAll('.sticky-note');
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY) || '[]');
+          if (saved.length > 0 && domNotes.length === 0) {
+            saved.forEach(d => createStickyNote(d));
+          }
+        } catch (err) {}
+      }
+
+      btnAddNote.addEventListener('click', () => {
+        createStickyNote();
+        saveNotes();
+      });
+
+      // 2. Highlighter Tool with Auto-Contrast & Click-to-Undo
+      btnHighlight.addEventListener('click', () => {
+        isHighlightMode = !isHighlightMode;
+        btnHighlight.classList.toggle('active', isHighlightMode);
+        hlPalette.classList.toggle('show', isHighlightMode);
+        document.body.style.cursor = isHighlightMode ? 'crosshair' : 'default';
+      });
+
+      hlPalette.querySelectorAll('.hl-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          hlPalette.querySelectorAll('.hl-swatch').forEach(s => s.classList.remove('selected'));
+          sw.classList.add('selected');
+          activeHlColor = sw.dataset.color;
+        });
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!isHighlightMode) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+        const text = sel.toString().trim();
+        if (!text) return;
+
+        // Avoid highlighting inside action bar or sticky notes
+        const range = sel.getRangeAt(0);
+        if (range.commonAncestorContainer.parentElement &&
+            (range.commonAncestorContainer.parentElement.closest('.action-bar') ||
+             range.commonAncestorContainer.parentElement.closest('.sticky-note'))) {
+          return;
+        }
+
+        const mark = document.createElement('mark');
+        mark.className = 'user-hl';
+        mark.style.backgroundColor = activeHlColor;
+        mark.style.color = getContrastYIQ(activeHlColor);
+        mark.title = 'Click to remove highlight';
+        try {
+          range.surroundContents(mark);
+        } catch (e) {
+          const frag = range.extractContents();
+          mark.appendChild(frag);
+          range.insertNode(mark);
+        }
+        sel.removeAllRanges();
+      });
+
+      // Click highlight to undo/remove
+      document.addEventListener('click', (e) => {
+        if (e.target.tagName === 'MARK' && e.target.classList.contains('user-hl')) {
+          const mark = e.target;
+          const parent = mark.parentNode;
+          while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+          parent.removeChild(mark);
+          parent.normalize();
+        }
+      });
+
+      // 3. Copy All Shortnotes to Clean AI-Ready Markdown
+      function tableToMarkdown(table) {
+        const rows = Array.from(table.querySelectorAll('tr'));
+        if (!rows.length) return '';
+        let md = '';
+        rows.forEach((row, idx) => {
+          const cells = Array.from(row.querySelectorAll('th, td')).map(c => c.innerText.trim().replace(/\n+/g, ' '));
+          md += '| ' + cells.join(' | ') + ' |\n';
+          if (idx === 0) {
+            md += '| ' + cells.map(() => '---').join(' | ') + ' |\n';
+          }
+        });
+        return md + '\n';
+      }
+
+      btnCopy.addEventListener('click', () => {
+        let out = '# World Geography — OPSC ASO Revision Notes\n\n';
+
+        // Ultra-short revision header
+        const qr = document.getElementById('quickRev');
+        if (qr) {
+          out += '## Ultra-Short Quick Revision\n';
+          qr.querySelectorAll('.qr-pill').forEach(p => {
+            out += '- ' + p.innerText.trim() + '\n';
+          });
+          out += '\n';
+        }
+
+        // All cards
+        document.querySelectorAll('#boardContent .card').forEach(card => {
+          const heading = card.querySelector('.card-heading');
+          if (heading) out += '## ' + heading.innerText.trim() + '\n\n';
+
+          Array.from(card.children).forEach(child => {
+            if (child.classList.contains('card-heading')) return;
+            if (child.classList.contains('sub-head')) {
+              out += '### ' + child.innerText.trim() + '\n';
+            } else if (child.tagName === 'UL') {
+              child.querySelectorAll('li').forEach(li => {
+                out += '- ' + li.innerText.trim() + '\n';
+              });
+              out += '\n';
+            } else if (child.tagName === 'TABLE') {
+              out += tableToMarkdown(child);
+            } else if (child.classList.contains('trap-box')) {
+              out += '> ' + child.innerText.trim() + '\n\n';
+            }
+          });
+        });
+
+        // Sticky notes
+        const stickyNotes = document.querySelectorAll('.sticky-note');
+        if (stickyNotes.length > 0) {
+          out += '## User Sticky Notes\n';
+          stickyNotes.forEach((n, i) => {
+            const txt = n.querySelector('.sticky-body').innerText.trim();
+            if (txt) out += `- [Note ${i + 1}]: ${txt}\n`;
+          });
+        }
+
+        function showCopied() {
+          const orig = btnCopy.innerText;
+          btnCopy.innerText = '✅ COPIED!';
+          btnCopy.classList.add('active');
+          setTimeout(() => {
+            btnCopy.innerText = orig;
+            btnCopy.classList.remove('active');
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out).then(showCopied).catch(() => fallbackCopy(out, showCopied));
+        } else {
+          fallbackCopy(out, showCopied);
+        }
+      });
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          cb();
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      // 4. Clone-Save Mechanism (clean HTML snapshot download for backup / GitHub sync)
+      btnSave.addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('.ui-ignore').forEach(el => el.remove());
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'World_Geography_OPSC_ASO_Notes.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const orig = btnSave.innerText;
+        btnSave.innerText = '✅ SAVED!';
+        setTimeout(() => btnSave.innerText = orig, 1800);
+      });
+
+      hydrateNotes();
+    })();
+  </script>
+</body>
+</html>
